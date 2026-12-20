@@ -5,8 +5,8 @@ and the app replays **the previous trading day** minute by minute: the same pric
 volumes, the same open interest and the same option chain as that day. You trade it as if it
 were live.
 
-- Real recorded 1-minute data for the underlying and every option strike (India via **Upstox**,
-  US via **Polygon.io / Massive**). A **demo** mode with synthetic data works offline.
+- Real recorded 1-minute data for the underlying and every option strike (India via **Groww** or
+  **Upstox**, US via **Polygon.io / Massive**). A **demo** mode with synthetic data works offline.
 - No peeking ahead. The clock only moves forward, and the app only shows minutes that have
   already happened in the replay.
 - Orders fill against what actually traded (see *How fills work*). If a strike didn't trade,
@@ -29,7 +29,22 @@ python run.py                      # opens http://127.0.0.1:8765
 Then click **⚙ Settings** and add a data key. You can also pick **Demo** in the start dialog to try
 the app first.
 
-### India (NSE): Upstox
+### India (NSE): Groww
+
+1. Historical data comes from Groww's *backtesting* API, which needs a **paid Groww Trade API
+   plan**. The free plan excludes it.
+2. On Groww, open Trade API → API keys. Then either:
+   - generate an **access token** (valid for the day) and paste it in Settings, or
+   - paste your **API key + secret**, and the app creates the daily token itself. If your key
+     needs daily approval, approve it on Groww first.
+3. Choose *India (NSE) — Groww*, and type `NIFTY`, `BANKNIFTY`, `FINNIFTY`, or an F&O stock like
+   `RELIANCE`.
+
+Groww keeps **expired contracts back to 2020**, so expiry days replay fully. Lot sizes come from
+Groww's current instrument list. For an expired contract, the app uses the underlying's current
+lot size. If NSE changed it since, set **Lot size override** in the start dialog.
+
+### India (NSE): Upstox (free alternative)
 
 1. Open a free Upstox account, go to the Upstox developer console, and create an app.
 2. Log in through the app's OAuth flow to get an **access token**. It expires every day, so
@@ -49,7 +64,8 @@ the app first.
 > gradually, nearest-to-the-money first. Everything is cached in `data_cache/`, so replaying the
 > same day again is instant.
 
-You can also set keys as environment variables: `UPSTOX_ACCESS_TOKEN`, `POLYGON_API_KEY`.
+You can also set keys as environment variables: `GROWW_ACCESS_TOKEN`, `GROWW_API_KEY`,
+`GROWW_API_SECRET`, `UPSTOX_ACCESS_TOKEN`, `POLYGON_API_KEY`.
 
 ## How fills work (and what can't be replicated)
 
@@ -68,8 +84,8 @@ You can also set keys as environment variables: `UPSTOX_ACCESS_TOKEN`, `POLYGON_
 2. **1-minute resolution**, not tick-by-tick, and no historical order book.
 3. **"Yesterday" means the previous trading day.** On Monday or a holiday you get the last session.
    You can also choose any past date in the start dialog.
-4. **India expiry days:** contracts that have expired since the replay date drop out of Upstox's
-   live instrument list. The app tries Upstox's *expired instruments* API for them, which may
+4. **India expiry days (Upstox only; Groww is fine):** contracts that have expired since the
+   replay date drop out of Upstox's live instrument list. The app tries Upstox's *expired instruments* API for them, which may
    need a paid Upstox plan. If that fails, a banner says so and later expiries still work.
 5. Lot sizes come from the current Upstox instrument list. If NSE changed a lot size since the
    replay date, it can differ.
@@ -81,7 +97,7 @@ You can also set keys as environment variables: `UPSTOX_ACCESS_TOKEN`, `POLYGON_
 ```
 run.py                       start the local server
 timemachine/
-  providers/  upstox.py  polygon.py  demo.py  base.py   market-data connectors (+ disk cache)
+  providers/  groww.py  upstox.py  polygon.py  demo.py  base.py   data connectors (+ disk cache)
   clock.py                   replay clock (forward-only, variable speed)
   broker.py                  paper broker: fills vs real bars, volume caps, margin, fees, settlement
   session.py                 one replay day: data loading, time-gated views, option chain

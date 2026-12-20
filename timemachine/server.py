@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 STATIC = Path(__file__).resolve().parent / "static"
 SETTINGS_FILE = Path(os.environ.get("TM_SETTINGS", ROOT / "settings.json"))
 ACCOUNT_FILE = Path(os.environ.get("TM_ACCOUNT", ROOT / "account.json"))
-SECRET_KEYS = ("polygon_api_key", "upstox_access_token")
+SECRET_KEYS = ("polygon_api_key", "upstox_access_token", "groww_access_token", "groww_api_key", "groww_api_secret")
 
 app = FastAPI(title="Options Time Machine")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
@@ -115,7 +115,7 @@ def meta():
     acct = load_account()
     providers = []
     for key, cls in PROVIDERS.items():
-        mk = (IN_MARKET if key == "upstox" else US_MARKET)
+        mk = cls.market
         providers.append({"key": key, "title": cls.title, "real": cls.real_data, "market": mk.code,
                           "currency": mk.currency})
     return {

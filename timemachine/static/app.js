@@ -53,6 +53,9 @@ async function loadMeta() {
   const st = ui.meta.settings;
   $("#stUpHas").textContent = st.upstox_access_token ? "(saved ✓)" : "(not set)";
   $("#stPgHas").textContent = st.polygon_api_key ? "(saved ✓)" : "(not set)";
+  $("#stGwHas").textContent = st.groww_access_token ? "(saved ✓)" : "(not set)";
+  $("#stGwKeyHas").textContent = st.groww_api_key ? "(saved ✓)" : "(not set)";
+  $("#stGwSecHas").textContent = st.groww_api_secret ? "(saved ✓)" : "(not set)";
   if (st.polygon_calls_per_minute) $("#stPgRate").value = st.polygon_calls_per_minute;
   const bal = ui.meta.account?.cash;
   $("#suBal").textContent = bal != null ? `(${f2.format(bal)})` : "(none yet)";
@@ -90,7 +93,7 @@ async function startSession() {
     capital: parseFloat($("#suCapital").value),
     continue_balance: $("#suContinue").checked,
     demo_market: $("#suDemoMarket").value,
-    overrides: { slippage_pct: parseFloat($("#suSlip").value), participation: parseFloat($("#suPart").value) },
+    overrides: { slippage_pct: parseFloat($("#suSlip").value), participation: parseFloat($("#suPart").value), lot_size: parseFloat($("#suLot").value) || null },
   };
   // If the user kept the default date, let the server step back over holidays automatically.
   if (body.date === ui.meta.default_dates[setupMarket()]) body.date = null;
@@ -116,7 +119,7 @@ async function pollState() {
 }
 
 function renderState(s) {
-  if (s.status === "none") { $("#setup").classList.remove("hidden"); return; }
+  if (s.status === "none") { if (!ui.setupOpened) { ui.setupOpened = true; $("#setup").classList.remove("hidden"); } return; }
   if (!ui.initDone) { ui.initDone = true; $("#setup").classList.add("hidden"); }
   const badge = $("#dataBadge");
   badge.textContent = s.real_data ? "REAL DATA" : "DEMO · SYNTHETIC";
@@ -408,10 +411,11 @@ function bind() {
   $("#suStart").addEventListener("click", startSession);
   $("#btnNew").addEventListener("click", () => { loadMeta(); $("#suMsg").textContent = ""; $("#setup").classList.remove("hidden"); });
   $("#btnSettings").addEventListener("click", () => $("#settings").classList.remove("hidden"));
+  $("#suKeys").addEventListener("click", () => $("#settings").classList.remove("hidden"));
   $("#stCancel").addEventListener("click", () => $("#settings").classList.add("hidden"));
   $("#stSave").addEventListener("click", async () => {
-    await api("/api/settings", { values: { upstox_access_token: $("#stUpToken").value, polygon_api_key: $("#stPgKey").value, polygon_calls_per_minute: parseFloat($("#stPgRate").value) || 5 } });
-    $("#stUpToken").value = ""; $("#stPgKey").value = "";
+    await api("/api/settings", { values: { groww_access_token: $("#stGwToken").value, groww_api_key: $("#stGwKey").value, groww_api_secret: $("#stGwSecret").value, upstox_access_token: $("#stUpToken").value, polygon_api_key: $("#stPgKey").value, polygon_calls_per_minute: parseFloat($("#stPgRate").value) || 5 } });
+    ["#stUpToken", "#stPgKey", "#stGwToken", "#stGwKey", "#stGwSecret"].forEach((id) => { $(id).value = ""; });
     await loadMeta();
     $("#settings").classList.add("hidden");
   });

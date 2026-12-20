@@ -105,6 +105,13 @@ class Session:
             self.und = Series(bars)
             ref = bars[0].o
             contracts = self.provider.contracts(self.symbol, d, ref)
+            lot = self.overrides.pop("lot_size", None)
+            if lot not in (None, "", 0):
+                for c in contracts:
+                    c.multiplier = float(lot)
+            elif any(c.multiplier <= 0 for c in contracts):
+                raise ProviderError(f"Lot size for {self.symbol} is unknown. Enter it under "
+                                    f"'Lot size override' in the start dialog.")
             self.contracts = {c.id: c for c in contracts}
             self.expiries = sorted({c.expiry for c in contracts})
             m = self.provider.market

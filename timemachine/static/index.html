@@ -121,12 +121,14 @@
     <details>
       <summary>Fill & cost assumptions</summary>
       <label>Market-order slippage (% of price) <input id="suSlip" type="number" step="0.05" value="0.5"></label>
+      <label>Lot size override (India; blank = from the exchange list) <input id="suLot" type="number" min="1" step="1" placeholder="e.g. 65"></label>
       <label>Max share of each minute's real volume you can take <input id="suPart" type="number" step="0.1" min="0.01" max="1" value="1"></label>
       <p class="muted small">Fees and margin defaults come from the market (US: $0.65/contract; India: ₹20/order + 0.1% on sell premium).
         Short options need margin ≈ premium + 20% (US) / 12% (India) of spot minus the out-of-the-money amount.</p>
     </details>
     <div class="row">
       <button id="suStart" class="primary wide">Start the time machine</button>
+      <button id="suKeys" title="Add your Groww / Upstox / Polygon keys">⚙ Data keys</button>
     </div>
     <div id="suMsg" class="tk-msg"></div>
   </div>
@@ -137,6 +139,12 @@
   <div class="modal-box">
     <h2>⚙ Data source settings</h2>
     <p class="muted small">Keys are stored only on this computer in <code>settings.json</code>. Leave a key blank to keep the saved one.</p>
+    <h3>India — Groww Trade API</h3>
+    <label>Access token <span id="stGwHas" class="muted"></span><input id="stGwToken" type="password" placeholder="paste today's access token"></label>
+    <p class="muted small">— or, so the app can create the daily token itself —</p>
+    <label>API key <span id="stGwKeyHas" class="muted"></span><input id="stGwKey" type="password" placeholder="Groww API key"></label>
+    <label>API secret <span id="stGwSecHas" class="muted"></span><input id="stGwSecret" type="password" placeholder="Groww API secret"></label>
+    <p class="muted small">Historical/backtesting data needs a paid Groww Trade API plan. Covers expired contracts back to 2020.</p>
     <h3>India — Upstox</h3>
     <label>Access token <span id="stUpHas" class="muted"></span><input id="stUpToken" type="password" placeholder="paste daily access token"></label>
     <p class="muted small">Create a free app at Upstox developer console, log in, and generate an access token (valid for one day).</p>
