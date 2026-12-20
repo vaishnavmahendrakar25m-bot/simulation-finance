@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Options Time Machine</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">⏪ Options Time Machine</div>
+  <span id="dataBadge" class="badge">—</span>
+  <div class="replay-info"><span id="hdrSymbol">—</span> · <span id="hdrDate">—</span></div>
+  <div class="clock" id="clock">--:--:--</div>
+  <div class="controls">
+    <button id="btnPlay" class="primary" title="Play / pause (space)">▶ Play</button>
+    <select id="speed" title="Replay speed">
+      <option value="1">1× real time</option>
+      <option value="2">2×</option>
+      <option value="5">5×</option>
+      <option value="10">10×</option>
+      <option value="30">30×</option>
+      <option value="60">60× (1 min/sec)</option>
+      <option value="300">300×</option>
+    </select>
+    <button data-adv="60">+1m</button>
+    <button data-adv="300">+5m</button>
+    <button data-adv="900">+15m</button>
+    <button data-adv="3600">+1h</button>
+    <button id="btnClose" title="Jump to the closing bell">⏭ Close</button>
+  </div>
+  <div class="spacer"></div>
+  <button id="btnNew">New day</button>
+  <button id="btnSettings">⚙ Settings</button>
+</header>
+
+<div id="banner" class="banner hidden"></div>
+
+<main class="grid">
+  <section class="panel chart-panel">
+    <div class="panel-head">
+      <div><strong id="chartTitle">—</strong> <span id="chartSub" class="muted"></span></div>
+      <button id="chartUnd" class="small">Show underlying</button>
+    </div>
+    <canvas id="chart"></canvas>
+    <div class="und-stats" id="undStats"></div>
+  </section>
+
+  <section class="panel side">
+    <div class="panel-head"><strong>Order ticket</strong></div>
+    <div class="ticket">
+      <div class="ticket-inst" id="tkInst">Pick a contract from the chain</div>
+      <div class="seg" id="tkSide">
+        <button data-side="BUY" class="buy active">BUY</button>
+        <button data-side="SELL" class="sell">SELL</button>
+      </div>
+      <label>Quantity <span class="muted" id="tkUnit">(lots / contracts)</span>
+        <input id="tkQty" type="number" min="1" step="1" value="1"></label>
+      <div class="seg" id="tkType">
+        <button data-type="MKT" class="active">Market</button>
+        <button data-type="LMT">Limit</button>
+      </div>
+      <label id="tkLimitWrap" class="hidden">Limit price <input id="tkLimit" type="number" step="0.05"></label>
+      <div class="tk-est" id="tkEst"></div>
+      <button id="tkSubmit" class="primary wide">Place order</button>
+      <div id="tkMsg" class="tk-msg"></div>
+    </div>
+    <div class="panel-head"><strong>Account</strong></div>
+    <table class="kv" id="acct"></table>
+  </section>
+
+  <section class="panel chain-panel">
+    <div class="panel-head">
+      <div><strong>Option chain</strong> <span class="muted" id="chainSpot"></span></div>
+      <div>
+        <select id="expiry"></select>
+        <span class="muted" id="loadInfo"></span>
+      </div>
+    </div>
+    <div class="chain-wrap">
+      <table class="chain" id="chain">
+        <thead>
+          <tr><th colspan="6" class="calls">CALLS</th><th></th><th colspan="6" class="puts">PUTS</th></tr>
+          <tr>
+            <th>OI</th><th>Vol</th><th>IV</th><th>Δ</th><th>LTP</th><th></th>
+            <th class="strike">Strike</th>
+            <th></th><th>LTP</th><th>Δ</th><th>IV</th><th>Vol</th><th>OI</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel book-panel">
+    <div class="tabs" id="bookTabs">
+      <button data-tab="positions" class="active">Positions</button>
+      <button data-tab="orders">Orders</button>
+      <button data-tab="fills">Trades</button>
+      <button data-tab="history">Journal</button>
+    </div>
+    <div class="book" id="book"></div>
+  </section>
+</main>
+
+<!-- Setup dialog -->
+<div class="modal" id="setup">
+  <div class="modal-box">
+    <h2>⏪ Step into yesterday's market</h2>
+    <p class="muted">You'll replay a past trading day minute by minute with real recorded prices and
+      volumes. Your orders fill only against what actually traded.</p>
+    <label>Data source <select id="suProvider"></select></label>
+    <label id="suDemoWrap">Demo market
+      <select id="suDemoMarket"><option value="US">US (SPY, QQQ, AAPL…)</option><option value="IN">India (NIFTY, BANKNIFTY…)</option></select>
+    </label>
+    <label>Symbol <input id="suSymbol" value="NIFTY" placeholder="NIFTY, BANKNIFTY, RELIANCE / SPY, AAPL"></label>
+    <label>Replay date <input id="suDate" type="date">
+      <span class="muted small">Default: the previous trading day ("yesterday").</span></label>
+    <label>Practice capital <input id="suCapital" type="number" min="1" step="1000" value="100000"></label>
+    <label class="check"><input id="suContinue" type="checkbox"> Continue with my previous balance <span id="suBal" class="muted"></span></label>
+    <details>
+      <summary>Fill & cost assumptions</summary>
+      <label>Market-order slippage (% of price) <input id="suSlip" type="number" step="0.05" value="0.5"></label>
+      <label>Max share of each minute's real volume you can take <input id="suPart" type="number" step="0.1" min="0.01" max="1" value="1"></label>
+      <p class="muted small">Fees and margin defaults come from the market (US: $0.65/contract; India: ₹20/order + 0.1% on sell premium).
+        Short options need margin ≈ premium + 20% (US) / 12% (India) of spot minus the out-of-the-money amount.</p>
+    </details>
+    <div class="row">
+      <button id="suStart" class="primary wide">Start the time machine</button>
+    </div>
+    <div id="suMsg" class="tk-msg"></div>
+  </div>
+</div>
+
+<!-- Settings dialog -->
+<div class="modal hidden" id="settings">
+  <div class="modal-box">
+    <h2>⚙ Data source settings</h2>
+    <p class="muted small">Keys are stored only on this computer in <code>settings.json</code>. Leave a key blank to keep the saved one.</p>
+    <h3>India — Upstox</h3>
+    <label>Access token <span id="stUpHas" class="muted"></span><input id="stUpToken" type="password" placeholder="paste daily access token"></label>
+    <p class="muted small">Create a free app at Upstox developer console, log in, and generate an access token (valid for one day).</p>
+    <h3>US — Polygon.io / Massive</h3>
+    <label>API key <span id="stPgHas" class="muted"></span><input id="stPgKey" type="password" placeholder="polygon.io API key"></label>
+    <label>Requests per minute your plan allows <input id="stPgRate" type="number" value="5"></label>
+    <div class="row">
+      <button id="stSave" class="primary">Save</button>
+      <button id="stCancel">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- End of day dialog -->
+<div class="modal hidden" id="eod">
+  <div class="modal-box">
+    <h2>🔔 Closing bell</h2>
+    <div id="eodBody"></div>
+    <div class="row"><button id="eodNew" class="primary">Practice another day</button><button id="eodStay">Review the day</button></div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
