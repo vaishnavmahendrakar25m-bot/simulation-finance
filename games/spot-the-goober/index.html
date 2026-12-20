@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the goober</title>
+<meta name="claude:search" content="An endless, easy odd-one-out game: a grid of round cartoon blob creatures appears and you tap the one that looks different. Speed builds a combo that multiplies your aura score, ranks climb forever, and mystery eggs hatch hats for the creatures to wear. Bright yellow arcade housing with chunky rounded type. Similar to spot-the-difference and hyper-casual tap games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffd23f,#1a1630);--ink:light-dark(#1b1830,#fff4cc);
+--house:light-dark(#1b1830,#0f0c20);--board:light-dark(#fff8e1,#26214a);--tile:light-dark(#fff,#312a5c);
+--card:light-dark(#fff3c4,#241f44);--pink:#ff3d7f;--blue:light-dark(#2b59ff,#7d97ff);--muted:light-dark(#5b5470,#c9c1e8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;position:relative}
+.deco{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.band{position:relative;z-index:1;padding-inline:max(4vw,16px);max-width:1240px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;padding-block:24px 16px}
+h1{font:700 clamp(34px,6vw,52px)/1.05 Fredoka,system-ui,sans-serif;margin:0}
+header p{margin:6px 0 0;font-weight:700;color:var(--muted)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stats div{background:var(--house);color:#fff4cc;border-radius:16px;padding:8px 16px;min-width:92px}
+.stats b{display:block;font:700 28px/1.1 Fredoka,sans-serif}
+.stats span{font-size:13px;opacity:.8}
+.stats .hot b{color:var(--pink)}
+main{display:grid;gap:24px;padding-block:8px 40px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) 320px;align-items:start}}
+.house{position:relative;background:var(--house);border-radius:32px;padding:clamp(12px,2.2vw,22px);box-shadow:0 14px 0 rgba(0,0,0,.18);max-width:640px;width:100%;justify-self:center}
+.speed{height:14px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:12px}
+.speed i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff3d7f,#ff8a3d);border-radius:9px}
+.board{display:grid;gap:clamp(4px,1vw,8px);aspect-ratio:1;background:var(--board);border-radius:22px;padding:clamp(6px,1.4vw,12px)}
+.cell{appearance:none;border:0;padding:4%;margin:0;background:var(--tile);border-radius:18%;cursor:pointer;display:grid;place-items:center;touch-action:manipulation;animation:in .25s ease-out both}
+.cell:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.cell svg{width:100%;height:100%;display:block;overflow:visible}
+.cell.win svg{animation:pop .45s ease-in forwards}
+.cell.nope{animation:shake .35s}
+.cell.hint svg{animation:wig .9s ease-in-out infinite}
+.cap{margin:12px 4px 2px;color:#fff4cc;font:700 20px/1.2 Fredoka,sans-serif;text-align:center;min-height:24px}
+.cap.big{color:var(--pink);font-size:26px}
+.pops{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:32px}
+.pops span{position:absolute;transform:translate(-50%,-50%);font:700 26px Fredoka,sans-serif;color:var(--pink);-webkit-text-stroke:1.5px #1b1830;paint-order:stroke;animation:rise .9s ease-out forwards;white-space:nowrap}
+.egg{position:absolute;inset:0;border-radius:32px;background:rgba(15,12,32,.88);display:grid;place-items:center;text-align:center;color:#fff4cc;padding:24px;z-index:3}
+.egg[hidden]{display:none}
+.egg h2{font:700 30px/1.1 Fredoka,sans-serif;margin:0 0 6px}
+.egg p{margin:0 0 14px}
+#eggBtn{appearance:none;border:0;background:none;cursor:pointer;width:min(220px,50vw);padding:0}
+#eggBtn svg{width:100%;display:block}
+#eggBtn.tap{animation:shake .3s}
+.reveal svg{width:min(170px,40vw);display:block;margin:0 auto 6px}
+aside{display:grid;gap:14px;align-content:start}
+.panel{background:var(--card);border:3px solid var(--house);border-radius:22px;padding:14px 16px}
+.panel h2{font:700 22px/1.2 Fredoka,sans-serif;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}
+.panel h2 small{font:800 14px Nunito,sans-serif;color:var(--muted);align-self:center}
+.panel p{margin:8px 0 0;font-size:14px;color:var(--muted);font-weight:700}
+.meter{height:16px;border-radius:10px;background:light-dark(#ffe58a,#3a3368);overflow:hidden;border:2px solid var(--house)}
+.meter i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.meter.pink i{background:var(--pink)}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.shelf button{appearance:none;border:2px solid var(--house);background:var(--tile);border-radius:14px;aspect-ratio:1;padding:4px;cursor:pointer;color:var(--muted);font:700 20px Fredoka,sans-serif;min-height:44px}
+.shelf button svg{width:100%;height:100%}
+.shelf button[disabled]{cursor:default;opacity:.55;background:transparent;border-style:dashed}
+.shelf button.on{background:var(--pink);border-color:var(--pink)}
+.shelf button:focus-visible,.btn:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{appearance:none;border:3px solid var(--house);background:var(--tile);color:var(--ink);border-radius:999px;padding:10px 18px;font:800 16px Nunito,sans-serif;cursor:pointer;min-height:44px}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#fff}
+.egg .btn{border-color:#fff4cc}
+@keyframes in{from{transform:scale(.6);opacity:0}}
+@keyframes pop{40%{transform:scale(1.3) rotate(-8deg)}100%{transform:scale(0) rotate(20deg);opacity:0}}
+@keyframes shake{25%{transform:translateX(-6px) rotate(-4deg)}75%{transform:translateX(6px) rotate(4deg)}}
+@keyframes wig{50%{transform:rotate(9deg) scale(1.08)}}
+@keyframes rise{to{transform:translate(-50%,-180%) scale(1.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="deco" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <circle cx="-40" cy="700" r="260" fill="#ff3d7f" opacity=".16"/>
+  <circle cx="1040" cy="120" r="230" fill="#2b59ff" opacity=".13"/>
+  <circle cx="880" cy="760" r="120" fill="#ff8a3d" opacity=".18"/>
+  <circle cx="120" cy="60" r="70" fill="#fff" opacity=".18"/>
+</svg>
+
+<header class="band">
+  <div>
+    <h1>Spot the goober</h1>
+    <p>One goober is different. Tap it. That's it. Forever.</p>
+  </div>
+  <div class="stats">
+    <div class="hot"><b id="aura">0</b><span>aura</span></div>
+    <div><b id="combo">x0</b><span>combo</span></div>
+    <div><b id="finds">0</b><span>found</span></div>
+  </div>
+</header>
+
+<main class="band">
+  <section class="house" aria-label="Game board">
+    <div class="speed" title="Speed bonus: tap before it empties to keep your combo"><i id="bar"></i></div>
+    <div id="board" class="board"></div>
+    <p id="cap" class="cap" aria-live="polite">Find the odd goober</p>
+    <div id="pops" class="pops"></div>
+    <div id="egg" class="egg" hidden>
+      <div id="eggInner"></div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="panel">
+      <h2><span id="rank">NPC</span><small>rank</small></h2>
+      <div class="meter"><i id="rankBar" style="width:0"></i></div>
+      <p id="rankNext">10 finds to next rank</p>
+    </div>
+    <div class="panel">
+      <h2>Mystery egg <small id="best">best combo x0</small></h2>
+      <div class="meter pink"><i id="eggBar" style="width:0"></i></div>
+      <p id="eggNext">15 finds until it hatches</p>
+    </div>
+    <div class="panel">
+      <h2>Hat shelf <small id="hatCount">0/12</small></h2>
+      <div id="shelf" class="shelf"></div>
+      <p>Tap a hat to dress every goober in it.</p>
+    </div>
+    <div class="row">
+      <button id="mute" class="btn" type="button">Sound on</button>
+      <button id="reset" class="btn" type="button">Start over</button>
+    </div>
+  </aside>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const rand=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rand(a.length)];
+const WINDOW=6, HINT_AFTER=12, EGG_EVERY=15, RANK_EVERY=10;
+const INK='#1b1830';
+
+const HATS=[
+ ['cone','Party cone','<path d="M38 26 L50 -2 L62 26Z" fill="#ff3d7f" stroke="#1b1830" stroke-width="2.5" stroke-linejoin="round"/><path d="M42 17 L58 17" stroke="#ffd23f" stroke-width="3.5"/><circle cx="50" cy="-3" r="4.5" fill="#2b59ff" stroke="#1b1830" stroke-width="2"/>'],
+ ['crown','Tiny crown','<path d="M35 26 L35 9 L43 17 L50 4 L57 17 L65 9 L65 26Z" fill="#ffc21a" stroke="#1b1830" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="19" r="3" fill="#ff3d7f"/>'],
+ ['beanie','Beanie','<path d="M29 27 Q29 5 50 5 Q71 5 71 27Z" fill="#2b59ff" stroke="#1b1830" stroke-width="2.5"/><rect x="27" y="21" width="46" height="8" rx="4" fill="#1b3fc4" stroke="#1b1830" stroke-width="2.5"/><circle cx="50" cy="3" r="5.5" fill="#fff" stroke="#1b1830" stroke-width="2"/>'],
+ ['top','Top hat','<rect x="38" y="0" width="24" height="23" rx="2" fill="#2a2440" stroke="#1b1830" stroke-width="2.5"/><rect x="38" y="15" width="24" height="5" fill="#ff3d7f"/><rect x="26" y="21" width="48" height="6" rx="3" fill="#2a2440" stroke="#1b1830" stroke-width="2.5"/>'],
+ ['prop','Propeller cap','<path d="M31 27 Q31 9 50 9 Q69 9 69 27Z" fill="#ff3d7f" stroke="#1b1830" stroke-width="2.5"/><path d="M29 27 L76 27" stroke="#1b1830" stroke-width="5" stroke-linecap="round"/><line x1="50" y1="9" x2="50" y2="2" stroke="#1b1830" stroke-width="2.5"/><ellipse cx="41" cy="2" rx="9" ry="3" fill="#2b59ff" stroke="#1b1830" stroke-width="1.5"/><ellipse cx="59" cy="2" rx="9" ry="3" fill="#ffd23f" stroke="#1b1830" stroke-width="1.5"/>'],
+ ['chef','Chef hat','<g fill="#fff" stroke="#1b1830" stroke-width="2.5"><circle cx="39" cy="11" r="9"/><circle cx="61" cy="11" r="9"/><circle cx="50" cy="5" r="10"/><rect x="37" y="13" width="26" height="14" rx="2"/></g><path d="M38 13 Q50 20 62 13" fill="#fff"/>'],
+ ['halo','Halo','<ellipse cx="50" cy="6" rx="17" ry="5" fill="none" stroke="#1b1830" stroke-width="6"/><ellipse cx="50" cy="6" rx="17" ry="5" fill="none" stroke="#ffd23f" stroke-width="3"/>'],
+ ['cowboy','Cowboy hat','<path d="M20 24 Q50 34 80 24 Q73 19 64 22 L62 6 Q50 1 38 6 L36 22 Q27 19 20 24Z" fill="#b0702f" stroke="#1b1830" stroke-width="2.5" stroke-linejoin="round"/><path d="M37 17 Q50 21 63 17" stroke="#5a3214" stroke-width="3.5" fill="none"/>'],
+ ['bow','Big bow','<g stroke="#1b1830" stroke-width="2.5" stroke-linejoin="round"><path d="M50 16 L31 4 L31 28Z" fill="#ff3d7f"/><path d="M50 16 L69 4 L69 28Z" fill="#ff3d7f"/><circle cx="50" cy="16" r="5.5" fill="#d81b60"/></g>'],
+ ['flower','Flower','<g fill="#fff" stroke="#1b1830" stroke-width="2"><circle cx="62" cy="6" r="6"/><circle cx="71" cy="12" r="6"/><circle cx="68" cy="22" r="6"/><circle cx="56" cy="22" r="6"/><circle cx="53" cy="12" r="6"/></g><circle cx="62" cy="15" r="5" fill="#ffc21a" stroke="#1b1830" stroke-width="2"/>'],
+ ['horns','Viking horns','<g stroke="#1b1830" stroke-width="2.5" stroke-linejoin="round"><path d="M33 20 Q17 16 14 -2 Q25 9 38 12Z" fill="#fff4dc"/><path d="M67 20 Q83 16 86 -2 Q75 9 62 12Z" fill="#fff4dc"/><path d="M29 28 Q29 8 50 8 Q71 8 71 28Z" fill="#9aa0ad"/></g><circle cx="40" cy="20" r="2" fill="#1b1830"/><circle cx="60" cy="20" r="2" fill="#1b1830"/>'],
+ ['wizard','Wizard hat','<path d="M30 26 L56 -6 L70 26Z" fill="#2b59ff" stroke="#1b1830" stroke-width="2.5" stroke-linejoin="round"/><path d="M23 26 L77 26" stroke="#1b1830" stroke-width="7" stroke-linecap="round"/><path d="M23 26 L77 26" stroke="#1b3fc4" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="13" r="2.8" fill="#ffd23f"/><circle cx="59" cy="19" r="2" fill="#ffd23f"/>']
+];
+const hatById=id=>HATS.find(h=>h[0]===id);
+
+const RANKS=['NPC','Background goober','Side character','Lil spotter','Locked in','Main character','Aura farmer','Big brain','Goober whisperer','Sigma spotter','Final boss'];
+const rankName=r=>r<RANKS.length?RANKS[r]:'Final boss +'+(r-RANKS.length+1);
+const YAY=['W','Big brain','Goober located','Locked in','No thoughts, just spotting','Eagle eyes','Absolute cinema','Too easy','Built different','Certified spotter','It was right there','Clocked it','Aura farming','Speedrun energy'];
+const NAH=['L','Not that one','Nope','That goober is innocent','Close-ish','Wrong goober, bestie'];
+
+const BODY='M50 20C77 20 88 42 88 62C88 82 72 91 50 91C28 91 12 82 12 62C12 42 23 20 50 20Z';
+function goober(p,uid){
+  const h=p.h, base=`hsl(${h} 82% 60%)`, top=`hsl(${(h+18)%360} 95% 74%)`, dark=`hsl(${h} 70% 40%)`;
+  let s=`<svg viewBox="0 -10 100 110" aria-hidden="true"><defs><clipPath id="c${uid}"><path d="${BODY}"/></clipPath><linearGradient id="g${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${base}"/></linearGradient></defs>`;
+  if(p.gold) s+=`<circle cx="50" cy="55" r="48" fill="#ffd23f" opacity=".45"/>`;
+  s+=`<ellipse cx="50" cy="95" rx="32" ry="5" fill="rgba(0,0,0,.2)"/>`;
+  s+=`<path d="${BODY}" fill="${p.gold?'#ffc21a':`url(#g${uid})`}"/>`;
+  s+=`<g clip-path="url(#c${uid})"><ellipse cx="80" cy="80" rx="36" ry="32" fill="${p.gold?'#d08a00':dark}" opacity=".5"/></g>`;
+  s+=`<ellipse cx="33" cy="34" rx="10" ry="5.5" fill="#fff" opacity=".6" transform="rotate(-28 33 34)"/>`;
+  s+=`<path d="${BODY}" fill="none" stroke="${INK}" stroke-width="3"/>`;
+  if(p.blush) s+=`<ellipse cx="26" cy="66" rx="6.5" ry="3.5" fill="#ff5c93" opacity=".75"/><ellipse cx="74" cy="66" rx="6.5" ry="3.5" fill="#ff5c93" opacity=".75"/>`;
+  for(const x of [38,62]){
+    if(p.wink&&x===62) s+=`<path d="M54 53 Q62 60 70 53" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+    else s+=`<ellipse cx="${x}" cy="52" rx="9" ry="10" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="${x+p.look}" cy="54" r="5" fill="${INK}"/><circle cx="${x+p.look+1.6}" cy="52" r="1.7" fill="#fff"/>`;
+  }
+  if(p.mouth==='smile'){
+    s+=`<path d="M40 69 Q50 80 60 69" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+    if(p.tooth) s+=`<rect x="46.5" y="72.5" width="7" height="6" rx="1.5" fill="#fff" stroke="${INK}" stroke-width="1.8"/>`;
+  } else if(p.mouth==='frown') s+=`<path d="M41 77 Q50 68 59 77" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  else s+=`<ellipse cx="50" cy="73" rx="4.5" ry="5.5" fill="${INK}"/>`;
+  if(p.hat){const H=hatById(p.hat); if(H) s+=H[2];}
+  if(p.gold) s+=`<g fill="#fff" stroke="${INK}" stroke-width="1.5"><path d="M10 20 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/><path d="M86 30 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/></g>`;
+  return s+'</svg>';
+}
+function hatIcon(H){return `<svg viewBox="10 -10 80 44" aria-hidden="true">${H[2]}</svg>`;}
+
+/* ---------- state ---------- */
+const KEY='spot-the-goober-v1';
+const S={aura:0,finds:0,combo:0,best:0,hats:[],hat:null,muted:false};
+let R=null, roundStart=0, busy=false, hinted=false, eggTaps=0, resetArm=false;
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+window.claude?.hot?.snapshot?.(()=>({S}));
+
+/* ---------- sound ---------- */
+let ac=null;
+function beep(f,d=.1,type='triangle',v=.07,delay=0){
+  if(S.muted) return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();
+    o.type=type;o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02);
+  }catch(e){}
+}
+const chord=(fs,step=.07)=>fs.forEach((f,i)=>beep(f,.16,'triangle',.07,i*step));
+
+/* ---------- rounds ---------- */
+function newRound(){
+  const L=S.finds, n=Math.min(7,2+Math.floor(L/5));
+  const t=pick(['hue','hue','hue','wink','mouth','blush','tooth','look']);
+  const b={h:rand(360),blush:true,wink:false,mouth:'smile',look:0,tooth:Math.random()<.5,hat:S.hat};
+  if(t==='look') b.look=pick([-2.6,2.6]);
+  const o={...b};
+  if(t==='hue') o.h=(b.h+(Math.random()<.5?-1:1)*Math.max(20,66-L*1.4)+360)%360;
+  if(t==='wink') o.wink=true;
+  if(t==='mouth') o.mouth=pick(['frown','o']);
+  if(t==='blush') o.blush=false;
+  if(t==='tooth'){b.tooth=false;o.tooth=true;}
+  if(t==='look') o.look=-b.look;
+  o.gold=L>3&&Math.random()<1/12;
+  R={n,odd:rand(n*n),gold:o.gold};
+  const board=$('board');
+  board.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;
+  board.innerHTML=Array.from({length:n*n},(_,i)=>`<button class="cell" type="button" data-i="${i}" aria-label="Goober ${i+1}" style="animation-delay:${Math.min(i*12,240)}ms">${goober(i===R.odd?o:b,i)}</button>`).join('');
+  roundStart=performance.now(); hinted=false; busy=false;
+  if(o.gold) say('Golden goober spotted somewhere. x3 aura',true);
+}
+
+function say(t,big){const c=$('cap');c.textContent=t;c.classList.toggle('big',!!big);}
+function popAt(el,text){
+  const h=document.querySelector('.house').getBoundingClientRect(),r=el.getBoundingClientRect();
+  const s=document.createElement('span');s.textContent=text;
+  s.style.left=(r.left-h.left+r.width/2)+'px';s.style.top=(r.top-h.top+r.height/2)+'px';
+  $('pops').appendChild(s);setTimeout(()=>s.remove(),950);
+}
+
+function found(cell){
+  busy=true;
+  const secs=(performance.now()-roundStart)/1000;
+  S.combo=secs<WINDOW?S.combo+1:1;
+  S.best=Math.max(S.best,S.combo);
+  const mult=Math.min(S.combo,10), gain=10*mult*(R.gold?3:1);
+  S.aura+=gain; S.finds++;
+  cell.classList.remove('hint'); cell.classList.add('win');
+  popAt(cell,'+'+gain);
+  const base=440*Math.pow(2,Math.min(S.combo,12)/12);
+  if(R.gold) chord([base,base*1.25,base*1.5,base*2]); else chord([base,base*1.5],.06);
+  let msg=pick(YAY), big=false;
+  if(R.gold){msg='Golden goober! Triple aura';big=true;}
+  else if(S.combo===5){msg='Combo x5, on fire';big=true;}
+  else if(S.combo===10){msg='Combo x10, max aura mode';big=true;}
+  else if(S.combo>10&&S.combo%5===0){msg=`Combo x${S.combo}, unstoppable`;big=true;}
+  const rankUp=S.finds%RANK_EVERY===0, egg=S.finds%EGG_EVERY===0;
+  if(rankUp){msg='Rank up: '+rankName(S.finds/RANK_EVERY);big=true;setTimeout(()=>chord([523,659,784,1047],.09),250);}
+  say(msg,big); save(); paint();
+  setTimeout(egg?openEgg:newRound,egg?650:480);
+}
+function miss(cell){
+  S.combo=0; save(); paint();
+  cell.classList.remove('nope'); void cell.offsetWidth; cell.classList.add('nope');
+  beep(150,.18,'square',.05); say(pick(NAH));
+}
+
+/* ---------- egg ---------- */
+function eggSvg(stage){
+  const cracks=['','<path d="M38 70 L46 62 L41 55 L50 48" />','<path d="M38 70 L46 62 L41 55 L50 48 L58 56 L54 64 L64 70" /><path d="M30 90 L38 84 L34 78" />'][stage]||'';
+  return `<svg viewBox="0 0 100 120" aria-hidden="true"><ellipse cx="50" cy="114" rx="30" ry="5" fill="rgba(0,0,0,.35)"/><path d="M50 6C74 6 90 48 90 74C90 98 72 112 50 112C28 112 10 98 10 74C10 48 26 6 50 6Z" fill="#fff8e1" stroke="#1b1830" stroke-width="3"/><circle cx="36" cy="40" r="7" fill="#ff3d7f"/><circle cx="64" cy="58" r="9" fill="#2b59ff"/><circle cx="40" cy="92" r="6" fill="#ffd23f"/><circle cx="70" cy="90" r="4.5" fill="#ff3d7f"/><ellipse cx="34" cy="26" rx="6" ry="10" fill="#fff" opacity=".8" transform="rotate(20 34 26)"/><g fill="none" stroke="#1b1830" stroke-width="3" stroke-linejoin="round">${cracks}</g></svg>`;
+}
+function openEgg(){
+  eggTaps=0;
+  $('eggInner').innerHTML=`<h2>Mystery egg</h2><p>Tap it three times to hatch</p><button id="eggBtn" type="button" aria-label="Tap the egg">${eggSvg(0)}</button>`;
+  $('egg').hidden=false; $('eggBtn').focus();
+}
+function tapEgg(){
+  eggTaps++; const btn=$('eggBtn');
+  btn.classList.remove('tap'); void btn.offsetWidth; btn.classList.add('tap');
+  beep(300+eggTaps*120,.12,'triangle',.08);
+  if(eggTaps<3){btn.innerHTML=eggSvg(eggTaps);return;}
+  const left=HATS.filter(h=>!S.hats.includes(h[0]));
+  let html;
+  if(left.length){
+    const H=pick(left); S.hats.push(H[0]);
+    html=`<div class="reveal">${goober({h:rand(360),blush:true,wink:false,mouth:'smile',look:0,tooth:true,hat:H[0]},'egg')}</div><h2>${H[1]}</h2><p>New hat unlocked. ${S.hats.length} of ${HATS.length} collected.</p><div class="row" style="justify-content:center"><button class="btn main" type="button" data-wear="${H[0]}">Wear it</button><button class="btn" type="button" data-close="1">Keep spotting</button></div>`;
+  } else {
+    S.aura+=250;
+    html=`<div class="reveal">${goober({h:48,blush:true,wink:true,mouth:'smile',look:0,tooth:true,hat:S.hat,gold:true},'egg')}</div><h2>Golden yolk</h2><p>Every hat collected. Have 250 bonus aura instead.</p><div class="row" style="justify-content:center"><button class="btn main" type="button" data-close="1">Keep spotting</button></div>`;
+  }
+  chord([523,659,784,1047,1319],.08);
+  $('eggInner').innerHTML=html; save(); paint();
+  $('eggInner').querySelector('.btn').focus();
+}
+function closeEgg(){$('egg').hidden=true; newRound();}
+
+/* ---------- side panels ---------- */
+function paint(){
+  $('aura').textContent=S.aura.toLocaleString();
+  $('combo').textContent='x'+S.combo;
+  $('finds').textContent=S.finds.toLocaleString();
+  $('best').textContent='best combo x'+S.best;
+  const r=Math.floor(S.finds/RANK_EVERY), into=S.finds%RANK_EVERY;
+  $('rank').textContent=rankName(r);
+  $('rankBar').style.width=(into/RANK_EVERY*100)+'%';
+  $('rankNext').textContent=`${RANK_EVERY-into} more to become ${rankName(r+1)}`;
+  const e=S.finds%EGG_EVERY;
+  $('eggBar').style.width=(e/EGG_EVERY*100)+'%';
+  $('eggNext').textContent=`${EGG_EVERY-e} finds until it hatches`;
+  $('hatCount').textContent=`${S.hats.length}/${HATS.length}`;
+  $('shelf').innerHTML=HATS.map(H=>S.hats.includes(H[0])
+    ?`<button type="button" data-hat="${H[0]}" class="${S.hat===H[0]?'on':''}" aria-pressed="${S.hat===H[0]}" title="${H[1]}" aria-label="${H[1]}">${hatIcon(H)}</button>`
+    :`<button type="button" disabled aria-label="Locked hat">?</button>`).join('');
+  $('mute').textContent=S.muted?'Sound off':'Sound on';
+}
+function wear(id){
+  S.hat=S.hat===id?null:id; save(); paint();
+  if(!busy&&$('egg').hidden) newRound();
+}
+
+/* ---------- loop ---------- */
+function tick(){
+  if(R&&!busy&&$('egg').hidden){
+    const secs=(performance.now()-roundStart)/1000;
+    $('bar').style.width=Math.max(0,1-secs/WINDOW)*100+'%';
+    if(!hinted&&secs>HINT_AFTER){
+      hinted=true;
+      const c=document.querySelector(`.cell[data-i="${R.odd}"]`);
+      if(c){c.classList.add('hint');say('Psst. Look for the wiggle');}
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ---------- events ---------- */
+$('board').addEventListener('click',e=>{
+  const c=e.target.closest('.cell'); if(!c||busy||!R) return;
+  +c.dataset.i===R.odd?found(c):miss(c);
+});
+$('egg').addEventListener('click',e=>{
+  if(e.target.closest('#eggBtn')) return tapEgg();
+  const w=e.target.closest('[data-wear]'); if(w){S.hat=w.dataset.wear;save();paint();return closeEgg();}
+  if(e.target.closest('[data-close]')) closeEgg();
+});
+$('shelf').addEventListener('click',e=>{const b=e.target.closest('[data-hat]');if(b)wear(b.dataset.hat);});
+$('mute').addEventListener('click',()=>{S.muted=!S.muted;save();paint();if(!S.muted)beep(660);});
+$('reset').addEventListener('click',()=>{
+  const b=$('reset');
+  if(!resetArm){resetArm=true;b.textContent='Tap again to wipe';setTimeout(()=>{resetArm=false;b.textContent='Start over';},2500);return;}
+  resetArm=false; b.textContent='Start over';
+  Object.assign(S,{aura:0,finds:0,combo:0,best:0,hats:[],hat:null});
+  save(); paint(); $('egg').hidden=true; say('Fresh start. Find the odd goober'); newRound();
+});
+
+function start(d){
+  let saved=null;
+  try{saved=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+  const src=(d&&d.S)||saved;
+  if(src&&typeof src==='object') for(const k in S) if(k in src) S[k]=src[k];
+  if(!Array.isArray(S.hats)) S.hats=[];
+  paint(); newRound(); requestAnimationFrame(tick);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
