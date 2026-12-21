@@ -1,9 +1,9 @@
-# ⏪ Options Time Machine
+# ⏪ Trading Time Machine
 
-Practise options trading one day behind the market. Pick a symbol and your practice capital,
-and the app replays **the previous trading day** minute by minute: the same prices, the same
-volumes, the same open interest and the same option chain as that day. You trade it as if it
-were live.
+Practise trading **stocks and options** one day behind the market. Pick your symbols and your
+practice capital, and the app replays **the previous trading day** minute by minute: the same
+prices, the same volumes, the same open interest and the same option chains as that day. You
+trade it as if it were live.
 
 - Real recorded 1-minute data for the underlying and every option strike (India via **Groww** or
   **Upstox**, US via **Polygon.io / Massive**). A **demo** mode with synthetic data works offline.
@@ -11,7 +11,11 @@ were live.
   already happened in the replay.
 - Orders fill against what actually traded (see *How fills work*). If a strike didn't trade,
   you don't get filled.
-- Option chain with LTP, volume, OI, IV and delta. Candlestick chart, positions, P&L, margin, fees.
+- **Watchlist** of stocks and indices. Start with several (`NIFTY, RELIANCE, TCS`) and add more during
+  the replay. Buy or short-sell any stock; indices are traded through their options.
+- Option chain for whichever symbol you select, loaded when you open it. Stocks without options
+  are simply traded as shares.
+- Candlestick chart, positions, P&L, margin and fees for stocks and options in one account.
 - Replay at 1× (real time) up to 300×, or jump +1m/+5m/+15m/+1h. Space bar = play/pause.
 - At the closing bell, open positions are closed at the last price. Contracts expiring that day
   settle at intrinsic value. Your balance carries over to the next practice day, and each day is
@@ -79,7 +83,8 @@ You can also set keys as environment variables: `GROWW_ACCESS_TOKEN`, `GROWW_API
 | **Limit** order → fills only if a later minute's real low/high touches your price | Same rule as the real exchange |
 | Size per minute ≤ that minute's **real volume** (adjustable participation %) | You can't buy 500 lots in a minute where 20 traded |
 | Short options need margin ≈ premium + 20% (US) / 12% (India) of spot − OTM amount | Simplified. Spreads/hedges don't get a margin benefit |
-| Fees: US $0.65/contract; India ₹20/order + 0.1% of sell premium | Approximations, editable in code |
+| Stocks: buying uses your cash (no leverage). Short selling blocks 50% of the value as margin, and all positions close at the end of the day | Intraday-style practice. Leverage and overnight holding are not modelled yet |
+| Charges: US options $0.65/contract, US stocks free. India options ₹20/order + 0.1% of sell premium; India stocks ₹20 or 0.1% per order (whichever is lower) + 0.025% on sells | Approximations, editable in code |
 
 **Limits you should know about:**
 

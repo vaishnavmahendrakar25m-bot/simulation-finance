@@ -4,8 +4,8 @@ const $$ = (s) => Array.from(document.querySelectorAll(s));
 
 const ui = {
   meta: null, state: null, expiry: null, chain: null,
-  sel: "UND", side: "BUY", type: "MKT",
-  chartInst: "UND", chartBars: [], chartInstLoaded: false,
+  symbol: null, sel: null, side: "BUY", type: "MKT",
+  chartInst: null, chartBars: [], chartInstLoaded: false,
   tab: "positions", eodShown: false, fmtTime: null, tz: null,
 };
 
@@ -79,10 +79,10 @@ function onProviderChange() {
   $("#suDemoWrap").classList.toggle("hidden", p !== "demo");
   const mk = setupMarket();
   $("#suDate").value = ui.meta.default_dates[mk];
-  const sym = $("#suSymbol").value.toUpperCase();
-  const inSyms = ["NIFTY", "BANKNIFTY", "FINNIFTY", "RELIANCE", "HDFCBANK"];
-  if (mk === "IN" && !inSyms.includes(sym) && !sym.endsWith("NIFTY")) $("#suSymbol").value = "NIFTY";
-  if (mk === "US" && inSyms.includes(sym)) $("#suSymbol").value = "SPY";
+  const v = $("#suSymbol").value.toUpperCase();
+  const looksIndian = /NIFTY|RELIANCE|HDFCBANK|INFY|TCS|SBIN/.test(v);
+  if (mk === "IN" && !looksIndian) $("#suSymbol").value = "NIFTY, RELIANCE, HDFCBANK";
+  if (mk === "US" && looksIndian) $("#suSymbol").value = "SPY, AAPL, TSLA";
 }
 
 async function startSession() {
@@ -101,7 +101,7 @@ async function startSession() {
   $("#suMsg").className = "tk-msg"; $("#suMsg").textContent = "Starting…";
   try {
     await api("/api/start", body);
-    ui.sel = "UND"; ui.chartInst = "UND"; ui.chartBars = []; ui.expiry = null; ui.chain = null; ui.eodShown = false;
+    ui.symbol = null; ui.sel = null; ui.chartInst = null; ui.chartBars = []; ui.expiry = null; ui.chain = null; ui.eodShown = false;
     $("#setup").classList.add("hidden");
   } catch (e) {
     $("#suMsg").className = "tk-msg err"; $("#suMsg").textContent = e.message;
@@ -124,7 +124,7 @@ function renderState(s) {
   const badge = $("#dataBadge");
   badge.textContent = s.real_data ? "REAL DATA" : "DEMO · SYNTHETIC";
   badge.className = "badge " + (s.real_data ? "real" : "demo");
-  $("#hdrSymbol").textContent = s.symbol;
+  $("#hdrSymbol").textContent = s.symbols ? s.symbols.map((x) => x.symbol).join(", ") : s.symbol;
   $("#hdrDate").textContent = s.date ? new Date(s.date + "T12:00:00").toDateString() : "";
   const msgs = [...(s.warnings || [])];
   if (s.status === "loading") msgs.unshift("Loading… " + (s.loading_msg || ""));
@@ -142,19 +142,33 @@ function renderState(s) {
   btn.disabled = s.clock.finished;
   if (document.activeElement !== $("#speed")) $("#speed").value = String(s.clock.speed);
 
-  // expiries
+  if (!ui.symbol || !s.symbols.some((x) => x.symbol === ui.symbol)) selectSymbol(s.symbols[0].symbol);
+  renderWatch(s);
+  const u = curSym() || {};
+
+  // option expiries of the selected symbol
+  const exps = u.expiries || [];
   const exSel = $("#expiry");
-  if (exSel.options.length !== s.expiries.length || !ui.expiry) {
-    exSel.innerHTML = s.expiries.map((e) => `<option value="${e}">${e}${e === s.date ? " (expires today)" : ""}</option>`).join("");
-    if (!ui.expiry || !s.expiries.includes(ui.expiry)) ui.expiry = s.expiries[0];
-    exSel.value = ui.expiry;
+  const key = u.symbol + "|" + exps.join(",");
+  if (exSel.dataset.key !== key) {
+    exSel.dataset.key = key;
+    exSel.innerHTML = exps.map((e) => `<option value="${e}">${e}${e === s.date ? " (expires today)" : ""}</option>`).join("");
+    if (!ui.expiry || !exps.includes(ui.expiry)) ui.expiry = exps[0] || null;
+    if (ui.expiry) exSel.value = ui.expiry;
   }
+  exSel.classList.toggle("hidden", !exps.length);
+  $("#chainTitle").textContent = `Options · ${u.symbol || ""}`;
+  const msg = { idle: "Loading option contracts…", loading: "Loading option contracts…", none: u.opt_msg || "No options for this symbol — trade the stock itself.", error: u.opt_msg }[u.opt_status];
+  $("#chainMsg").classList.toggle("hidden", !msg);
+  $("#chainMsg").textContent = msg || "";
+  $("#chainWrap").classList.toggle("hidden", !!msg);
   $("#loadInfo").textContent = s.loaded.done < s.loaded.total ? `loaded ${s.loaded.done}/${s.loaded.total} contracts${s.loading_msg ? " · " + s.loading_msg : ""}` : "";
 
-  const u = s.underlying;
-  const chg = u.ltp != null && u.open != null ? u.ltp - u.open : null;
-  $("#undStats").innerHTML = `<span>${esc(s.symbol)} <b>${num(u.ltp)}</b> <span class="${chg > 0 ? "up" : chg < 0 ? "down" : ""}">${chg == null ? "" : (chg >= 0 ? "+" : "") + num(chg) + " (" + num((chg / u.open) * 100) + "%) since open"}</span></span>
-    <span>Open <b>${num(u.open)}</b></span><span>High <b>${num(u.high)}</b></span><span>Low <b>${num(u.low)}</b></span><span>Volume so far <b>${compact(u.volume)}</b></span>`;
+  const chg = u.chg;
+  $("#undStats").innerHTML = u.status !== "ready" ? `<span>${esc(u.symbol || "")} ${u.status === "error" ? "— " + esc(u.error) : "loading…"}</span>` :
+    `<span>${esc(u.symbol)} <b>${num(u.ltp)}</b> <span class="${chg > 0 ? "up" : chg < 0 ? "down" : ""}">${chg == null ? "" : (chg >= 0 ? "+" : "") + num(chg) + " (" + num(u.chg_pct) + "%) since open"}</span></span>
+    <span>Open <b>${num(u.open)}</b></span><span>High <b>${num(u.high)}</b></span><span>Low <b>${num(u.low)}</b></span><span>Volume so far <b>${compact(u.volume)}</b></span>
+    ${u.tradable ? "" : `<span class="muted">Index — not tradable itself; trade its options</span>`}`;
 
   const a = s.account;
   $("#acct").innerHTML = `
@@ -174,15 +188,23 @@ function renderState(s) {
 
 async function pollChain() {
   const s = ui.state;
-  if (s && s.status === "ready" && ui.expiry) {
-    try { ui.chain = await api("/api/chain?expiry=" + encodeURIComponent(ui.expiry)); renderChain(); } catch (e) { }
+  const u = curSym();
+  if (s && s.status === "ready" && u && u.status === "ready") {
+    try {
+      if (u.opt_status === "idle") await api("/api/options?symbol=" + encodeURIComponent(u.symbol));
+      if (ui.expiry && u.opt_status === "ready") {
+        const sym = u.symbol, exp = ui.expiry;
+        const ch = await api(`/api/chain?symbol=${encodeURIComponent(sym)}&expiry=${encodeURIComponent(exp)}`);
+        if (sym === ui.symbol && exp === ui.expiry) { ui.chain = ch; renderChain(); }
+      }
+    } catch (e) { }
   }
   setTimeout(pollChain, 1000);
 }
 
 async function pollBars() {
   const s = ui.state;
-  if (s && s.status === "ready") {
+  if (s && s.status === "ready" && ui.chartInst) {
     try {
       const inst = ui.chartInst;
       const since = ui.chartBars.length ? ui.chartBars[ui.chartBars.length - 1].t + 60 : 0;
@@ -195,6 +217,35 @@ async function pollBars() {
     } catch (e) { }
   }
   setTimeout(pollBars, 1000);
+}
+
+// ------------------------------------------------------------ watchlist
+function curSym() { return ui.state?.symbols?.find((x) => x.symbol === ui.symbol) || null; }
+
+function selectSymbol(sym, focusTicket) {
+  const changed = ui.symbol !== sym;
+  ui.symbol = sym;
+  if (changed) { ui.expiry = null; ui.chain = null; $("#chain tbody").innerHTML = ""; $("#chain tbody").dataset.expiry = ""; $("#expiry").dataset.key = ""; }
+  if (changed || focusTicket) {
+    ui.sel = "EQ:" + sym;
+    setChart("EQ:" + sym);
+    renderTicket();
+  }
+  if (ui.state) renderWatch(ui.state);
+}
+
+function renderWatch(s) {
+  const pos = new Set((s.positions || []).filter((p) => p.qty).map((p) => p.inst.startsWith("EQ:") ? p.inst.slice(3) : null));
+  $("#watch").innerHTML = s.symbols.map((u) => {
+    const cls = u.chg > 0 ? "up" : u.chg < 0 ? "down" : "";
+    const right = u.status === "ready"
+      ? `<div>${num(u.ltp)}</div><div class="sub ${cls}">${u.chg_pct == null ? "" : (u.chg_pct >= 0 ? "+" : "") + num(u.chg_pct) + "%"}</div>`
+      : `<div class="sub">${u.status === "error" ? `<span class="down" title="${esc(u.error)}">error</span>` : "loading…"}</div>`;
+    const tags = [u.tradable ? "" : "index", pos.has(u.symbol) ? "holding" : ""].filter(Boolean).join(" · ");
+    return `<tr class="${u.symbol === ui.symbol ? "sel" : ""}" data-sym="${esc(u.symbol)}">
+      <td><div class="sym">${esc(u.symbol)} ${u.symbol !== s.symbol ? `<button class="x small" data-unwatch="${esc(u.symbol)}" title="Remove">✕</button>` : ""}</div><div class="sub">${tags || "&nbsp;"}</div></td>
+      <td>${right}</td></tr>`;
+  }).join("");
 }
 
 // ------------------------------------------------------------ chain
@@ -222,10 +273,10 @@ function renderChain() {
   const html = ch.rows.map((r) => `<tr class="${r.strike === atm ? "atm" : ""}">${cellHtml(r.call, "call", ch.spot, r.strike)}<td class="strike">${num(r.strike, r.strike % 1 ? 1 : 0)}</td>${cellHtml(r.put, "put", ch.spot, r.strike)}</tr>`).join("");
   const tb = $("#chain tbody");
   const wrap = $(".chain-wrap");
-  const first = !tb.dataset.expiry || tb.dataset.expiry !== ch.expiry;
+  const first = tb.dataset.expiry !== ch.symbol + ch.expiry;
   tb.innerHTML = html;
   if (first) {
-    tb.dataset.expiry = ch.expiry;
+    tb.dataset.expiry = ch.symbol + ch.expiry;
     const row = tb.querySelector("tr.atm");
     if (row) wrap.scrollTop = row.offsetTop - wrap.clientHeight / 2;
   }
@@ -251,9 +302,10 @@ function setChart(inst) {
 
 // ------------------------------------------------------------ ticket
 function selInfo() {
-  if (ui.sel === "UND") {
-    const s = ui.state;
-    return { id: "UND", label: s ? `${s.symbol} (underlying)` : "", mult: 1, ltp: s?.underlying?.ltp, tradable: s?.underlying?.tradable };
+  if (!ui.sel) return { id: null, label: "", mult: 1, ltp: null, tradable: false };
+  if (ui.sel.startsWith("EQ:")) {
+    const u = ui.state?.symbols?.find((x) => x.inst === ui.sel);
+    return { id: ui.sel, stock: true, label: u ? `${u.symbol} · ${u.tradable ? "stock" : "index"}` : ui.sel.slice(3), mult: 1, ltp: u?.ltp, tradable: !!u?.tradable };
   }
   const c = findContract(ui.sel);
   if (c) return { id: c.id, label: c.label, mult: c.mult, ltp: c.ltp, tradable: true };
@@ -269,7 +321,7 @@ function renderTicket() {
   const i = selInfo();
   $("#tkInst").textContent = i.label || "Pick a contract from the chain";
   const isIn = ui.state?.market?.code === "IN";
-  $("#tkUnit").textContent = i.id === "UND" ? "(shares)" : isIn ? `(lots · 1 lot = ${i.mult})` : `(contracts · ×${i.mult})`;
+  $("#tkUnit").textContent = i.stock ? "(shares)" : isIn ? `(lots · 1 lot = ${i.mult})` : `(contracts · ×${i.mult})`;
   if (i.ltp != null) $("#tkLimit").value = i.ltp;
   $("#tkLimit").step = ui.state?.market?.tick || 0.01;
   renderTicketEstimate();
@@ -280,16 +332,19 @@ function renderTicketEstimate() {
   const q = parseInt($("#tkQty").value || "0", 10);
   const px = ui.type === "LMT" ? parseFloat($("#tkLimit").value) : i.ltp;
   const el = $("#tkEst");
-  if (i.id === "UND" && i.tradable === false) { el.innerHTML = `<span class="down">Index is not tradable — use its options.</span>`; return; }
+  if (!i.id) { el.textContent = ""; return; }
+  if (i.stock && i.tradable === false) { el.innerHTML = `<span class="down">An index can't be bought directly — use its options.</span>`; return; }
   if (px == null || Number.isNaN(px)) { el.textContent = "No trade printed yet for this instrument at this time."; return; }
   const slip = ui.state?.broker?.slippage_pct;
-  el.innerHTML = `≈ ${money(q * px * i.mult)} premium (${q} × ${num(px)} × ${i.mult})` +
+  el.innerHTML = (i.stock ? `≈ ${money(q * px)} (${q} share${q === 1 ? "" : "s"} × ${num(px)})` : `≈ ${money(q * px * i.mult)} premium (${q} × ${num(px)} × ${i.mult})`) +
+    (i.stock && ui.side === "SELL" && !(ui.state?.positions || []).some((p) => p.inst === i.id && p.qty > 0) ? `<br><span class="muted">Selling without holding = short sale (intraday; 50% margin).</span>` : "") +
     (ui.type === "MKT" ? `<br>Market orders fill at the next real minute's open ${slip != null ? "± " + slip + "% slippage" : ""}.` : `<br>Fills only if a later real minute trades through your limit.`);
 }
 
 async function submitOrder() {
   const msg = $("#tkMsg");
   const i = selInfo();
+  if (!i.id) { msg.className = "tk-msg err"; msg.textContent = "Pick a stock in the watchlist or an option in the chain."; return; }
   const body = { inst: i.id, side: ui.side, qty: parseInt($("#tkQty").value, 10), type: ui.type, limit: ui.type === "LMT" ? parseFloat($("#tkLimit").value) : null };
   try {
     const r = await api("/api/order", body);
@@ -349,10 +404,11 @@ function drawChart() {
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.clearRect(0, 0, W, H);
   const bars = ui.chartBars;
-  const label = ui.chartInst === "UND" ? (ui.state?.symbol || "") : (findContract(ui.chartInst)?.label || ui.state?.positions?.find((p) => p.inst === ui.chartInst)?.label || ui.chartInst);
+  const ci = ui.chartInst || "";
+  const label = ci.startsWith("EQ:") ? ci.slice(3) : (findContract(ci)?.label || ui.state?.positions?.find((p) => p.inst === ci)?.label || ci);
   $("#chartTitle").textContent = label;
   $("#chartSub").textContent = bars.length ? `1-minute bars · ${bars.length} so far` : (ui.chartInstLoaded ? "no trades yet" : "loading…");
-  $("#chartUnd").classList.toggle("hidden", ui.chartInst === "UND");
+  $("#chartUnd").classList.toggle("hidden", ci.startsWith("EQ:"));
   if (!bars.length || !ui.state?.clock) return;
   const padL = 8, padR = 64, padT = 10, volH = 50, axisH = 18;
   const priceH = H - padT - volH - axisH - 6;
@@ -424,7 +480,17 @@ function bind() {
   $$("[data-adv]").forEach((b) => b.addEventListener("click", () => api("/api/clock", { action: "advance", value: parseFloat(b.dataset.adv) })));
   $("#btnClose").addEventListener("click", () => { if (confirm("Jump to the closing bell? Open positions will be closed and the day settled.")) api("/api/clock", { action: "close" }); });
   $("#expiry").addEventListener("change", (e) => { ui.expiry = e.target.value; ui.chain = null; $("#chain tbody").dataset.expiry = ""; pollChainOnce(); });
-  $("#chartUnd").addEventListener("click", () => { ui.sel = "UND"; setChart("UND"); renderTicket(); });
+  $("#chartUnd").addEventListener("click", () => selectSymbol(ui.symbol, true));
+  $("#watchForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const sym = $("#watchInput").value.trim().toUpperCase();
+    if (!sym) return;
+    try {
+      await api("/api/watch", { symbol: sym });
+      $("#watchInput").value = ""; $("#watchMsg").textContent = "";
+      selectSymbol(sym, true);
+    } catch (err) { $("#watchMsg").textContent = err.message; }
+  });
   $$("#tkSide button").forEach((b) => b.addEventListener("click", () => setSide(b.dataset.side)));
   $$("#tkType button").forEach((b) => b.addEventListener("click", () => setType(b.dataset.type)));
   $("#tkQty").addEventListener("input", renderTicketEstimate);
@@ -434,10 +500,14 @@ function bind() {
   $("#eodNew").addEventListener("click", () => { $("#eod").classList.add("hidden"); $("#setup").classList.remove("hidden"); });
   $("#eodStay").addEventListener("click", () => $("#eod").classList.add("hidden"));
   document.addEventListener("click", async (e) => {
-    const t = e.target.closest("[data-pick],[data-buy],[data-sell],[data-cancel],[data-exit]");
+    const t = e.target.closest("[data-pick],[data-buy],[data-sell],[data-cancel],[data-exit],[data-sym],[data-unwatch]");
     if (!t) return;
     e.preventDefault();
-    if (t.dataset.pick) pick(t.dataset.pick);
+    if (t.dataset.unwatch) {
+      e.stopPropagation();
+      try { await api("/api/unwatch", { symbol: t.dataset.unwatch }); } catch (err) { $("#watchMsg").textContent = err.message; }
+    } else if (t.dataset.sym) selectSymbol(t.dataset.sym, true);
+    else if (t.dataset.pick) pick(t.dataset.pick);
     else if (t.dataset.buy) pick(t.dataset.buy, "BUY");
     else if (t.dataset.sell) pick(t.dataset.sell, "SELL");
     else if (t.dataset.cancel) api("/api/cancel", { id: parseInt(t.dataset.cancel, 10) });

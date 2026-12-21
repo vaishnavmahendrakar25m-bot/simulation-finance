@@ -48,6 +48,9 @@ class MarketSpec:
     fee_per_contract: float = 0.0
     fee_per_order: float = 0.0
     fee_pct_sell_turnover: float = 0.0
+    eq_fee_per_order: float = 0.0
+    eq_fee_cap_pct: float = 0.0
+    eq_fee_pct_sell: float = 0.0
     short_margin_pct: float = 0.20
     short_margin_min_pct: float = 0.10
     risk_free_rate: float = 0.04
@@ -68,6 +71,7 @@ US_MARKET = MarketSpec("US", "America/New_York", time(9, 30), time(16, 0), "USD"
                        risk_free_rate=0.04)
 IN_MARKET = MarketSpec("IN", "Asia/Kolkata", time(9, 15), time(15, 30), "INR", 0.05,
                        fee_per_order=20.0, fee_pct_sell_turnover=0.001,
+                       eq_fee_per_order=20.0, eq_fee_cap_pct=0.001, eq_fee_pct_sell=0.00025,
                        short_margin_pct=0.12, short_margin_min_pct=0.06, risk_free_rate=0.065)
 
 

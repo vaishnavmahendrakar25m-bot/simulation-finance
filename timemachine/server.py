@@ -1,8 +1,9 @@
-"""Local web server for the Options Time Machine."""
+"""Local web server for the Trading Time Machine."""
 from __future__ import annotations
 
 import json
 import os
+import re
 import threading
 from datetime import date
 from pathlib import Path
@@ -24,7 +25,7 @@ SETTINGS_FILE = Path(os.environ.get("TM_SETTINGS", ROOT / "settings.json"))
 ACCOUNT_FILE = Path(os.environ.get("TM_ACCOUNT", ROOT / "account.json"))
 SECRET_KEYS = ("polygon_api_key", "upstox_access_token", "groww_access_token", "groww_api_key", "groww_api_secret")
 
-app = FastAPI(title="Options Time Machine")
+app = FastAPI(title="Trading Time Machine")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 _lock = threading.Lock()
@@ -78,7 +79,7 @@ class SettingsIn(BaseModel):
 
 class StartIn(BaseModel):
     provider: str
-    symbol: str
+    symbol: str            # one or more symbols, comma/space separated; the first is the main one
     date: Optional[str] = None
     capital: float = 100000
     continue_balance: bool = False
@@ -101,6 +102,10 @@ class OrderIn(BaseModel):
 
 class CancelIn(BaseModel):
     id: int
+
+
+class SymbolIn(BaseModel):
+    symbol: str
 
 
 # ---------------------------------------------------------------- routes
@@ -168,10 +173,13 @@ def start(body: StartIn):
         a.setdefault("history", []).append(summary)
         _write_json(ACCOUNT_FILE, a)
 
+    symbols = [x for x in re.split(r"[,\s]+", body.symbol.upper()) if x]
+    if not symbols:
+        raise HTTPException(400, "Enter at least one symbol")
     with _lock:
         if _session is not None:
             _session.stop()
-        _session = Session(provider, body.symbol, d, cash, auto, body.overrides)
+        _session = Session(provider, symbols, d, cash, auto, body.overrides)
         _session.on_settled = on_settled
     return {"ok": True}
 
@@ -205,12 +213,44 @@ def clock(body: ClockIn):
     return {"ok": True}
 
 
-@app.get("/api/chain")
-def chain(expiry: str):
+@app.post("/api/watch")
+def watch(body: SymbolIn):
+    s = _ready()
+    try:
+        sd = s.add_symbol(body.symbol)
+    except ProviderError as e:
+        raise HTTPException(400, str(e))
+    return {"symbol": sd.symbol, "status": sd.status}
+
+
+@app.post("/api/unwatch")
+def unwatch(body: SymbolIn):
     s = _ready()
     with s.lock:
-        s.request_expiry(expiry)
-        return s.chain(expiry)
+        try:
+            s.remove_symbol(body.symbol.upper())
+        except ProviderError as e:
+            raise HTTPException(400, str(e))
+    return {"ok": True}
+
+
+@app.get("/api/options")
+def options(symbol: str):
+    """Start loading a symbol's option contracts (lazily) and report their status."""
+    s = _ready()
+    sd = s.symbols.get(symbol.upper())
+    if sd is None:
+        raise HTTPException(404, "Symbol not in watchlist")
+    s.ensure_options(sd.symbol)
+    return {"symbol": sd.symbol, "opt_status": sd.opt_status, "opt_msg": sd.opt_msg, "expiries": sd.expiries}
+
+
+@app.get("/api/chain")
+def chain(symbol: str, expiry: str):
+    s = _ready()
+    with s.lock:
+        s.request_expiry(symbol.upper(), expiry)
+        return s.chain(symbol.upper(), expiry)
 
 
 @app.get("/api/bars")
@@ -225,11 +265,10 @@ def order(body: OrderIn):
     s = _ready()
     if s.settled:
         raise HTTPException(400, "Session is over. Start a new day.")
-    if body.inst != "UND" and body.inst not in s.contracts:
+    if not s.known(body.inst):
         raise HTTPException(400, "Unknown instrument")
     with s.lock:
-        if body.inst != "UND":
-            s.enqueue(body.inst, 0)
+        s.enqueue(body.inst, 0)
         o = s.broker.place(body.inst, body.side, body.qty, body.type, body.limit, s.clock.now())
         s.tick()
     return {"id": o.id, "status": o.status, "note": o.note}

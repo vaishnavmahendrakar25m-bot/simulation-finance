@@ -23,7 +23,7 @@ class DataView(Protocol):
     def bars(self, inst: str): ...
     def instrument(self, inst: str) -> dict: ...
     def ltp(self, inst: str, sim: float) -> Optional[float]: ...
-    def underlying_price(self, sim: float) -> Optional[float]: ...
+    def underlying_price(self, inst: str, sim: float) -> Optional[float]: ...
 
 
 @dataclass
@@ -33,6 +33,10 @@ class BrokerConfig:
     fee_per_contract: float = 0.0
     fee_per_order: float = 0.0
     fee_pct_sell_turnover: float = 0.0
+    # stocks: brokerage = min(per order, cap % of turnover) + % of sell turnover (taxes)
+    eq_fee_per_order: float = 0.0
+    eq_fee_cap_pct: float = 0.0
+    eq_fee_pct_sell: float = 0.0
     slippage_pct: float = 0.5          # % of price added to MARKET fills (min one tick)
     participation: float = 1.0         # max share of each bar's real volume you can take
     short_margin_pct: float = 0.20
@@ -109,25 +113,35 @@ class Broker:
         return cash + val
 
     def margin_required(self, sim: float, positions=None) -> float:
+        """Margin blocked for short positions, on top of the sale proceeds (which stay in cash
+        but are already offset in equity by the position's negative value)."""
         positions = self.positions if positions is None else positions
-        S = self.data.underlying_price(sim)
         req = 0.0
         for p in positions.values():
             if p.qty >= 0:
                 continue
             info = self.data.instrument(p.inst)
             m = self.mark(p.inst, sim) or p.avg
+            S = self.data.underlying_price(p.inst, sim) if info.get("is_option") else None
             if info.get("is_option") and S:
                 K = info["strike"]
                 otm = max(K - S, 0.0) if info["right"] == "C" else max(S - K, 0.0)
-                per_unit = m + max(self.cfg.short_margin_pct * S - otm, self.cfg.short_margin_min_pct * S)
+                per_unit = max(self.cfg.short_margin_pct * S - otm, self.cfg.short_margin_min_pct * S)
             else:
-                per_unit = m * (1 + self.cfg.short_stock_margin_pct)
+                per_unit = m * self.cfg.short_stock_margin_pct
             req += per_unit * p.mult * abs(p.qty)
         return req
 
     # --------------------------------------------------------------- fees
     def _fees(self, order: Order, qty: int, price: float, mult: float) -> float:
+        if not self.data.instrument(order.inst).get("is_option"):
+            turnover = qty * price * mult
+            f = self.cfg.eq_fee_per_order if order.filled == 0 else 0.0  # brokerage once per order
+            if self.cfg.eq_fee_cap_pct > 0:
+                f = min(f, self.cfg.eq_fee_cap_pct * turnover)
+            if order.side == "SELL":
+                f += self.cfg.eq_fee_pct_sell * turnover
+            return round(f, 4)
         f = self.cfg.fee_per_contract * qty
         if order.filled == 0:
             f += self.cfg.fee_per_order

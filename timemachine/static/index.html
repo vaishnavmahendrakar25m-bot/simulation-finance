@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Options Time Machine</title>
+<title>Trading Time Machine</title>
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">⏪ Options Time Machine</div>
+  <div class="brand">⏪ Trading Time Machine</div>
   <span id="dataBadge" class="badge">—</span>
   <div class="replay-info"><span id="hdrSymbol">—</span> · <span id="hdrDate">—</span></div>
   <div class="clock" id="clock">--:--:--</div>
@@ -37,10 +37,20 @@
 <div id="banner" class="banner hidden"></div>
 
 <main class="grid">
+  <section class="panel watch-panel">
+    <div class="panel-head"><strong>Watchlist</strong><span class="muted small">stocks &amp; indices</span></div>
+    <form class="watch-add" id="watchForm">
+      <input id="watchInput" placeholder="Add symbol, e.g. TCS" autocomplete="off">
+      <button type="submit" class="small">Add</button>
+    </form>
+    <div id="watchMsg" class="tk-msg err small"></div>
+    <table class="watch" id="watch"></table>
+  </section>
+
   <section class="panel chart-panel">
     <div class="panel-head">
       <div><strong id="chartTitle">—</strong> <span id="chartSub" class="muted"></span></div>
-      <button id="chartUnd" class="small">Show underlying</button>
+      <button id="chartUnd" class="small">Back to stock chart</button>
     </div>
     <canvas id="chart"></canvas>
     <div class="und-stats" id="undStats"></div>
@@ -49,7 +59,7 @@
   <section class="panel side">
     <div class="panel-head"><strong>Order ticket</strong></div>
     <div class="ticket">
-      <div class="ticket-inst" id="tkInst">Pick a contract from the chain</div>
+      <div class="ticket-inst" id="tkInst">Pick a stock or an option</div>
       <div class="seg" id="tkSide">
         <button data-side="BUY" class="buy active">BUY</button>
         <button data-side="SELL" class="sell">SELL</button>
@@ -71,13 +81,14 @@
 
   <section class="panel chain-panel">
     <div class="panel-head">
-      <div><strong>Option chain</strong> <span class="muted" id="chainSpot"></span></div>
+      <div><strong id="chainTitle">Options</strong> <span class="muted" id="chainSpot"></span></div>
       <div>
         <select id="expiry"></select>
         <span class="muted" id="loadInfo"></span>
       </div>
     </div>
-    <div class="chain-wrap">
+    <div id="chainMsg" class="empty hidden"></div>
+    <div class="chain-wrap" id="chainWrap">
       <table class="chain" id="chain">
         <thead>
           <tr><th colspan="6" class="calls">CALLS</th><th></th><th colspan="6" class="puts">PUTS</th></tr>
@@ -108,12 +119,13 @@
   <div class="modal-box">
     <h2>⏪ Step into yesterday's market</h2>
     <p class="muted">You'll replay a past trading day minute by minute with real recorded prices and
-      volumes. Your orders fill only against what actually traded.</p>
+      volumes. Trade stocks and their options; orders fill only against what actually traded.</p>
     <label>Data source <select id="suProvider"></select></label>
     <label id="suDemoWrap">Demo market
       <select id="suDemoMarket"><option value="US">US (SPY, QQQ, AAPL…)</option><option value="IN">India (NIFTY, BANKNIFTY…)</option></select>
     </label>
-    <label>Symbol <input id="suSymbol" value="NIFTY" placeholder="NIFTY, BANKNIFTY, RELIANCE / SPY, AAPL"></label>
+    <label>Symbols <input id="suSymbol" value="NIFTY, RELIANCE, HDFCBANK" placeholder="e.g. NIFTY, RELIANCE, TCS  /  SPY, AAPL, TSLA">
+      <span class="muted small">Stocks and/or indices, comma-separated. You can add more during the replay.</span></label>
     <label>Replay date <input id="suDate" type="date">
       <span class="muted small">Default: the previous trading day ("yesterday").</span></label>
     <label>Practice capital <input id="suCapital" type="number" min="1" step="1000" value="100000"></label>
@@ -121,10 +133,11 @@
     <details>
       <summary>Fill & cost assumptions</summary>
       <label>Market-order slippage (% of price) <input id="suSlip" type="number" step="0.05" value="0.5"></label>
-      <label>Lot size override (India; blank = from the exchange list) <input id="suLot" type="number" min="1" step="1" placeholder="e.g. 65"></label>
+      <label>Lot size override for the first symbol's options (India; blank = from the exchange list) <input id="suLot" type="number" min="1" step="1" placeholder="e.g. 65"></label>
       <label>Max share of each minute's real volume you can take <input id="suPart" type="number" step="0.1" min="0.01" max="1" value="1"></label>
-      <p class="muted small">Fees and margin defaults come from the market (US: $0.65/contract; India: ₹20/order + 0.1% on sell premium).
-        Short options need margin ≈ premium + 20% (US) / 12% (India) of spot minus the out-of-the-money amount.</p>
+      <p class="muted small">Charges — US: options $0.65/contract, stocks free. India: options ₹20/order + 0.1% of sell premium;
+        stocks ₹20 or 0.1% per order (whichever is lower) + 0.025% on sells.
+        Short options block ≈ 20% (US) / 12% (India) of spot minus the out-of-the-money amount; short stock blocks 50%.</p>
     </details>
     <div class="row">
       <button id="suStart" class="primary wide">Start the time machine</button>

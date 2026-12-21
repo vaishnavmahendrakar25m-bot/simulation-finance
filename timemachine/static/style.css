@@ -20,6 +20,7 @@ input[type=number] { width: 100%; }
 
 .topbar { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; position: sticky; top: 0; z-index: 5; }
 .brand { font-weight: 700; font-size: 15px; }
+.replay-info { max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .badge { padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; background: var(--panel2); }
 .badge.real { background: rgba(38,162,105,.2); color: #57d68d; }
 .badge.demo { background: rgba(210,153,34,.2); color: #f0c050; }
@@ -28,7 +29,22 @@ input[type=number] { width: 100%; }
 .spacer { flex: 1; }
 .banner { padding: 8px 14px; background: rgba(210,153,34,.15); color: #f0c050; border-bottom: 1px solid var(--line); }
 
-.grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-areas: "chart side" "chain side" "book book"; gap: 10px; padding: 10px; }
+.grid { display: grid; grid-template-columns: 240px minmax(0, 1fr) 320px; grid-template-areas: "watch chart side" "watch chain side" "book book book"; gap: 10px; padding: 10px; }
+.watch-panel { grid-area: watch; display: flex; flex-direction: column; }
+.watch-add { display: flex; gap: 6px; padding: 8px; border-bottom: 1px solid var(--line); }
+.watch-add input { flex: 1; min-width: 0; text-transform: uppercase; }
+#watchMsg { padding: 0 8px; min-height: 0; }
+.watch { overflow: auto; }
+.watch td { padding: 7px 8px; border-bottom: 1px solid var(--line); cursor: pointer; font-variant-numeric: tabular-nums; }
+.watch td:not(:first-child) { text-align: right; }
+.watch tr:hover td { background: var(--panel2); }
+.watch tr.sel td { background: rgba(76,141,255,.12); }
+.watch tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.watch .sym { font-weight: 600; }
+.watch .sub { font-size: 11px; color: var(--muted); }
+.watch .x { visibility: hidden; padding: 0 5px; font-size: 11px; line-height: 16px; }
+.watch tr:hover .x { visibility: visible; }
+.empty { padding: 18px; color: var(--muted); text-align: center; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .chart-panel { grid-area: chart; } .side { grid-area: side; } .chain-panel { grid-area: chain; } .book-panel { grid-area: book; }
 .panel-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--panel2); gap: 8px; }
@@ -89,5 +105,5 @@ table { border-collapse: collapse; width: 100%; }
 .eod-big { font-size: 28px; font-weight: 700; }
 
 @media (max-width: 900px) {
-  .grid { grid-template-columns: 1fr; grid-template-areas: "chart" "side" "chain" "book"; }
+  .grid { grid-template-columns: 1fr; grid-template-areas: "watch" "chart" "side" "chain" "book"; }
 }

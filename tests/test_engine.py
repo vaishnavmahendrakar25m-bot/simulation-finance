@@ -29,7 +29,7 @@ class FakeData:
     def ltp(self, inst, sim):
         return Series(self._bars[inst]).ltp(sim)[0]
 
-    def underlying_price(self, sim):
+    def underlying_price(self, inst, sim):
         return self.S
 
 
@@ -110,22 +110,28 @@ def test_insufficient_cash_rejected_and_pnl():
 
 def test_demo_session_end_to_end():
     p = DemoProvider({"demo_market": "IN"})
-    s = Session(p, "NIFTY", date(2026, 12, 18), 500_000, auto_date=False, overrides={"slippage_pct": 0})
+    s = Session(p, ["NIFTY", "RELIANCE"], date(2026, 12, 18), 500_000, auto_date=False,
+                overrides={"slippage_pct": 0})
     for _ in range(100):
         if s.status != "loading":
             break
         time.sleep(0.05)
     assert s.status == "ready", s.error
     st = s.state()
-    assert st["underlying"]["tradable"] is False
-    exp = s.expiries[0]
+    assert [x["symbol"] for x in st["symbols"]] == ["NIFTY", "RELIANCE"]
+    s.ensure_options("NIFTY")
     for _ in range(200):
-        ch = s.chain(exp)
+        if s.symbols["NIFTY"].opt_status == "ready" and s.symbols["RELIANCE"].status == "ready":
+            break
+        time.sleep(0.02)
+    exp = s.symbols["NIFTY"].expiries[0]
+    for _ in range(200):
+        ch = s.chain("NIFTY", exp)
         if all(r.get("call", {}).get("loaded") for r in ch["rows"]):
             break
         time.sleep(0.05)
     s.clock.advance(30 * 60)
-    ch = s.chain(exp)
+    ch = s.chain("NIFTY", exp)
     atm = min(ch["rows"], key=lambda r: abs(r["strike"] - ch["spot"]))
     cid = atm["call"]["id"]
     with s.lock:
@@ -133,12 +139,18 @@ def test_demo_session_end_to_end():
     s.clock.advance(5 * 60)
     s.tick()
     assert o.status == "FILLED", o.note
-    # the index itself cannot be traded
-    assert s.broker.place("UND", "BUY", 1, "MKT", None, s.clock.now()).status == "REJECTED"
+    # the index itself cannot be traded, but a stock can
+    assert s.broker.place("EQ:NIFTY", "BUY", 1, "MKT", None, s.clock.now()).status == "REJECTED"
+    with s.lock:
+        so = s.broker.place("EQ:RELIANCE", "BUY", 10, "MKT", None, s.clock.now())
+    s.clock.advance(120)
+    s.tick()
+    assert so.status == "FILLED", so.note
+    assert s.broker.positions["EQ:RELIANCE"].qty == 10
     s.clock.jump_to(s.clock.end)
     s.tick()
     assert s.settled and all(p.qty == 0 for p in s.broker.positions.values())
-    assert s.summary["trades"] == 1
+    assert s.summary["trades"] == 2 and s.summary["symbol"] == "NIFTY, RELIANCE"
     s.stop()
 
 
@@ -150,3 +162,23 @@ def test_no_lookahead_in_series():
     assert sr.ltp(M + 60)[0] == 3        # bar 1 just opened
     assert sr.volume(M + 90) == 10       # bar 1 not complete -> not counted
     assert len(sr.visible(M + 90)) == 1
+
+
+class StockData(FakeData):
+    def instrument(self, inst):
+        return {"multiplier": 1.0, "is_option": False, "vol_divisor": 1.0, "tradable": True, "symbol": "X"}
+
+
+def test_stock_fees_and_short_margin():
+    bars = [bar(0, 100, 100, 100, 100, 10_000), bar(1, 100, 100, 100, 100, 10_000),
+            bar(2, 100, 100, 100, 100, 10_000)]
+    cfg = BrokerConfig(slippage_pct=0, eq_fee_per_order=20, eq_fee_cap_pct=0.001, eq_fee_pct_sell=0.00025)
+    b = Broker(StockData(bars), 10_000, cfg)
+    o = b.place("OPT", "BUY", 50, "MKT", None, M + 30)          # 5,000 turnover
+    b.process(M + 61)
+    assert o.status == "FILLED" and math.isclose(o.fees, 5.0)  # min(20, 0.1% of 5,000)
+    s = b.place("OPT", "SELL", 150, "MKT", None, M + 90)        # sell 50, then short 100
+    b.process(M + 121)
+    assert s.status == "FILLED" and b.positions["OPT"].qty == -100
+    # short 100 @ 100 with 50% margin -> 5,000 blocked; proceeds are not double counted
+    assert math.isclose(b.margin_required(M + 121), 5_000.0)

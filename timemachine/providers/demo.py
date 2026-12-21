@@ -12,7 +12,8 @@ from datetime import date, datetime, timedelta
 from .base import Bar, Contract, Provider, US_MARKET, IN_MARKET
 from ..pricing import bs_price
 
-DEMO_PRICES = {"NIFTY": 24500.0, "BANKNIFTY": 52000.0, "RELIANCE": 1300.0,
+DEMO_PRICES = {"NIFTY": 24500.0, "BANKNIFTY": 52000.0, "RELIANCE": 1300.0, "TCS": 3400.0, "INFY": 1600.0,
+               "HDFCBANK": 1700.0, "ICICIBANK": 1250.0, "SBIN": 800.0, "MSFT": 450.0, "NVDA": 180.0,
                "SPY": 600.0, "QQQ": 520.0, "AAPL": 230.0, "TSLA": 350.0}
 IN_LOTS = {"NIFTY": 75, "BANKNIFTY": 35}
 
