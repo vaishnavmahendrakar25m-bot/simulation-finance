@@ -20,11 +20,14 @@ were live.
 ## Run it (on your own computer)
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv              # Windows: py -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python run.py                      # opens http://127.0.0.1:8765
 ```
+
+On a Mac the command is `python3`, not `python`. After you activate the `.venv`, plain
+`python`/`pip` work. Next time you only need `source .venv/bin/activate` and `python run.py`.
 
 Then click **⚙ Settings** and add a data key. You can also pick **Demo** in the start dialog to try
 the app first.
