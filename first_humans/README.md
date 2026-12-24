@@ -1,6 +1,10 @@
 # First humans
 
-Two experiments. **`free/`** is the autonomous one: sixteen agents, no turns, rules, events, names or personalities; they talk and act freely and the world only relays and records (`live.py`, `PROMPT.md`, raw record in `run/world.json`, notes and full conversation in `index.html`). Start another with `FH_RUN=<dir> FH_MINUTES=12` and one agent per body, all at once. The notes in `free/index.html` describe the recorded run only.
+Three experiments.
+
+**`situations/`** puts sixteen autonomous agents through five days of hunger, cold, too little shelter, nesting birds, an eclipse, a storm, dreams of each other and a death, without ever mentioning love, sex, fighting or god to them (`live.py`, `PROMPT.md`, raw record in `run/world.json`). `build.py` writes `log.js` for the notes page (`index.html`) and fails if any quote on it is not word for word in the record. Known flaws of the recorded run, left as they happened: a person can only eat when they next act, so Hum died holding enough food to live; bodies cannot be carried, so Hesh stayed in the valley after her burial; food shared only in words did not count; asking for food through `take` was settled by strength. New run: `FH_RUN=<dir>`, one agent per body, all at once.
+
+**`free/`** is the autonomous one: sixteen agents, no turns, rules, events, names or personalities; they talk and act freely and the world only relays and records (`live.py`, `PROMPT.md`, raw record in `run/world.json`, notes and full conversation in `index.html`). Start another with `FH_RUN=<dir> FH_MINUTES=12` and one agent per body, all at once. The notes in `free/index.html` describe the recorded run only.
 
 The rest of this folder is the earlier, structured experiment:
 
