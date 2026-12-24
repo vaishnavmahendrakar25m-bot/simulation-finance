@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The first humans</title>
+<meta name="claude:search" content="A replay of a simulation in which ten AI agents with emotions live as the first humans for 14 moons. Step through each moon on a painted map, read what each person said and privately thought, follow one life, and see how group feelings changed. Drawn like a cave painting in ochre and charcoal. An agent-based social simulation story.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light;--g:#dc9350;--d:#241410;--w:#fff3dc;--r:#8a1a10;--deep:#c9793a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--g);color:var(--d);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:28px max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3{font-family:Grenze,Georgia,serif;line-height:1.05;margin:0}h1{font-size:clamp(34px,5vw,52px);max-width:22ch}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:23px}
+p{margin:.5em 0;max-width:68ch}
+#top{padding-bottom:0}#map{display:block;width:100%;height:auto;margin-top:8px}
+#map text{font:700 16px "Alegreya Sans",sans-serif;fill:var(--d);text-anchor:middle}#map .pl{font:700 24px Grenze,serif}
+.who{cursor:pointer;transition:transform .9s ease}.who .hit{fill:transparent}.who:focus-visible{outline:3px solid var(--w)}
+.dark{background:var(--d);color:var(--w)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,select{font:700 16px "Alegreya Sans",sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:4px;background:var(--g);color:var(--d);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--w);outline-offset:2px}
+input[type=range]{flex:1 1 200px;height:44px;accent-color:var(--g)}
+#now{font:700 26px Grenze,serif;min-width:9.5em}
+#ev{list-style:none;padding:0;margin:14px 0 0;columns:2 340px;column-gap:36px}#ev li{padding:3px 0;break-inside:avoid}#ev .big{font-weight:700;color:#ffb37a}
+.vh{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}.vh select{background:var(--d);color:var(--w)}
+#vo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px 36px}
+#vo p{margin:.25em 0}#vo small{font-size:15px}#vo i{display:block}
+.red{background:var(--r);color:var(--w)}
+#em{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px 28px;margin-top:18px}
+#em svg{width:100%;height:92px;display:block;cursor:crosshair}#em b{font-size:18px}#em span{float:right;font-size:18px;font-weight:700}
+#fi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px 40px;margin-top:18px}
+#fi button{background:var(--d);color:var(--w)}
+#ca{padding-left:1.1em;max-width:75ch}#ca li{margin:.7em 0}
+@media(prefers-reduced-motion:reduce){.who{transition:none}}
+</style></head><body>
+<section class="band" id="top"><div class="in">
+<h1>Ten strangers woke by a river. They shared, stole, judged and mourned.</h1>
+<p>Ten AI agents, each with a private mind and eight feelings, lived 14 moons as the first humans. Nobody wrote their choices. Press play, or tap a person to follow their life.</p>
+<svg id="map" role="img" aria-label="Map of the five places and where each person is this moon"></svg></div></section>
+<section class="band dark"><div class="in">
+<div class="ctl"><span id="now" aria-live="polite"></span><button id="prev">Back</button><button id="play">Play</button><button id="next">Next</button><input type="range" id="moon" min="1" max="14" value="1" aria-label="Moon"></div>
+<ul id="ev"></ul></div></section>
+<section class="band"><div class="in"><div class="vh"><h2 id="vt"></h2><select id="sel" aria-label="Whose voice"></select></div><div id="vo"></div></div></section>
+<section class="band red"><div class="in"><h2>Joy peaked with the birth and collapsed with the first death</h2>
+<p>Average of everyone living, 0 to 10. Tap a chart to jump to that moon.</p><div id="em"></div></div></section>
+<section class="band"><div class="in"><h2>What emerged</h2><div id="fi"></div></div></section>
+<section class="band dark"><div class="in"><h2>What not to take from this</h2><ul id="ca">
+<li><b>A bug of mine helped kill Iri.</b> Dov built a wall at the river, but its description mentioned “sharp sticks”, so the engine filed it as a spear. Replaying the same choices with that fixed, Iri is still alive after moon 11. The story above is the original run, unaltered.</li>
+<li><b>The guilt is partly unearned.</b> Everyone acts at once. Iri’s last plea reached the others together with the news of the death, and the plea before that was spoken alone on the ridge. They blame themselves for ignoring a call they had no chance to answer.</li>
+<li><b>Some of it was set up.</b> I scheduled the seasons, lightning, two cat attacks, the birth, the sickness and the distant smoke, and gave each person a temperament. The gifts, objects, words, theft, confrontation and mourning were the agents’ own.</li>
+<li><b>Feelings are partly mechanical.</b> A gift or comfort adds love and a death adds sadness by rule. The agents set the rest themselves.</li>
+<li><b>This is not evidence about prehistory.</b> The agents are language models steeped in human stories, and this is one run. Nobody ever struck anyone, which may say more about the models than about people.</li></ul></div></section>
+<script>
+{const L=/*DATA*/;
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const N=Object.keys(L[0].a),F=['joy','fear','love','sadness','anger','jealousy','curiosity','shame'];
+const verb={gather:'gathered food',hunt:'went hunting',rest:'rested',explore:'explored',tend:'tended',comfort:'comforted',make:'made something',feed_fire:'fed the fire',take_fire:'tried to carry fire',steal:'stole from',strike:'struck'};
+let m=1,who='',timer=0,narrow=null,P;
+const W={ridge:[500,90,4],cave:[135,150,3],river:[520,350,5],forest:[140,390,3],plain:[868,270,3]},S={ridge:[210,90,4],cave:[80,262,2],plain:[338,262,2],forest:[80,425,2],river:[210,560,5]};
+const tree=(x,y,s=1)=>`<path transform="translate(${x} ${y})scale(${s})" d="M-4 0Q0-30-3-55L-20-78M-2-45L18-74M-3-55Q0-70 0-92" stroke="var(--d)" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+const deer=(x,y,s=1)=>`<path transform="translate(${x} ${y})scale(${s})" d="M0 0Q22-12 48-3L60-22Q55-34 48-42M60-22Q66-34 74-40M60-22L74-17L62-8L52 10L56 36L49 36L43 14L14 13L10 37L3 37L2 12Z" fill="var(--r)" stroke="var(--r)" stroke-width="3" stroke-linejoin="round"/>`;
+function ground(){const q=narrow,p=P;
+return q?`<path d="M0 175L70 110L130 40L205 12L290 48L350 112L420 170V200H0Z" fill="var(--deep)"/><path d="M8 300Q5 185 80 182Q152 185 150 300Z" fill="var(--d)"/><path d="M0 505Q110 470 210 500T420 485V690H0Z" fill="var(--w)" opacity=".55"/>${tree(24,405,.8)}${tree(142,440,.9)}${deer(272,335,.75)}${deer(350,342,.6)}`
+:`<path d="M250 215L345 120L420 40L510 8L610 50L690 130L760 215Z" fill="var(--deep)"/><path d="M40 205Q36 62 135 58Q236 62 232 205Z" fill="var(--d)"/><path d="M290 330Q400 270 540 300T1000 390V520H230Q250 390 290 330Z" fill="var(--w)" opacity=".55"/>${tree(40,370)}${tree(235,345,.8)}${tree(55,500,.9)}${tree(225,480)}${deer(755,215)}${deer(885,190,.8)}`}
+const label=()=>Object.entries(narrow?{ridge:[210,190],cave:[80,322],plain:[338,400],forest:[80,480],river:[210,682]}:{ridge:[500,238],cave:[135,235],plain:[868,340],forest:[140,460],river:[560,508]}).map(([k,[x,y]])=>`<text class="pl" x="${x}" y="${y}">The ${k}</text>`).join('');
+const fig=n=>`<g class="who" id="f-${n}" tabindex="0" role="button" aria-label="Follow ${n}"><rect class="hit" x="-32" y="-46" width="64" height="70"/><g class="b" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-34" r="6"/><path d="M0-26V-8L-9 7M0-8L9 7M-14-12L0-22L14-14"/>${n=='Bru'?'<path d="M-5-40Q-14-44-12-52M5-40Q14-44 12-52" stroke-width="3" class="horn"/>':''}${n=='Sefa'?'<circle class="kid" cx="16" cy="-19" r="3"/>':''}</g><text y="23">${n}</text></g>`;
+function build(){narrow=innerWidth<620;P=narrow?S:W;$('map').setAttribute('viewBox',narrow?'0 0 420 695':'0 0 1000 520');
+$('map').innerHTML=ground()+label()+'<g id="fire"></g>'+N.map(fig).join('');
+N.forEach(n=>{const e=$('f-'+n),f=()=>{who=who==n?'':n;draw()};e.onclick=f;e.onkeydown=k=>{if(k.key=='Enter'||k.key==' '){k.preventDefault();f()}}})}
+function draw(){const l=L[m-1],at={};
+N.forEach(n=>{const a=l.a[n];if(!a.dead)(at[a.place]??=[]).push(n)});
+for(const pl in at){const [x,y,c]=P[pl],g=at[pl],dx=narrow?72:88;g.forEach((n,i)=>{const r=Math.floor(i/c),k=Math.min(c,g.length-r*c);put(n,x+(i%c-(k-1)/2)*dx,y+r*(narrow?78:80),pl)})}
+N.filter(n=>l.a[n].dead).forEach(n=>put(n,narrow?380:950,narrow?655:485,'river',1));
+function put(n,x,y,pl,dead){const e=$('f-'+n),b=e.querySelector('.b');e.setAttribute('transform',`translate(${x} ${y})`);e.style.transform=`translate(${x}px,${y}px)`;b.setAttribute('transform',dead?'rotate(90 0 -8)':'');
+const c=dead?'var(--r)':who==n?(pl=='cave'?'var(--g)':'var(--r)'):pl=='cave'?'var(--w)':'var(--d)';b.style.stroke=c;e.querySelector('text').style.fill=c;
+const h=e.querySelector('.horn');if(h)h.style.display=m>1?'':'none';const k=e.querySelector('.kid');if(k)k.style.display=m>6?'':'none'}
+$('fire').innerHTML=Object.keys(l.f).map(k=>{const q=narrow?{ridge:[210,22],river:[395,530]}:{ridge:[510,22],river:[775,372]};const [x,y]=q[k]||P[k];return `<g transform="translate(${x} ${y})"><path d="M0 14Q-20 8-13-10Q-6-6-6-14Q0-24 2-36Q16-20 14-4Q12 12 0 14Z" fill="var(--r)"/><path d="M1 12Q-8 8-4-3Q2-8 3-15Q10-2 7 7Q5 12 1 12Z" fill="var(--w)"/></g>`}).join('');
+$('now').textContent=`Moon ${m}, ${l.s} season`;$('moon').value=m;$('prev').disabled=m<2;$('next').disabled=m>13;
+const big=['death','birth','world','steal','make','hunt'];$('ev').innerHTML=l.e.map(([k,t])=>`<li${big.slice(0,4).includes(k)?' class="big"':''}>${esc(t)}</li>`).join('')||'<li>A quiet moon.</li>';
+const card=(l,n,h)=>{const d=l.d[n];return `<article><h3>${h}</h3><small>${esc((verb[d.do]||d.do)+(['tend','comfort','steal','strike'].includes(d.do)?' '+d.t:'')+(d.w?': '+d.w:'')+', at the '+l.a[n].place)}</small>${d.say?`<p>“${esc(d.say)}”</p>`:'<p>Said nothing.</p>'}<i>Thought: ${esc(d.th)}</i></article>`};
+$('vt').textContent=who?`${who}’s life`:`What they said and thought in moon ${m}`;$('sel').value=who;
+$('vo').innerHTML=who?L.filter(l=>l.d[who]).map((l,i)=>card(l,who,'Moon '+l.m)).join(''):Object.keys(l.d).map(n=>card(l,n,n)).join('');
+$('em').innerHTML=F.map(f=>{const v=L.map(l=>l.g[f]),X=i=>4+i*(232/13),Y=k=>84-k*7.8;return `<div><b>${f[0].toUpperCase()+f.slice(1)}</b><span>${v[m-1].toFixed(1)}</span><svg data-e viewBox="0 0 240 92" preserveAspectRatio="none" role="img" aria-label="${f} by moon: ${v.join(', ')}"><path d="M4 84H236M4 6H236" stroke="#fff3dc" stroke-opacity=".25" vector-effect="non-scaling-stroke"/><path d="M${X(m-1)} 6V84" stroke="#fff3dc" stroke-opacity=".6" vector-effect="non-scaling-stroke"/><path d="M${v.map((k,i)=>X(i)+' '+Y(k)).join('L')}" fill="none" stroke="#ffb37a" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M${X(m-1)} ${Y(v[m-1])}h.01" stroke="#fff3dc" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div>`}).join('')}
+const go=k=>{m=Math.max(1,Math.min(14,k));draw()},stop=()=>{clearInterval(timer);timer=0;$('play').textContent='Play'};
+$('prev').onclick=()=>{stop();go(m-1)};$('next').onclick=()=>{stop();go(m+1)};$('moon').oninput=e=>{stop();go(+e.target.value)};
+$('play').onclick=()=>{if(timer)return stop();if(m>13)go(1);$('play').textContent='Pause';timer=setInterval(()=>{go(m+1);if(m>13)stop()},3500)};
+$('sel').innerHTML='<option value="">Everyone, this moon</option>'+N.map(n=>`<option value="${n}">${n}, whole life</option>`).join('');$('sel').onchange=e=>{who=e.target.value;draw()};
+$('em').onclick=e=>{const s=e.target.closest('svg');if(s){const r=s.getBoundingClientRect();stop();go(1+Math.round((e.clientX-r.left)/r.width*13))}};
+const T=[['Giving came first, and so did keeping count',2,'Ama fed Oru in the first moon. By the second he had scratched it on a stone, a “keep-mark”, so it would not go away. There were 41 gifts of food in all. Ama also privately tallied who never gave back.'],
+['Status needed an audience',2,'Bru tied horns to his head “so all see me from far”. In moon 3 he called everyone to hunt behind him and nobody came. By moon 14 he was sharing out his kill to five people, still asking them to walk with him.'],
+['Fire became property at once',5,'Seven people climbed to the burning tree. Bru claimed it because he fed it; Nim because she carried it, “it knows my hand”. Dov, who stayed low at the river away from it, was the one the cat tore.'],
+['One child, four names',8,'Ama said Ilu, Kesh Pip-small, Tali Peep, and Sefa Pim. Sefa settled it later: “All her names are hers.” Oru saw an answer to the river: things do not only go away.'],
+['One theft became a public trial',10,'Nim took three food from Sefa while Sefa was nursing the sick. Five people confronted her the next moon. Nobody hit her. She gave back one, lied about it, later admitted it, then made the baby a rattle.'],
+['The outsider was the one who died',11,'Iri mocked the others’ gifts and envied them: “nobody made a thing for me.” Iri is the only one of the ten who never received any food, and never gave any.'],
+['Grief changed what they did',14,'They coined words for death: gone-still, the Far-Going, the Stop. When wounded Goro pleaded in moon 13, three people tended him and two fed him. Kesh went looking for where Iri’s “moving” had gone, and made a bone flute so nobody far away is alone.']];
+$('fi').innerHTML=T.map(([h,k,t])=>`<article><h3>${h}</h3><p>${t}</p><button data-m="${k}">See moon ${k}</button></article>`).join('');
+$('fi').onclick=e=>{const k=e.target.dataset.m;if(k){stop();who='';go(+k);$('map').scrollIntoView({block:'start'})}};
+const ro=new ResizeObserver(()=>{if((innerWidth<620)!==narrow){build();draw()}});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({m,who}));const start=d=>{m=d?.m||1;who=d?.who||'';build();draw();ro.observe(document.body)};hot?.ready?hot.ready(start):start(hot?.data)}
+</script></body></html>

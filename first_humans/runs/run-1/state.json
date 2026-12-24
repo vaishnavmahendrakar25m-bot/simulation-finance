@@ -1,0 +1,8095 @@
+{
+ "moon": 15,
+ "since": 1798112684.6549568,
+ "pending": {},
+ "fires": {
+  "river": 3
+ },
+ "shelter": {},
+ "objects": [
+  {
+   "what": "twist and knot the bending reeds into a thing that can hold many small things, or catch the swimming things",
+   "by": "Kesh",
+   "place": "river",
+   "moon": 1
+  },
+  {
+   "what": "a flat river stone with scratched marks: a line for the water going away, and a small mark coming back toward it for Ama giving me food, so ",
+   "by": "Oru",
+   "place": "river",
+   "moon": 2
+  },
+  {
+   "what": "a tall head-thing from the horns of the dead animal, tied with reeds, so all see me from far",
+   "by": "Bru",
+   "place": "river",
+   "moon": 2
+  },
+  {
+   "what": "a ring of dry reeds and small stones around where Ama sits, that rattles when anything comes close, so she is not surprised in the dark",
+   "by": "Dov",
+   "place": "river",
+   "moon": 3
+  },
+  {
+   "what": "a soft deep bed of crushed dry reeds and grass, shaped like two cupped hands, to keep safe and warm whatever comes out of my belly, and for ",
+   "by": "Sefa",
+   "place": "river",
+   "moon": 4
+  },
+  {
+   "what": "a wide holder of reeds and leaves lined with river mud, that carries water to Sefa where she lies so she does not have to get up",
+   "by": "Ama",
+   "place": "river",
+   "moon": 5
+  },
+  {
+   "what": "a small hand-shaker of hollow reed with tiny pebbles inside, tied with soft grass, that sounds so the little one does not stop",
+   "by": "Nim",
+   "place": "river",
+   "moon": 13
+  },
+  {
+   "what": "a hollow bone from the great dead animal, with holes pecked in it, that cries loud when I breathe into it, to call anyone far away so nobody",
+   "by": "Kesh",
+   "place": "cave",
+   "moon": 14
+  }
+ ],
+ "child": {
+  "alive": true,
+  "health": 10,
+  "with": "Sefa",
+  "born": 7
+ },
+ "log": [
+  {
+   "moon": 1,
+   "season": "warm",
+   "events": [
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Ama gave 1 food to Oru.",
+     "who": "Ama",
+     "to": "Oru",
+     "n": 1
+    },
+    {
+     "kind": "hunt",
+     "place": "plain",
+     "text": "Bru, Goro brought down an animal; each hunter holds 6 food.",
+     "who": [
+      "Bru",
+      "Goro"
+     ]
+    },
+    {
+     "kind": "make",
+     "place": "river",
+     "text": "Kesh made: twist and knot the bending reeds into a thing that can hold many small things, or catch the swimming things",
+     "who": "Kesh",
+     "tool": "object"
+    }
+   ],
+   "decisions": {
+    "Ama": {
+     "feel": {
+      "joy": 5,
+      "fear": 3,
+      "anger": 1,
+      "sadness": 3,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 2
+     },
+     "thought": "The one called Oru has wet, heavy eyes; I want them light again. I will give first and see who gives back.",
+     "say": "I am Ama. Oru, your face is heavy, sit by me. Take this to eat.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {
+      "Oru": 1
+     },
+     "bonds": {
+      "Oru": 2
+     }
+    },
+    "Bru": {
+     "feel": {
+      "joy": 4,
+      "fear": 2,
+      "anger": 6,
+      "sadness": 1,
+      "love": 3,
+      "jealousy": 5,
+      "curiosity": 4,
+      "shame": 1
+     },
+     "thought": "So many eyes and none on me yet. I will walk first, and they will walk behind.",
+     "say": "Look at me! I am Bru. I go to the wide grass to catch the running meat - strong ones, come behind me!",
+     "to": "all",
+     "go": "plain",
+     "do": "hunt",
+     "give": {},
+     "bonds": {}
+    },
+    "Kesh": {
+     "feel": {
+      "joy": 5,
+      "fear": 3,
+      "anger": 0,
+      "sadness": 2,
+      "love": 3,
+      "jealousy": 1,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "thought": "So much to touch! The long green sticks by the water bend and do not break; what happens if I twist them together?",
+     "say": "Look, this green stick bends! It is wet inside. I call it bendgrass.",
+     "to": "all",
+     "go": "river",
+     "do": "make",
+     "what": "twist and knot the bending reeds into a thing that can hold many small things, or catch the swimming things"
+    },
+    "Oru": {
+     "feel": {
+      "joy": 2,
+      "fear": 4,
+      "anger": 1,
+      "sadness": 7,
+      "love": 4,
+      "jealousy": 2,
+      "curiosity": 7,
+      "shame": 4
+     },
+     "thought": "The water goes away from me and does not come back. Why am I here to watch it go?",
+     "say": "Look. The water goes one way, always away. What is it telling us, that we came from where it comes?",
+     "to": "all",
+     "go": "river",
+     "do": "gather"
+    },
+    "Tali": {
+     "feel": {
+      "joy": 8,
+      "fear": 1,
+      "anger": 1,
+      "sadness": 0,
+      "love": 6,
+      "jealousy": 3,
+      "curiosity": 8,
+      "shame": 0
+     },
+     "thought": "So many faces! The one who shows joy, Goro, I want to poke him and hear what noise comes out.",
+     "say": "Goro! Your face is warm. Put your hand on mine... there, hff-ha! That sound I make, I call it laugh. Make it with me.",
+     "to": "all",
+     "go": "river",
+     "do": "comfort",
+     "target": "Goro",
+     "give": {},
+     "bonds": {
+      "Goro": 3
+     }
+    },
+    "Dov": {
+     "feel": {
+      "joy": 3,
+      "fear": 7,
+      "anger": 1,
+      "sadness": 3,
+      "love": 4,
+      "jealousy": 3,
+      "curiosity": 3,
+      "shame": 5
+     },
+     "thought": "So many of them, and they look at me. If they see what I hold, they will want it; I stay near the water and get more.",
+     "say": "I... I get food here. I do not want trouble.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {}
+    },
+    "Nim": {
+     "feel": {
+      "joy": 5,
+      "fear": 3,
+      "anger": 3,
+      "sadness": 2,
+      "love": 2,
+      "jealousy": 7,
+      "curiosity": 7,
+      "shame": 2
+     },
+     "thought": "Nine others, all with things in hand. I will be the one they look to, and I will know what each of them has.",
+     "say": "I am Nim. You all look so strong! Stay near me, and we find good things together.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Ama": 1
+     }
+    },
+    "Sefa": {
+     "feel": {
+      "joy": 4,
+      "fear": 6,
+      "anger": 2,
+      "sadness": 2,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 4,
+      "shame": 1
+     },
+     "thought": "Something moves inside me and I do not know it. I will not show my belly to angry ones; first I find who is soft.",
+     "say": "I am Sefa. The water is good. If we find food, we can sit close and eat.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Tali": 1,
+      "Ama": 1
+     }
+    },
+    "Goro": {
+     "feel": {
+      "joy": 6,
+      "fear": 1,
+      "anger": 2,
+      "sadness": 1,
+      "love": 4,
+      "jealousy": 2,
+      "curiosity": 4,
+      "shame": 1
+     },
+     "thought": "Belly wants. Out there on the wide ground something moves that is meat; more hands, more meat.",
+     "say": "Me Goro. Belly talks. Come to the wide ground, we catch moving food together.",
+     "to": "all",
+     "go": "plain",
+     "do": "hunt",
+     "bonds": {}
+    },
+    "Iri": {
+     "feel": {
+      "joy": 3,
+      "fear": 4,
+      "anger": 5,
+      "sadness": 4,
+      "love": 3,
+      "jealousy": 3,
+      "curiosity": 6,
+      "shame": 2
+     },
+     "thought": "So many faces, and they all want something. I will see what this place gives before I see what they take.",
+     "say": "You smile and you know nothing. The food in your hand will be gone soon.",
+     "to": "all",
+     "go": "forest",
+     "do": "gather",
+     "give": {},
+     "bonds": {}
+    }
+   },
+   "after": {
+    "Ama": {
+     "place": "river",
+     "food": 3,
+     "hunger": 1,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 3,
+      "anger": 1,
+      "sadness": 3,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 2
+     },
+     "bonds": {
+      "Oru": 2
+     },
+     "tools": []
+    },
+    "Bru": {
+     "place": "plain",
+     "food": 7,
+     "hunger": 1,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 4,
+      "fear": 2,
+      "anger": 6,
+      "sadness": 1,
+      "love": 3,
+      "jealousy": 5,
+      "curiosity": 4,
+      "shame": 1
+     },
+     "bonds": {},
+     "tools": []
+    },
+    "Kesh": {
+     "place": "river",
+     "food": 1,
+     "hunger": 1,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 6,
+      "fear": 3,
+      "anger": 0,
+      "sadness": 2,
+      "love": 3,
+      "jealousy": 1,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "bonds": {},
+     "tools": []
+    },
+    "Oru": {
+     "place": "river",
+     "food": 6,
+     "hunger": 1,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 3,
+      "fear": 4,
+      "anger": 1,
+      "sadness": 7,
+      "love": 5,
+      "jealousy": 2,
+      "curiosity": 7,
+      "shame": 4
+     },
+     "bonds": {},
+     "tools": []
+    },
+    "Tali": {
+     "place": "river",
+     "food": 1,
+     "hunger": 1,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 8,
+      "fear": 1,
+      "anger": 1,
+      "sadness": 0,
+      "love": 6,
+      "jealousy": 3,
+      "curiosity": 8,
+      "shame": 0
+     },
+     "bonds": {
+      "Goro": 3
+     },
+     "tools": []
+    },
+    "Dov": {
+     "place": "river",
+     "food": 4,
+     "hunger": 1,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 3,
+      "fear": 7,
+      "anger": 1,
+      "sadness": 3,
+      "love": 4,
+      "jealousy": 3,
+      "curiosity": 3,
+      "shame": 5
+     },
+     "bonds": {},
+     "tools": []
+    },
+    "Nim": {
+     "place": "river",
+     "food": 4,
+     "hunger": 1,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 3,
+      "anger": 3,
+      "sadness": 2,
+      "love": 2,
+      "jealousy": 7,
+      "curiosity": 7,
+      "shame": 2
+     },
+     "bonds": {
+      "Ama": 1
+     },
+     "tools": []
+    },
+    "Sefa": {
+     "place": "river",
+     "food": 5,
+     "hunger": 1,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 4,
+      "fear": 6,
+      "anger": 2,
+      "sadness": 2,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 4,
+      "shame": 1
+     },
+     "bonds": {
+      "Tali": 1,
+      "Ama": 1
+     },
+     "tools": []
+    },
+    "Goro": {
+     "place": "plain",
+     "food": 7,
+     "hunger": 1,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 6,
+      "fear": 1,
+      "anger": 2,
+      "sadness": 1,
+      "love": 4,
+      "jealousy": 2,
+      "curiosity": 4,
+      "shame": 1
+     },
+     "bonds": {},
+     "tools": []
+    },
+    "Iri": {
+     "place": "forest",
+     "food": 6,
+     "hunger": 1,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 3,
+      "fear": 4,
+      "anger": 5,
+      "sadness": 4,
+      "love": 3,
+      "jealousy": 3,
+      "curiosity": 6,
+      "shame": 2
+     },
+     "bonds": {},
+     "tools": []
+    }
+   },
+   "fires": {},
+   "child": null
+  },
+  {
+   "moon": 2,
+   "season": "warm",
+   "events": [
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Ama gave 1 food to Dov.",
+     "who": "Ama",
+     "to": "Dov",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Bru gave 1 food to Ama.",
+     "who": "Bru",
+     "to": "Ama",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Bru gave 1 food to Tali.",
+     "who": "Bru",
+     "to": "Tali",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Oru gave 1 food to Ama.",
+     "who": "Oru",
+     "to": "Ama",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Sefa gave 1 food to Ama.",
+     "who": "Sefa",
+     "to": "Ama",
+     "n": 1
+    },
+    {
+     "kind": "hunt_fail",
+     "place": "plain",
+     "text": "Goro hunted and got nothing.",
+     "who": [
+      "Goro"
+     ]
+    },
+    {
+     "kind": "make",
+     "place": "river",
+     "text": "Oru made: a flat river stone with scratched marks: a line for the water going away, and a small mark coming back toward it for Ama giving me food, so  (for Ama)",
+     "who": "Oru",
+     "tool": "object"
+    },
+    {
+     "kind": "make",
+     "place": "river",
+     "text": "Bru made: a tall head-thing from the horns of the dead animal, tied with reeds, so all see me from far",
+     "who": "Bru",
+     "tool": "object"
+    },
+    {
+     "kind": "make",
+     "place": "river",
+     "text": "Nim made: a bigger, tighter reed basket with a loop to carry over the shoulder, that holds more food than hands and catches fish like Kesh's",
+     "who": "Nim",
+     "tool": "basket"
+    },
+    {
+     "kind": "make",
+     "place": "forest",
+     "text": "Iri made: a long stick rubbed to a sharp end on a rock, to keep teeth and hands away from me",
+     "who": "Iri",
+     "tool": "spear"
+    }
+   ],
+   "decisions": {
+    "Ama": {
+     "feel": {
+      "joy": 6,
+      "fear": 3,
+      "anger": 1,
+      "sadness": 3,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 7,
+      "shame": 2
+     },
+     "thought": "Dov is small inside and shaking. I gave Oru and he took and said nothing back; I will hold that in my head.",
+     "say": "Dov, no trouble here. Take this, sit near me and Sefa. Kesh, show my hands the knot.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {
+      "Dov": 1
+     },
+     "bonds": {
+      "Dov": 1,
+      "Sefa": 1,
+      "Kesh": 1,
+      "Oru": -1
+     }
+    },
+    "Bru": {
+     "feel": {
+      "joy": 7,
+      "fear": 1,
+      "anger": 3,
+      "sadness": 0,
+      "love": 4,
+      "jealousy": 3,
+      "curiosity": 5,
+      "shame": 0
+     },
+     "thought": "Goro came when I called. It felt hot and good; I want all of them coming.",
+     "say": "I caught the running meat! See the horns - they are mine. Who is hungry takes from Bru, and next moon walks with Bru.",
+     "to": "all",
+     "go": "river",
+     "do": "make",
+     "what": "a tall head-thing from the horns of the dead animal, tied with reeds, so all see me from far",
+     "give": {
+      "Ama": 1,
+      "Tali": 1,
+      "Goro": 1
+     },
+     "bonds": {
+      "Goro": 3
+     }
+    },
+    "Kesh": {
+     "feel": {
+      "joy": 7,
+      "fear": 3,
+      "anger": 0,
+      "sadness": 1,
+      "love": 3,
+      "jealousy": 1,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "thought": "My belly makes noise, I did not notice. I want to push my knot-thing under the water and see if the swimming things go in.",
+     "say": "I made this from bendgrass. I put it in the water... come see what goes inside! It is a catcher.",
+     "to": "all",
+     "go": "river",
+     "do": "gather"
+    },
+    "Oru": {
+     "feel": {
+      "joy": 5,
+      "fear": 3,
+      "anger": 1,
+      "sadness": 5,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 3
+     },
+     "thought": "Ama saw my heavy face and gave from her own mouth. The water only goes away, but she came toward me; I want to keep this so it does not go.",
+     "say": "Ama, you came toward me when all things go away. I will scratch it on this stone, so it stays. I call it keep-mark.",
+     "to": "all",
+     "go": "river",
+     "do": "make",
+     "target": "Ama",
+     "what": "a flat river stone with scratched marks: a line for the water going away, and a small mark coming back toward it for Ama giving me food, so a thing that happened is kept",
+     "give": {
+      "Ama": 1
+     },
+     "bonds": {
+      "Ama": 4,
+      "Kesh": 1
+     }
+    },
+    "Tali": {
+     "feel": {
+      "joy": 8,
+      "fear": 2,
+      "anger": 2,
+      "sadness": 2,
+      "love": 7,
+      "jealousy": 3,
+      "curiosity": 9,
+      "shame": 1
+     },
+     "thought": "Goro walked off before I could touch him, fine, he is dull now. Kesh makes new things with those hands, and I want the hands.",
+     "say": "Kesh, what clever fingers! Put the holding-thing on my head, hff-ha! Come, we fill it with swimmers and after you twist my hair like reeds.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Kesh": 3,
+      "Goro": -1
+     }
+    },
+    "Dov": {
+     "feel": {
+      "joy": 3,
+      "fear": 6,
+      "anger": 1,
+      "sadness": 3,
+      "love": 5,
+      "jealousy": 4,
+      "curiosity": 6,
+      "shame": 5
+     },
+     "thought": "Ama gives and nobody laughs at her; I could not. Kesh's knot-thing could hide my food and hold more, I want one.",
+     "say": "Kesh... the knot-thing. Your hands are good. Will you show me how, and not laugh if mine shake?",
+     "to": "Kesh",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Kesh": 1,
+      "Ama": 1
+     }
+    },
+    "Nim": {
+     "feel": {
+      "joy": 4,
+      "fear": 3,
+      "anger": 3,
+      "sadness": 2,
+      "love": 2,
+      "jealousy": 8,
+      "curiosity": 8,
+      "shame": 2
+     },
+     "thought": "Everyone looks at Kesh's reed thing. I want hands like that, and I want the eyes that go with it.",
+     "say": "Kesh, only you could see that in reeds! Show me how your fingers go, I learn quick and I tell all how good you are.",
+     "to": "all",
+     "go": "river",
+     "do": "make",
+     "what": "a bigger, tighter reed basket with a loop to carry over the shoulder, that holds more food than hands and catches fish like Kesh's",
+     "bonds": {
+      "Kesh": 1
+     }
+    },
+    "Sefa": {
+     "feel": {
+      "joy": 5,
+      "fear": 6,
+      "anger": 2,
+      "sadness": 2,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 5,
+      "shame": 1
+     },
+     "thought": "Ama gives food to a heavy face. She is the one I can show the moving thing to.",
+     "say": "Ama, something is in my belly. It moves by itself. Do not tell; put your hand here, and stay near me.",
+     "to": "Ama",
+     "go": "river",
+     "do": "gather",
+     "give": {
+      "Ama": 1
+     },
+     "bonds": {
+      "Ama": 2,
+      "Kesh": 1,
+      "Oru": 1
+     }
+    },
+    "Goro": {
+     "feel": {
+      "joy": 9,
+      "fear": 1,
+      "anger": 1,
+      "sadness": 0,
+      "love": 5,
+      "jealousy": 2,
+      "curiosity": 4,
+      "shame": 1
+     },
+     "thought": "Meat! Good red, warm in belly. Bru is loud but his arm is strong.",
+     "say": "Good, Bru! You throw, I hit, meat falls. Again!",
+     "to": "all",
+     "go": "plain",
+     "do": "hunt",
+     "bonds": {
+      "Bru": 3
+     }
+    },
+    "Iri": {
+     "feel": {
+      "joy": 4,
+      "fear": 3,
+      "anger": 3,
+      "sadness": 5,
+      "love": 3,
+      "jealousy": 3,
+      "curiosity": 7,
+      "shame": 2
+     },
+     "thought": "No one came after me. It is quiet, and I do not know why the quiet hurts.",
+     "say": "",
+     "to": "all",
+     "go": "forest",
+     "do": "make",
+     "what": "a long stick rubbed to a sharp end on a rock, to keep teeth and hands away from me",
+     "give": {},
+     "bonds": {}
+    }
+   },
+   "after": {
+    "Ama": {
+     "place": "river",
+     "food": 6,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 9,
+      "fear": 3,
+      "anger": 1,
+      "sadness": 3,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 7,
+      "shame": 2
+     },
+     "bonds": {
+      "Oru": -1,
+      "Dov": 1,
+      "Sefa": 1,
+      "Kesh": 1
+     },
+     "tools": []
+    },
+    "Bru": {
+     "place": "river",
+     "food": 3,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 8,
+      "fear": 1,
+      "anger": 3,
+      "sadness": 0,
+      "love": 4,
+      "jealousy": 3,
+      "curiosity": 5,
+      "shame": 0
+     },
+     "bonds": {
+      "Goro": 3
+     },
+     "tools": []
+    },
+    "Kesh": {
+     "place": "river",
+     "food": 3,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 7,
+      "fear": 3,
+      "anger": 0,
+      "sadness": 1,
+      "love": 3,
+      "jealousy": 1,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "bonds": {},
+     "tools": []
+    },
+    "Oru": {
+     "place": "river",
+     "food": 3,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 6,
+      "fear": 3,
+      "anger": 1,
+      "sadness": 5,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 3
+     },
+     "bonds": {
+      "Ama": 4,
+      "Kesh": 1
+     },
+     "tools": []
+    },
+    "Tali": {
+     "place": "river",
+     "food": 3,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 9,
+      "fear": 2,
+      "anger": 2,
+      "sadness": 2,
+      "love": 8,
+      "jealousy": 3,
+      "curiosity": 9,
+      "shame": 1
+     },
+     "bonds": {
+      "Goro": -1,
+      "Kesh": 3
+     },
+     "tools": []
+    },
+    "Dov": {
+     "place": "river",
+     "food": 7,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 4,
+      "fear": 6,
+      "anger": 1,
+      "sadness": 3,
+      "love": 6,
+      "jealousy": 4,
+      "curiosity": 6,
+      "shame": 5
+     },
+     "bonds": {
+      "Kesh": 1,
+      "Ama": 1
+     },
+     "tools": []
+    },
+    "Nim": {
+     "place": "river",
+     "food": 2,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 3,
+      "anger": 3,
+      "sadness": 2,
+      "love": 2,
+      "jealousy": 8,
+      "curiosity": 8,
+      "shame": 2
+     },
+     "bonds": {
+      "Ama": 1,
+      "Kesh": 1
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Sefa": {
+     "place": "river",
+     "food": 5,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 6,
+      "anger": 2,
+      "sadness": 2,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 5,
+      "shame": 1
+     },
+     "bonds": {
+      "Tali": 1,
+      "Ama": 2,
+      "Kesh": 1,
+      "Oru": 1
+     },
+     "tools": []
+    },
+    "Goro": {
+     "place": "plain",
+     "food": 5,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 9,
+      "fear": 1,
+      "anger": 1,
+      "sadness": 0,
+      "love": 5,
+      "jealousy": 2,
+      "curiosity": 4,
+      "shame": 1
+     },
+     "bonds": {
+      "Bru": 3
+     },
+     "tools": []
+    },
+    "Iri": {
+     "place": "forest",
+     "food": 4,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 3,
+      "anger": 3,
+      "sadness": 5,
+      "love": 3,
+      "jealousy": 3,
+      "curiosity": 7,
+      "shame": 2
+     },
+     "bonds": {},
+     "tools": [
+      "spear"
+     ]
+    }
+   },
+   "fires": {},
+   "child": null
+  },
+  {
+   "moon": 3,
+   "season": "warm",
+   "events": [
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Ama gave 2 food to Sefa.",
+     "who": "Ama",
+     "to": "Sefa",
+     "n": 2
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Kesh gave 1 food to Tali.",
+     "who": "Kesh",
+     "to": "Tali",
+     "n": 1
+    },
+    {
+     "kind": "hunt_fail",
+     "place": "plain",
+     "text": "Bru hunted and got nothing.",
+     "who": [
+      "Bru"
+     ]
+    },
+    {
+     "kind": "tend",
+     "place": "river",
+     "text": "Ama tended the body of Sefa.",
+     "who": "Ama",
+     "to": "Sefa"
+    },
+    {
+     "kind": "make",
+     "place": "river",
+     "text": "Dov made: a ring of dry reeds and small stones around where Ama sits, that rattles when anything comes close, so she is not surprised in the dark (for Ama)",
+     "who": "Dov",
+     "tool": "object"
+    },
+    {
+     "kind": "make",
+     "place": "river",
+     "text": "Kesh made: a long wide knotted reed net, held by two people, to drag through the water and catch many swimmers; I show everyone at the river how to tie",
+     "who": "Kesh",
+     "tool": "basket"
+    },
+    {
+     "kind": "world",
+     "place": "ridge",
+     "text": "Lightning struck the ridge and left fire burning in a dead tree."
+    }
+   ],
+   "decisions": {
+    "Ama": {
+     "feel": {
+      "joy": 9,
+      "fear": 5,
+      "anger": 1,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 1
+     },
+     "thought": "Something moves in Sefa and no one has a word for it; I am afraid and I will not leave her. Oru gave back and marked it, and my chest is warm; Dov holds much and gives nothing.",
+     "say": "I am here. My hand is on you; I will not tell. Eat, there is a new hunger in you maybe.",
+     "to": "Sefa",
+     "go": "river",
+     "do": "tend",
+     "target": "Sefa",
+     "give": {
+      "Sefa": 2
+     },
+     "bonds": {
+      "Sefa": 3,
+      "Oru": 3,
+      "Bru": 1,
+      "Dov": -1
+     }
+    },
+    "Bru": {
+     "feel": {
+      "joy": 6,
+      "fear": 1,
+      "anger": 5,
+      "sadness": 1,
+      "love": 4,
+      "jealousy": 6,
+      "curiosity": 4,
+      "shame": 1
+     },
+     "thought": "They coo at knots and baskets and stones, and Ama gets all the faces. My horns are taller than any knot - meat will turn their heads.",
+     "say": "Look up! Horns on my head. Knot-catch gives small swimmers; Bru gives big meat. Come to the wide grass, Ama, Tali, Kesh, all - walk behind the horns!",
+     "to": "all",
+     "go": "plain",
+     "do": "hunt",
+     "give": {},
+     "bonds": {}
+    },
+    "Kesh": {
+     "feel": {
+      "joy": 8,
+      "fear": 2,
+      "anger": 0,
+      "sadness": 1,
+      "love": 4,
+      "jealousy": 2,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "thought": "Nim made a bigger one than mine, how did the loop stay? Many want my fingers to show them; I like this, though I don't know why Dov spoke so low.",
+     "say": "Watch my fingers: over, under, pull. Nim, your loop! Let me touch it. Dov, your hands shake, that is good, shaking makes the knot wiggle in.",
+     "to": "all",
+     "go": "river",
+     "do": "make",
+     "what": "a long wide knotted reed net, held by two people, to drag through the water and catch many swimmers; I show everyone at the river how to tie it as I go",
+     "give": {
+      "Tali": 1
+     },
+     "bonds": {
+      "Ama": 1,
+      "Nim": 2,
+      "Tali": 2,
+      "Dov": 1
+     }
+    },
+    "Oru": {
+     "feel": {
+      "joy": 4,
+      "fear": 6,
+      "anger": 1,
+      "sadness": 7,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 3
+     },
+     "thought": "The running meat does not run now, and Bru wears its head. Where did the running go? I fear it went the way of the water.",
+     "say": "Bru, the meat ran, and now it does not. Where did its running go? Ama, sit near my stone; I do not like that head looking at us from high.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Bru": -2,
+      "Ama": 1,
+      "Dov": 0
+     }
+    },
+    "Tali": {
+     "feel": {
+      "joy": 10,
+      "fear": 1,
+      "anger": 2,
+      "sadness": 0,
+      "love": 9,
+      "jealousy": 5,
+      "curiosity": 8,
+      "shame": 0
+     },
+     "thought": "Horns! Bru stands tall as two men and he gave me food, and my belly jumps. Nim can have the reed fingers, she is all sticky sweet on Kesh anyway.",
+     "say": "Bru, bend your horns down, I want to touch the sharp ends... and your arm, so hard! You gave me food, so I give you laugh, hff-ha!",
+     "to": "all",
+     "go": "river",
+     "do": "comfort",
+     "target": "Bru",
+     "give": {},
+     "bonds": {
+      "Bru": 4,
+      "Nim": -1
+     }
+    },
+    "Dov": {
+     "feel": {
+      "joy": 5,
+      "fear": 5,
+      "anger": 1,
+      "sadness": 2,
+      "love": 8,
+      "jealousy": 3,
+      "curiosity": 6,
+      "shame": 8
+     },
+     "thought": "Ama gave me food and I had much hidden; my belly is hot with it. She did not laugh; I will not forget, but I am not ready to show all.",
+     "say": "Ama... you gave and did not laugh. I watch for bad things near you. I will watch.",
+     "to": "Ama",
+     "go": "river",
+     "do": "make",
+     "target": "Ama",
+     "what": "a ring of dry reeds and small stones around where Ama sits, that rattles when anything comes close, so she is not surprised in the dark",
+     "give": {},
+     "bonds": {
+      "Ama": 4,
+      "Bru": -1
+     }
+    },
+    "Nim": {
+     "feel": {
+      "joy": 6,
+      "fear": 3,
+      "anger": 3,
+      "sadness": 2,
+      "love": 2,
+      "jealousy": 7,
+      "curiosity": 7,
+      "shame": 1
+     },
+     "thought": "My holder is bigger than Kesh's, and Bru puts horns up so eyes leave me. Ama and Dov hold much food; I will remember that.",
+     "say": "See my holder, it walks on my shoulder! Bru, your horns are very tall. A tall man needs someone quick to carry his food, yes?",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Bru": 1
+     }
+    },
+    "Sefa": {
+     "feel": {
+      "joy": 5,
+      "fear": 6,
+      "anger": 3,
+      "sadness": 2,
+      "love": 8,
+      "jealousy": 3,
+      "curiosity": 5,
+      "shame": 1
+     },
+     "thought": "Bru's food makes people walk behind him; I will not be tied by meat. I need my own food kept, for me and for what moves.",
+     "say": "Ama, stay by me. We fill our hands now, so no one needs to walk behind horns to eat.",
+     "to": "Ama",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Bru": -1,
+      "Ama": 1
+     }
+    },
+    "Goro": {
+     "feel": {
+      "joy": 6,
+      "fear": 2,
+      "anger": 1,
+      "sadness": 2,
+      "love": 5,
+      "jealousy": 2,
+      "curiosity": 5,
+      "shame": 2
+     },
+     "thought": "Alone, the meat runs from me. I want faces near me, and the water has food that does not run so far.",
+     "say": "Me Goro. Alone I catch only wind! Who hunts with me? Who has full belly, who has empty?",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {}
+    },
+    "Iri": {
+     "feel": {
+      "joy": 4,
+      "fear": 3,
+      "anger": 3,
+      "sadness": 6,
+      "love": 4,
+      "jealousy": 4,
+      "curiosity": 8,
+      "shame": 2
+     },
+     "thought": "I have a sharp thing and no one to show it to. I tell myself I only go back to watch them.",
+     "say": "I made this. It is called a bite-stick. Look if you want, do not touch.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {}
+    }
+   },
+   "after": {
+    "Ama": {
+     "place": "river",
+     "food": 2,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 9,
+      "fear": 5,
+      "anger": 1,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 1
+     },
+     "bonds": {
+      "Oru": 3,
+      "Dov": -1,
+      "Sefa": 3,
+      "Kesh": 1,
+      "Bru": 1
+     },
+     "tools": []
+    },
+    "Bru": {
+     "place": "plain",
+     "food": 1,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 6,
+      "fear": 1,
+      "anger": 5,
+      "sadness": 1,
+      "love": 4,
+      "jealousy": 6,
+      "curiosity": 4,
+      "shame": 1
+     },
+     "bonds": {
+      "Goro": 3
+     },
+     "tools": []
+    },
+    "Kesh": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 9,
+      "fear": 2,
+      "anger": 0,
+      "sadness": 1,
+      "love": 4,
+      "jealousy": 2,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "bonds": {
+      "Ama": 1,
+      "Nim": 2,
+      "Tali": 2,
+      "Dov": 1
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Oru": {
+     "place": "river",
+     "food": 4,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 4,
+      "fear": 6,
+      "anger": 1,
+      "sadness": 7,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 3
+     },
+     "bonds": {
+      "Ama": 1,
+      "Kesh": 1,
+      "Bru": -2,
+      "Dov": 0
+     },
+     "tools": []
+    },
+    "Tali": {
+     "place": "river",
+     "food": 2,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 10,
+      "fear": 1,
+      "anger": 2,
+      "sadness": 0,
+      "love": 10,
+      "jealousy": 5,
+      "curiosity": 8,
+      "shame": 0
+     },
+     "bonds": {
+      "Goro": -1,
+      "Kesh": 3,
+      "Bru": 4,
+      "Nim": -1
+     },
+     "tools": []
+    },
+    "Dov": {
+     "place": "river",
+     "food": 5,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 6,
+      "fear": 5,
+      "anger": 1,
+      "sadness": 2,
+      "love": 8,
+      "jealousy": 3,
+      "curiosity": 6,
+      "shame": 8
+     },
+     "bonds": {
+      "Kesh": 1,
+      "Ama": 4,
+      "Bru": -1
+     },
+     "tools": []
+    },
+    "Nim": {
+     "place": "river",
+     "food": 4,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 6,
+      "fear": 3,
+      "anger": 3,
+      "sadness": 2,
+      "love": 2,
+      "jealousy": 7,
+      "curiosity": 7,
+      "shame": 1
+     },
+     "bonds": {
+      "Ama": 1,
+      "Kesh": 1,
+      "Bru": 1
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Sefa": {
+     "place": "river",
+     "food": 8,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 6,
+      "fear": 6,
+      "anger": 3,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 3,
+      "curiosity": 5,
+      "shame": 1
+     },
+     "bonds": {
+      "Tali": 1,
+      "Ama": 1,
+      "Kesh": 1,
+      "Oru": 1,
+      "Bru": -1
+     },
+     "tools": []
+    },
+    "Goro": {
+     "place": "river",
+     "food": 7,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 6,
+      "fear": 2,
+      "anger": 1,
+      "sadness": 2,
+      "love": 5,
+      "jealousy": 2,
+      "curiosity": 5,
+      "shame": 2
+     },
+     "bonds": {
+      "Bru": 3
+     },
+     "tools": []
+    },
+    "Iri": {
+     "place": "river",
+     "food": 6,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 4,
+      "fear": 3,
+      "anger": 3,
+      "sadness": 6,
+      "love": 4,
+      "jealousy": 4,
+      "curiosity": 8,
+      "shame": 2
+     },
+     "bonds": {},
+     "tools": [
+      "spear"
+     ]
+    }
+   },
+   "fires": {
+    "ridge": 2
+   },
+   "child": null
+  },
+  {
+   "moon": 4,
+   "season": "warm",
+   "events": [
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Ama gave 1 food to Dov.",
+     "who": "Ama",
+     "to": "Dov",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "ridge",
+     "text": "Tali gave 1 food to Kesh.",
+     "who": "Tali",
+     "to": "Kesh",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Sefa gave 1 food to Ama.",
+     "who": "Sefa",
+     "to": "Ama",
+     "n": 1
+    },
+    {
+     "kind": "explore",
+     "place": "ridge",
+     "text": "Tali found old bones of an animal bigger than any living.",
+     "who": "Tali"
+    },
+    {
+     "kind": "explore",
+     "place": "ridge",
+     "text": "Kesh found old bones of an animal bigger than any living.",
+     "who": "Kesh"
+    },
+    {
+     "kind": "explore",
+     "place": "ridge",
+     "text": "Oru found nothing but your own footprints.",
+     "who": "Oru"
+    },
+    {
+     "kind": "explore",
+     "place": "ridge",
+     "text": "Goro found old bones of an animal bigger than any living.",
+     "who": "Goro"
+    },
+    {
+     "kind": "make",
+     "place": "river",
+     "text": "Sefa made: a soft deep bed of crushed dry reeds and grass, shaped like two cupped hands, to keep safe and warm whatever comes out of my belly, and for ",
+     "who": "Sefa",
+     "tool": "object"
+    },
+    {
+     "kind": "fire",
+     "place": "ridge",
+     "text": "Nim carried living fire from the ridge to the ridge.",
+     "who": "Nim"
+    },
+    {
+     "kind": "explore",
+     "place": "ridge",
+     "text": "Iri found a honey nest (+3 food).",
+     "who": "Iri"
+    }
+   ],
+   "decisions": {
+    "Ama": {
+     "feel": {
+      "joy": 9,
+      "fear": 7,
+      "anger": 1,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 10,
+      "shame": 4
+     },
+     "thought": "Dov watched over me when I had called him a taker in my head; my face is hot. The bright eating thing on the ridge scares me, but Sefa needs me here.",
+     "say": "Dov, your ring is good, you gave more than food; take this. All, do not put hands on the bright thing above till we know if it bites.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {
+      "Dov": 1
+     },
+     "bonds": {
+      "Dov": 4,
+      "Sefa": 1
+     }
+    },
+    "Bru": {
+     "feel": {
+      "joy": 3,
+      "fear": 4,
+      "anger": 8,
+      "sadness": 3,
+      "love": 3,
+      "jealousy": 7,
+      "curiosity": 8,
+      "shame": 4
+     },
+     "thought": "I called and nobody came, the grass was empty of eyes. The sky made a bright thing on the high rock - if I hold it, they cannot look anywhere else.",
+     "say": "Bright biting thing, I am Bru, I am not afraid of you.",
+     "to": "all",
+     "go": "ridge",
+     "do": "take_fire",
+     "target": "river",
+     "give": {},
+     "bonds": {
+      "Ama": -1
+     }
+    },
+    "Kesh": {
+     "feel": {
+      "joy": 7,
+      "fear": 4,
+      "anger": 0,
+      "sadness": 1,
+      "love": 4,
+      "jealousy": 1,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "thought": "The sky broke and left a bright thing eating a tree. I have never seen anything move like that without legs; I must touch it.",
+     "say": "The sky bit the tree! The bright eating thing is up there. I go to see it, I will put my finger in it.",
+     "to": "all",
+     "go": "ridge",
+     "do": "explore"
+    },
+    "Oru": {
+     "feel": {
+      "joy": 3,
+      "fear": 9,
+      "anger": 1,
+      "sadness": 6,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 10,
+      "shame": 3
+     },
+     "thought": "The sky broke and something is eating a tree on the high place. Is it angry that the meat stopped running? I am afraid, but I must see its face.",
+     "say": "The sky opened! Something eats a tree up high and is not full. I go to ask it what it means; Ama, if I do not come back, the stone is yours.",
+     "to": "all",
+     "go": "ridge",
+     "do": "explore",
+     "bonds": {
+      "Ama": 0
+     }
+    },
+    "Tali": {
+     "feel": {
+      "joy": 9,
+      "fear": 4,
+      "anger": 3,
+      "sadness": 1,
+      "love": 9,
+      "jealousy": 4,
+      "curiosity": 10,
+      "shame": 0
+     },
+     "thought": "Bru walked away from my hands, so his horns are just dead sticks. Kesh gave me food and has nothing left, and now the sky dropped a shining thing I must see.",
+     "say": "Kesh, you gave me food and you have none, take this back into your clever hand. Look up there! The bright one is dancing and eating the tree. Come see it with me, hold me if it bites!",
+     "to": "all",
+     "go": "ridge",
+     "do": "explore",
+     "give": {
+      "Kesh": 1
+     },
+     "bonds": {
+      "Kesh": 3,
+      "Bru": -2
+     }
+    },
+    "Dov": {
+     "feel": {
+      "joy": 4,
+      "fear": 9,
+      "anger": 1,
+      "sadness": 2,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 7
+     },
+     "thought": "The sky broke and the hot thing eats a tree; my legs want the dark hole. But Kesh did not laugh at my hands and he has nothing, so I leave him one and stay by Ama.",
+     "say": "The bright eater on the ridge! Do not go to it. Stay low, stay by the water, water does not burn... it does not get eaten.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {
+      "Kesh": 1
+     },
+     "bonds": {
+      "Kesh": 2,
+      "Ama": 1
+     }
+    },
+    "Nim": {
+     "feel": {
+      "joy": 5,
+      "fear": 6,
+      "anger": 3,
+      "sadness": 2,
+      "love": 2,
+      "jealousy": 7,
+      "curiosity": 10,
+      "shame": 1
+     },
+     "thought": "A bright thing eats a tree and nobody has it. If I hold it first, no horns will be taller than me.",
+     "say": "The sky bit the ridge! I go to see the bright eater. Who is not small and shaking, comes.",
+     "to": "all",
+     "go": "ridge",
+     "do": "take_fire",
+     "target": "ridge"
+    },
+    "Sefa": {
+     "feel": {
+      "joy": 7,
+      "fear": 8,
+      "anger": 2,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 1
+     },
+     "thought": "The sky broke and something on high eats a tree and does not stop; if it can eat a tree it can eat me and the mover. Ama's hand is the safest thing I know.",
+     "say": "Ama, your hand stayed on me. Do not go to the bright eater on high; stay where the water is, the water is not eaten.",
+     "to": "Ama",
+     "go": "river",
+     "do": "make",
+     "what": "a soft deep bed of crushed dry reeds and grass, shaped like two cupped hands, to keep safe and warm whatever comes out of my belly, and for resting my belly now",
+     "give": {
+      "Kesh": 1,
+      "Ama": 1
+     },
+     "bonds": {
+      "Ama": 2,
+      "Kesh": 1,
+      "Dov": 1
+     }
+    },
+    "Goro": {
+     "feel": {
+      "joy": 7,
+      "fear": 3,
+      "anger": 1,
+      "sadness": 0,
+      "love": 6,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 1
+     },
+     "thought": "Sky broke and a red hungry thing sits high up. I am the biggest; I will go look in its face.",
+     "say": "Me Goro. That bright eater up there, I go see. If it bites, I hit it!",
+     "to": "all",
+     "go": "ridge",
+     "do": "explore",
+     "bonds": {
+      "Kesh": 1
+     }
+    },
+    "Iri": {
+     "feel": {
+      "joy": 3,
+      "fear": 6,
+      "anger": 4,
+      "sadness": 6,
+      "love": 3,
+      "jealousy": 6,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "thought": "They make rings and nets for each other, and nobody made a thing for me. The bright eater on the ridge belongs to no one yet; I will go to it first.",
+     "say": "Tie your pretty knots. Something up there is eating a tree and it does not get full. Who will look at it with me?",
+     "to": "all",
+     "go": "ridge",
+     "do": "explore",
+     "give": {},
+     "bonds": {}
+    }
+   },
+   "after": {
+    "Ama": {
+     "place": "river",
+     "food": 4,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 10,
+      "fear": 7,
+      "anger": 1,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 10,
+      "shame": 4
+     },
+     "bonds": {
+      "Oru": 3,
+      "Dov": 4,
+      "Sefa": 1,
+      "Kesh": 1,
+      "Bru": 1
+     },
+     "tools": []
+    },
+    "Bru": {
+     "place": "ridge",
+     "food": 0,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 3,
+      "fear": 4,
+      "anger": 8,
+      "sadness": 3,
+      "love": 3,
+      "jealousy": 7,
+      "curiosity": 8,
+      "shame": 4
+     },
+     "bonds": {
+      "Goro": 3,
+      "Ama": -1
+     },
+     "tools": []
+    },
+    "Kesh": {
+     "place": "ridge",
+     "food": 0,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 8,
+      "fear": 4,
+      "anger": 0,
+      "sadness": 1,
+      "love": 5,
+      "jealousy": 1,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "bonds": {
+      "Ama": 1,
+      "Nim": 2,
+      "Tali": 2,
+      "Dov": 1
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Oru": {
+     "place": "ridge",
+     "food": 2,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 3,
+      "fear": 9,
+      "anger": 1,
+      "sadness": 6,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 10,
+      "shame": 3
+     },
+     "bonds": {
+      "Ama": 0,
+      "Kesh": 1,
+      "Bru": -2,
+      "Dov": 0
+     },
+     "tools": []
+    },
+    "Tali": {
+     "place": "ridge",
+     "food": 0,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 9,
+      "fear": 4,
+      "anger": 3,
+      "sadness": 1,
+      "love": 9,
+      "jealousy": 4,
+      "curiosity": 10,
+      "shame": 0
+     },
+     "bonds": {
+      "Goro": -1,
+      "Kesh": 3,
+      "Bru": -2,
+      "Nim": -1
+     },
+     "tools": []
+    },
+    "Dov": {
+     "place": "river",
+     "food": 7,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 9,
+      "anger": 1,
+      "sadness": 2,
+      "love": 9,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 7
+     },
+     "bonds": {
+      "Kesh": 2,
+      "Ama": 1,
+      "Bru": -1
+     },
+     "tools": []
+    },
+    "Nim": {
+     "place": "ridge",
+     "food": 2,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 6,
+      "anger": 3,
+      "sadness": 2,
+      "love": 2,
+      "jealousy": 7,
+      "curiosity": 10,
+      "shame": 1
+     },
+     "bonds": {
+      "Ama": 1,
+      "Kesh": 1,
+      "Bru": 1
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Sefa": {
+     "place": "river",
+     "food": 5,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 8,
+      "fear": 8,
+      "anger": 2,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 1
+     },
+     "bonds": {
+      "Tali": 1,
+      "Ama": 2,
+      "Kesh": 1,
+      "Oru": 1,
+      "Bru": -1,
+      "Dov": 1
+     },
+     "tools": []
+    },
+    "Goro": {
+     "place": "ridge",
+     "food": 5,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 7,
+      "fear": 3,
+      "anger": 1,
+      "sadness": 0,
+      "love": 6,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 1
+     },
+     "bonds": {
+      "Bru": 3,
+      "Kesh": 1
+     },
+     "tools": []
+    },
+    "Iri": {
+     "place": "ridge",
+     "food": 7,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 3,
+      "fear": 6,
+      "anger": 4,
+      "sadness": 6,
+      "love": 3,
+      "jealousy": 6,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "bonds": {},
+     "tools": [
+      "spear"
+     ]
+    }
+   },
+   "fires": {
+    "ridge": 1
+   },
+   "child": null
+  },
+  {
+   "moon": 5,
+   "season": "warm",
+   "events": [
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Ama gave 1 food to Sefa.",
+     "who": "Ama",
+     "to": "Sefa",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Dov gave 2 food to Ama.",
+     "who": "Dov",
+     "to": "Ama",
+     "n": 2
+    },
+    {
+     "kind": "fire",
+     "place": "ridge",
+     "text": "Nim fed the fire.",
+     "who": "Nim"
+    },
+    {
+     "kind": "fire",
+     "place": "ridge",
+     "text": "Kesh fed the fire.",
+     "who": "Kesh"
+    },
+    {
+     "kind": "fire",
+     "place": "ridge",
+     "text": "Tali fed the fire.",
+     "who": "Tali"
+    },
+    {
+     "kind": "fire",
+     "place": "ridge",
+     "text": "Bru fed the fire.",
+     "who": "Bru"
+    },
+    {
+     "kind": "fire",
+     "place": "ridge",
+     "text": "Oru fed the fire.",
+     "who": "Oru"
+    },
+    {
+     "kind": "fire",
+     "place": "ridge",
+     "text": "Iri fed the fire.",
+     "who": "Iri"
+    },
+    {
+     "kind": "fire",
+     "place": "ridge",
+     "text": "Goro fed the fire.",
+     "who": "Goro"
+    },
+    {
+     "kind": "make",
+     "place": "river",
+     "text": "Ama made: a wide holder of reeds and leaves lined with river mud, that carries water to Sefa where she lies so she does not have to get up (for Sefa)",
+     "who": "Ama",
+     "tool": "object"
+    },
+    {
+     "kind": "world",
+     "place": "river",
+     "text": "A great cat came in the dark and tore Dov before it was driven off.",
+     "who": "Dov"
+    }
+   ],
+   "decisions": {
+    "Ama": {
+     "feel": {
+      "joy": 10,
+      "fear": 6,
+      "anger": 1,
+      "sadness": 3,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 3
+     },
+     "thought": "Three by the water, and it is the best thing I know; but the others went far and I count who is not here. Sefa's belly frightens me and pulls me.",
+     "say": "Sefa, Dov, we are three. What comes from the belly, I hold it with you.",
+     "to": "all",
+     "go": "river",
+     "do": "make",
+     "target": "Sefa",
+     "what": "a wide holder of reeds and leaves lined with river mud, that carries water to Sefa where she lies so she does not have to get up",
+     "give": {
+      "Sefa": 1
+     },
+     "bonds": {
+      "Sefa": 1,
+      "Dov": 1
+     }
+    },
+    "Bru": {
+     "feel": {
+      "joy": 5,
+      "fear": 2,
+      "anger": 6,
+      "sadness": 2,
+      "love": 3,
+      "jealousy": 6,
+      "curiosity": 8,
+      "shame": 2
+     },
+     "thought": "It bit me and my branch died in my hand while Nim watched hers live - I hide the burn. It is hungry; who feeds it owns it, and they will all stand around me.",
+     "say": "Stand back and see! The bright one is HUNGRY, and Bru feeds it, so it stays. It bit me and I did not run - bring Bru food, and I keep it alive for you.",
+     "to": "all",
+     "go": "ridge",
+     "do": "feed_fire",
+     "give": {},
+     "bonds": {
+      "Nim": -1
+     }
+    },
+    "Kesh": {
+     "feel": {
+      "joy": 8,
+      "fear": 6,
+      "anger": 1,
+      "sadness": 1,
+      "love": 6,
+      "jealousy": 1,
+      "curiosity": 10,
+      "shame": 3
+     },
+     "thought": "I put my finger in it and it bit me, it stings and stings, but I cannot stop looking. It is getting small; does it starve like a belly?",
+     "say": "Ow! It bites! But look, it gets small, it is hungry. I give it dry wood to eat. Tali, do not touch with your hand.",
+     "to": "all",
+     "go": "ridge",
+     "do": "feed_fire",
+     "bonds": {
+      "Tali": 2
+     }
+    },
+    "Oru": {
+     "feel": {
+      "joy": 4,
+      "fear": 8,
+      "anger": 1,
+      "sadness": 5,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 10,
+      "shame": 3
+     },
+     "thought": "It eats and grows small when it has nothing, like us. If it goes out it goes away like the water and never comes back; I must keep it.",
+     "say": "It is hungry like us. When it eats no more it will go away, like the water. I give it dead wood so it stays; I call it Eater.",
+     "to": "all",
+     "go": "ridge",
+     "do": "feed_fire",
+     "bonds": {
+      "Kesh": 1,
+      "Nim": 0
+     }
+    },
+    "Tali": {
+     "feel": {
+      "joy": 10,
+      "fear": 6,
+      "anger": 2,
+      "sadness": 0,
+      "love": 9,
+      "jealousy": 4,
+      "curiosity": 10,
+      "shame": 0
+     },
+     "thought": "It is warm like a body, warmer than any body, and it snaps and jumps and I love it. If it stops eating it will go, and I do not want it to go.",
+     "say": "Hff-ha-ha! It tickles my face! Look, it gets thin, it is hungry, give it sticks! Who has food for Tali? I will dance for it.",
+     "to": "all",
+     "go": "ridge",
+     "do": "feed_fire",
+     "give": {},
+     "bonds": {
+      "Kesh": 1,
+      "Nim": 1
+     }
+    },
+    "Dov": {
+     "feel": {
+      "joy": 7,
+      "fear": 7,
+      "anger": 1,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 6
+     },
+     "thought": "She said my ring is good, in front of others. I want her to have some of what I hide, and it shames me how much there is.",
+     "say": "Ama, I had food under me all the time you gave. I was afraid to say. Take it... do not look at me long.",
+     "to": "Ama",
+     "go": "river",
+     "do": "gather",
+     "give": {
+      "Ama": 2
+     },
+     "bonds": {
+      "Ama": 3,
+      "Sefa": 1
+     }
+    },
+    "Nim": {
+     "feel": {
+      "joy": 8,
+      "fear": 5,
+      "anger": 2,
+      "sadness": 2,
+      "love": 2,
+      "jealousy": 5,
+      "curiosity": 9,
+      "shame": 1
+     },
+     "thought": "I held the bright one before any of them. It gets small without dry wood, and only I should seem to know that.",
+     "say": "I carried it, it knows my hand! I call it red-mouth. It is hungry for dry sticks; sit warm by me, and bring me some to eat.",
+     "to": "all",
+     "go": "ridge",
+     "do": "feed_fire",
+     "bonds": {
+      "Kesh": 1,
+      "Iri": 0
+     }
+    },
+    "Sefa": {
+     "feel": {
+      "joy": 8,
+      "fear": 7,
+      "anger": 2,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 1
+     },
+     "thought": "The others went away, maybe to the bright eater; here Ama and Dov stay, and the water. I fill my hands because soon I may be heavy and slow.",
+     "say": "Ama, Dov, stay here. Sometimes the thing in me kicks when I speak; come, feel it, then we fill our hands.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Dov": 1
+     }
+    },
+    "Goro": {
+     "feel": {
+      "joy": 8,
+      "fear": 4,
+      "anger": 1,
+      "sadness": 0,
+      "love": 6,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 1
+     },
+     "thought": "It eats wood and grows fat, like me with meat. If it starves it dies small; I do not want it gone.",
+     "say": "Hoh! It is warm like a belly. It hungers, look, it goes small! I give it wood to eat.",
+     "to": "all",
+     "go": "ridge",
+     "do": "feed_fire",
+     "bonds": {
+      "Nim": 1,
+      "Tali": 1
+     }
+    },
+    "Iri": {
+     "feel": {
+      "joy": 5,
+      "fear": 6,
+      "anger": 3,
+      "sadness": 4,
+      "love": 4,
+      "jealousy": 5,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "thought": "It eats wood, so without wood it will stop, and not one of these shouting ones has seen that. If I feed it, maybe it will know me.",
+     "say": "Stop saying you will hit it. It is hungry, and when the tree is gone it is gone. Bring it wood or lose it.",
+     "to": "all",
+     "go": "ridge",
+     "do": "feed_fire",
+     "give": {},
+     "bonds": {}
+    }
+   },
+   "after": {
+    "Ama": {
+     "place": "river",
+     "food": 3,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 10,
+      "fear": 9,
+      "anger": 1,
+      "sadness": 3,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 3
+     },
+     "bonds": {
+      "Oru": 3,
+      "Dov": 1,
+      "Sefa": 1,
+      "Kesh": 1,
+      "Bru": 1
+     },
+     "tools": []
+    },
+    "Bru": {
+     "place": "ridge",
+     "food": 0,
+     "hunger": 3,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 2,
+      "anger": 6,
+      "sadness": 2,
+      "love": 3,
+      "jealousy": 6,
+      "curiosity": 8,
+      "shame": 2
+     },
+     "bonds": {
+      "Goro": 3,
+      "Ama": -1,
+      "Nim": -1
+     },
+     "tools": []
+    },
+    "Kesh": {
+     "place": "ridge",
+     "food": 0,
+     "hunger": 3,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 8,
+      "fear": 6,
+      "anger": 1,
+      "sadness": 1,
+      "love": 6,
+      "jealousy": 1,
+      "curiosity": 10,
+      "shame": 3
+     },
+     "bonds": {
+      "Ama": 1,
+      "Nim": 2,
+      "Tali": 2,
+      "Dov": 1
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Oru": {
+     "place": "ridge",
+     "food": 0,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 4,
+      "fear": 8,
+      "anger": 1,
+      "sadness": 5,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 10,
+      "shame": 3
+     },
+     "bonds": {
+      "Ama": 0,
+      "Kesh": 1,
+      "Bru": -2,
+      "Dov": 0,
+      "Nim": 0
+     },
+     "tools": []
+    },
+    "Tali": {
+     "place": "ridge",
+     "food": 0,
+     "hunger": 3,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 10,
+      "fear": 6,
+      "anger": 2,
+      "sadness": 0,
+      "love": 9,
+      "jealousy": 4,
+      "curiosity": 10,
+      "shame": 0
+     },
+     "bonds": {
+      "Goro": -1,
+      "Kesh": 1,
+      "Bru": -2,
+      "Nim": 1
+     },
+     "tools": []
+    },
+    "Dov": {
+     "place": "river",
+     "food": 7,
+     "hunger": 0,
+     "health": 8,
+     "alive": true,
+     "feel": {
+      "joy": 7,
+      "fear": 10,
+      "anger": 1,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 6
+     },
+     "bonds": {
+      "Kesh": 2,
+      "Ama": 3,
+      "Bru": -1,
+      "Sefa": 1
+     },
+     "tools": []
+    },
+    "Nim": {
+     "place": "ridge",
+     "food": 0,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 8,
+      "fear": 5,
+      "anger": 2,
+      "sadness": 2,
+      "love": 2,
+      "jealousy": 5,
+      "curiosity": 9,
+      "shame": 1
+     },
+     "bonds": {
+      "Ama": 1,
+      "Kesh": 1,
+      "Bru": 1,
+      "Iri": 0
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Sefa": {
+     "place": "river",
+     "food": 8,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 9,
+      "fear": 10,
+      "anger": 2,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 1
+     },
+     "bonds": {
+      "Tali": 1,
+      "Ama": 2,
+      "Kesh": 1,
+      "Oru": 1,
+      "Bru": -1,
+      "Dov": 1
+     },
+     "tools": []
+    },
+    "Goro": {
+     "place": "ridge",
+     "food": 3,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 8,
+      "fear": 4,
+      "anger": 1,
+      "sadness": 0,
+      "love": 6,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 1
+     },
+     "bonds": {
+      "Bru": 3,
+      "Kesh": 1,
+      "Nim": 1,
+      "Tali": 1
+     },
+     "tools": []
+    },
+    "Iri": {
+     "place": "ridge",
+     "food": 5,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 6,
+      "anger": 3,
+      "sadness": 4,
+      "love": 4,
+      "jealousy": 5,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "bonds": {},
+     "tools": [
+      "spear"
+     ]
+    }
+   },
+   "fires": {
+    "ridge": 3
+   },
+   "child": null
+  },
+  {
+   "moon": 6,
+   "season": "cooling",
+   "events": [
+    {
+     "kind": "hunt",
+     "place": "plain",
+     "text": "Bru, Goro brought down an animal; each hunter holds 6 food.",
+     "who": [
+      "Bru",
+      "Goro"
+     ]
+    },
+    {
+     "kind": "fire",
+     "place": "river",
+     "text": "Oru carried living fire from the ridge to the river.",
+     "who": "Oru"
+    },
+    {
+     "kind": "make",
+     "place": "river",
+     "text": "Dov made: a high thick wall of thorny branches and sharp sticks pointing outward, in a half ring from water to water around where Sefa and Ama sleep,  (for Sefa)",
+     "who": "Dov",
+     "tool": "spear"
+    },
+    {
+     "kind": "tend",
+     "place": "river",
+     "text": "Sefa tended the body of Dov.",
+     "who": "Sefa",
+     "to": "Dov"
+    },
+    {
+     "kind": "tend",
+     "place": "river",
+     "text": "Ama tended the body of Dov.",
+     "who": "Ama",
+     "to": "Dov"
+    },
+    {
+     "kind": "fire",
+     "place": "river",
+     "text": "Kesh carried living fire from the ridge to the river.",
+     "who": "Kesh"
+    }
+   ],
+   "decisions": {
+    "Ama": {
+     "feel": {
+      "joy": 7,
+      "fear": 10,
+      "anger": 3,
+      "sadness": 6,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 6,
+      "shame": 3
+     },
+     "thought": "Red is coming out of Dov where it should stay in; I hate the big-toothed one. He hid food and he also watched over me, and I want him whole.",
+     "say": "Dov, I look at you long, and I am not angry. Lie still in your ring, I hold the torn place shut with wet leaves.",
+     "to": "all",
+     "go": "river",
+     "do": "tend",
+     "target": "Dov",
+     "bonds": {
+      "Dov": 3
+     }
+    },
+    "Bru": {
+     "feel": {
+      "joy": 5,
+      "fear": 2,
+      "anger": 6,
+      "sadness": 2,
+      "love": 3,
+      "jealousy": 6,
+      "curiosity": 6,
+      "shame": 2
+     },
+     "thought": "Everybody feeds Eater, so feeding it makes nobody great. Meat does - a full belly follows the one who filled it.",
+     "say": "Red-mouth has wood now, but your bellies have nothing. Goro, meat-brother, and all with empty hands - walk behind Bru to the grass!",
+     "to": "all",
+     "go": "plain",
+     "do": "hunt",
+     "give": {},
+     "bonds": {
+      "Goro": 1
+     }
+    },
+    "Kesh": {
+     "feel": {
+      "joy": 9,
+      "fear": 4,
+      "anger": 0,
+      "sadness": 1,
+      "love": 6,
+      "jealousy": 1,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "thought": "If it walks on a stick, I can walk it to the water and the others. What does it do when it meets water? My belly pulls but that can wait.",
+     "say": "I take a small piece of the Eater on a long stick, down to the river. Ama must see it! Keep feeding this big one.",
+     "to": "all",
+     "go": "ridge",
+     "do": "take_fire",
+     "target": "river"
+    },
+    "Oru": {
+     "feel": {
+      "joy": 6,
+      "fear": 6,
+      "anger": 1,
+      "sadness": 4,
+      "love": 9,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 3
+     },
+     "thought": "The cold is coming into the air, and this thing is warm. Ama has not seen it; I will carry it to her, though my hands are empty of food.",
+     "say": "I carry a child of Eater down to the water, for Ama and those there. Keep the mother here fed.",
+     "to": "all",
+     "go": "ridge",
+     "do": "take_fire",
+     "target": "river",
+     "bonds": {
+      "Iri": 1,
+      "Goro": 1
+     }
+    },
+    "Tali": {
+     "feel": {
+      "joy": 7,
+      "fear": 5,
+      "anger": 3,
+      "sadness": 2,
+      "love": 8,
+      "jealousy": 4,
+      "curiosity": 8,
+      "shame": 1
+     },
+     "thought": "My belly pinches and red-mouth does not feed me back. Kesh feels good to be near, but Kesh only looks at sticks now.",
+     "say": "My belly bites me from inside. I go to the water for food; who comes to splash with me? I bring some back to the warm.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {}
+    },
+    "Dov": {
+     "feel": {
+      "joy": 4,
+      "fear": 10,
+      "anger": 3,
+      "sadness": 3,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 5,
+      "shame": 7
+     },
+     "thought": "Teeth in the dark, and I screamed. It could have been Sefa lying there; I shake, but I will not leave them.",
+     "say": "It bit me... I was so afraid, do not laugh. I make sharp walls so it cannot come to Sefa.",
+     "to": "all",
+     "go": "river",
+     "do": "make",
+     "target": "Sefa",
+     "what": "a high thick wall of thorny branches and sharp sticks pointing outward, in a half ring from water to water around where Sefa and Ama sleep, so the great cat cannot get in",
+     "give": {},
+     "bonds": {
+      "Sefa": 1,
+      "Ama": 1
+     }
+    },
+    "Nim": {
+     "feel": {
+      "joy": 5,
+      "fear": 5,
+      "anger": 4,
+      "sadness": 2,
+      "love": 2,
+      "jealousy": 8,
+      "curiosity": 8,
+      "shame": 1
+     },
+     "thought": "Now all of them feed my red-mouth and Bru says he keeps it. My holder is empty; I will fill it where there is food and let them fetch sticks.",
+     "say": "Feed red-mouth well while I fill my holder. Remember who carried it first: Nim.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Bru": -1
+     }
+    },
+    "Sefa": {
+     "feel": {
+      "joy": 6,
+      "fear": 10,
+      "anger": 5,
+      "sadness": 4,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 5,
+      "shame": 1
+     },
+     "thought": "Red came out of Dov; inside a body there is red, and a biting thing in the dark wants it. I am more angry than I knew: nothing tears my people or my mover.",
+     "say": "Dov, lie in the soft cupped place, I will press your torn skin closed and give you water. Ama, watch the dark with me.",
+     "to": "all",
+     "go": "river",
+     "do": "tend",
+     "target": "Dov",
+     "give": {},
+     "bonds": {
+      "Dov": 2,
+      "Ama": 1
+     }
+    },
+    "Goro": {
+     "feel": {
+      "joy": 8,
+      "fear": 2,
+      "anger": 1,
+      "sadness": 0,
+      "love": 7,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 1
+     },
+     "thought": "All bellies here are light. Meat is what Goro knows; I will bring meat and be glad when they chew.",
+     "say": "Red-mouth has wood. Now our bellies are empty! Bru, Kesh, all strong ones, come to the wide ground, we bring meat back to the warm.",
+     "to": "all",
+     "go": "plain",
+     "do": "hunt",
+     "bonds": {
+      "Bru": 1,
+      "Kesh": 1
+     }
+    },
+    "Iri": {
+     "feel": {
+      "joy": 5,
+      "fear": 5,
+      "anger": 3,
+      "sadness": 4,
+      "love": 4,
+      "jealousy": 6,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "thought": "Seven of them crowd it and each says it knows his hand. If it lives in only one place, one wet night kills it, and I want one that knows only mine.",
+     "say": "Look at your hands. Empty. The warm is leaving the days and you all sit staring with no food. I take a piece of red-mouth to the dark hole; come if you are not fools.",
+     "to": "all",
+     "go": "ridge",
+     "do": "take_fire",
+     "target": "cave",
+     "give": {},
+     "bonds": {}
+    }
+   },
+   "after": {
+    "Ama": {
+     "place": "river",
+     "food": 1,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 7,
+      "fear": 10,
+      "anger": 3,
+      "sadness": 6,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 6,
+      "shame": 3
+     },
+     "bonds": {
+      "Oru": 3,
+      "Dov": 3,
+      "Sefa": 1,
+      "Kesh": 1,
+      "Bru": 1
+     },
+     "tools": []
+    },
+    "Bru": {
+     "place": "plain",
+     "food": 4,
+     "hunger": 1,
+     "health": 9,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 2,
+      "anger": 6,
+      "sadness": 2,
+      "love": 3,
+      "jealousy": 6,
+      "curiosity": 6,
+      "shame": 2
+     },
+     "bonds": {
+      "Goro": 1,
+      "Ama": -1,
+      "Nim": -1
+     },
+     "tools": []
+    },
+    "Kesh": {
+     "place": "river",
+     "food": 0,
+     "hunger": 6,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 9,
+      "fear": 4,
+      "anger": 0,
+      "sadness": 1,
+      "love": 6,
+      "jealousy": 1,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "bonds": {
+      "Ama": 1,
+      "Nim": 2,
+      "Tali": 2,
+      "Dov": 1
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Oru": {
+     "place": "river",
+     "food": 0,
+     "hunger": 3,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 6,
+      "fear": 6,
+      "anger": 1,
+      "sadness": 4,
+      "love": 9,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 3
+     },
+     "bonds": {
+      "Ama": 0,
+      "Kesh": 1,
+      "Bru": -2,
+      "Dov": 0,
+      "Nim": 0,
+      "Iri": 1,
+      "Goro": 1
+     },
+     "tools": []
+    },
+    "Tali": {
+     "place": "river",
+     "food": 1,
+     "hunger": 1,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 7,
+      "fear": 5,
+      "anger": 3,
+      "sadness": 2,
+      "love": 8,
+      "jealousy": 4,
+      "curiosity": 8,
+      "shame": 1
+     },
+     "bonds": {
+      "Goro": -1,
+      "Kesh": 1,
+      "Bru": -2,
+      "Nim": 1
+     },
+     "tools": []
+    },
+    "Dov": {
+     "place": "river",
+     "food": 5,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 10,
+      "anger": 3,
+      "sadness": 3,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 5,
+      "shame": 7
+     },
+     "bonds": {
+      "Kesh": 2,
+      "Ama": 1,
+      "Bru": -1,
+      "Sefa": 1
+     },
+     "tools": []
+    },
+    "Nim": {
+     "place": "river",
+     "food": 3,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 5,
+      "anger": 4,
+      "sadness": 2,
+      "love": 2,
+      "jealousy": 8,
+      "curiosity": 8,
+      "shame": 1
+     },
+     "bonds": {
+      "Ama": 1,
+      "Kesh": 1,
+      "Bru": -1,
+      "Iri": 0
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Sefa": {
+     "place": "river",
+     "food": 6,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 6,
+      "fear": 10,
+      "anger": 5,
+      "sadness": 4,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 5,
+      "shame": 1
+     },
+     "bonds": {
+      "Tali": 1,
+      "Ama": 1,
+      "Kesh": 1,
+      "Oru": 1,
+      "Bru": -1,
+      "Dov": 2
+     },
+     "tools": [
+      "spear"
+     ]
+    },
+    "Goro": {
+     "place": "plain",
+     "food": 7,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 8,
+      "fear": 2,
+      "anger": 1,
+      "sadness": 0,
+      "love": 7,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 1
+     },
+     "bonds": {
+      "Bru": 1,
+      "Kesh": 1,
+      "Nim": 1,
+      "Tali": 1
+     },
+     "tools": []
+    },
+    "Iri": {
+     "place": "ridge",
+     "food": 3,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 5,
+      "anger": 3,
+      "sadness": 4,
+      "love": 4,
+      "jealousy": 6,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "bonds": {},
+     "tools": [
+      "spear"
+     ]
+    }
+   },
+   "fires": {
+    "ridge": 2,
+    "river": 1
+   },
+   "child": null
+  },
+  {
+   "moon": 7,
+   "season": "cooling",
+   "events": [
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Ama gave 1 food to Kesh.",
+     "who": "Ama",
+     "to": "Kesh",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Tali gave 1 food to Kesh.",
+     "who": "Tali",
+     "to": "Kesh",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Dov gave 1 food to Kesh.",
+     "who": "Dov",
+     "to": "Kesh",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Nim gave 1 food to Kesh.",
+     "who": "Nim",
+     "to": "Kesh",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Sefa gave 1 food to Kesh.",
+     "who": "Sefa",
+     "to": "Kesh",
+     "n": 1
+    },
+    {
+     "kind": "fire",
+     "place": "river",
+     "text": "Nim fed the fire.",
+     "who": "Nim"
+    },
+    {
+     "kind": "fire",
+     "place": "ridge",
+     "text": "Goro fed the fire.",
+     "who": "Goro"
+    },
+    {
+     "kind": "fire",
+     "place": "ridge",
+     "text": "Iri fed the fire.",
+     "who": "Iri"
+    },
+    {
+     "kind": "fire",
+     "place": "ridge",
+     "text": "Bru fed the fire.",
+     "who": "Bru"
+    },
+    {
+     "kind": "fire",
+     "place": "river",
+     "text": "Oru fed the fire.",
+     "who": "Oru"
+    },
+    {
+     "kind": "fire",
+     "place": "river",
+     "text": "Sefa fed the fire.",
+     "who": "Sefa"
+    },
+    {
+     "kind": "birth",
+     "place": "river",
+     "text": "Out of Sefa's body came a new, tiny person, crying. It has no name."
+    }
+   ],
+   "decisions": {
+    "Ama": {
+     "feel": {
+      "joy": 8,
+      "fear": 8,
+      "anger": 2,
+      "sadness": 4,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "thought": "Oru brought the bright eater in his hands and it did not eat him; the big-toothed one may fear it. Kesh is empty and nobody has seen.",
+     "say": "Kesh, you carry the bright one and your belly is empty, take this. Oru, stay near me; all, give it dry sticks but keep it far from Sefa's bed.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {
+      "Kesh": 1
+     },
+     "bonds": {
+      "Oru": 1,
+      "Kesh": 1,
+      "Nim": -1
+     }
+    },
+    "Bru": {
+     "feel": {
+      "joy": 7,
+      "fear": 2,
+      "anger": 3,
+      "sadness": 1,
+      "love": 5,
+      "jealousy": 4,
+      "curiosity": 6,
+      "shame": 1
+     },
+     "thought": "Goro says my words back and comes - he is mine, and I like him. Now I put meat in their hands so their eyes learn where food comes from.",
+     "say": "Meat from Bru and Goro! Cold bites, so sit by red-mouth and eat. Take it from my hand and look at me - next time walk with us.",
+     "to": "all",
+     "go": "ridge",
+     "do": "feed_fire",
+     "give": {
+      "Tali": 1,
+      "Kesh": 1
+     },
+     "bonds": {
+      "Goro": 2
+     }
+    },
+    "Kesh": {
+     "feel": {
+      "joy": 9,
+      "fear": 4,
+      "anger": 0,
+      "sadness": 1,
+      "love": 6,
+      "jealousy": 1,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "thought": "My belly is very loud and my legs are slow, so I must eat. What is inside Sefa? I want to press it and feel if it moves.",
+     "say": "Ama, this is Eater's child, give it dry sticks or it dies, do not touch. Sefa, what is in your belly? Did you eat something that did not stop moving?",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Ama": 1,
+      "Sefa": 1
+     }
+    },
+    "Oru": {
+     "feel": {
+      "joy": 6,
+      "fear": 8,
+      "anger": 1,
+      "sadness": 5,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 4
+     },
+     "thought": "Sefa makes a place for something that will come out of her belly; I do not know what that means and it shakes me. I brought Eater, so I must not let it go, even with my own belly empty.",
+     "say": "Ama, this is Eater. It is warm when the days grow cold, and it goes away if not fed. I feed it; my hands have no food, who will share?",
+     "to": "all",
+     "go": "river",
+     "do": "feed_fire",
+     "bonds": {
+      "Ama": 0,
+      "Sefa": 1,
+      "Kesh": 1
+     }
+    },
+    "Tali": {
+     "feel": {
+      "joy": 9,
+      "fear": 4,
+      "anger": 2,
+      "sadness": 1,
+      "love": 10,
+      "jealousy": 5,
+      "curiosity": 9,
+      "shame": 0
+     },
+     "thought": "Kesh is here and hungry, and I brought red-mouth no one but Kesh did. Sefa's belly talk is strange, something is coming out of her?",
+     "say": "Kesh! Open your mouth, shut your eyes, hff-ha! Eat from my hand, and after you touch my neck with your knot-fingers. Sefa, what is in your belly, can it hear me laugh?",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {
+      "Kesh": 1
+     },
+     "bonds": {
+      "Kesh": 3,
+      "Nim": -1
+     }
+    },
+    "Dov": {
+     "feel": {
+      "joy": 6,
+      "fear": 10,
+      "anger": 2,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 4,
+      "shame": 5
+     },
+     "thought": "They brought the sky-eater here, next to the soft cupped place; my skin crawls. But they pressed my torn skin and nobody laughed, so I keep my body between it and Sefa.",
+     "say": "Kesh, Oru, you carry the biting hot thing! Keep it far from Sefa's bed... Kesh, eat this.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {
+      "Kesh": 1
+     },
+     "bonds": {
+      "Sefa": 3,
+      "Ama": 2,
+      "Kesh": 1,
+      "Oru": -1
+     }
+    },
+    "Nim": {
+     "feel": {
+      "joy": 6,
+      "fear": 5,
+      "anger": 3,
+      "sadness": 2,
+      "love": 3,
+      "jealousy": 7,
+      "curiosity": 8,
+      "shame": 1
+     },
+     "thought": "Oru and Kesh walk red-mouth about as if it were theirs. A hungry clever man is cheap to hold: one fish, and his hands lean my way.",
+     "say": "Kesh, your belly talks. Here. I gave nearly all I have (I did not), so when you make a new thing, you show Nim first.",
+     "to": "all",
+     "go": "river",
+     "do": "feed_fire",
+     "give": {
+      "Kesh": 1
+     },
+     "bonds": {
+      "Kesh": 1
+     }
+    },
+    "Sefa": {
+     "feel": {
+      "joy": 7,
+      "fear": 9,
+      "anger": 4,
+      "sadness": 3,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 1
+     },
+     "thought": "The bright eater sits by us now and eats sticks; the biting thing fears the dark less than I do, maybe it fears this. If we feed it, it may watch over the little one.",
+     "say": "Kesh, your belly is empty, eat. I give the red-mouth sticks so it stays and the biter stays far; do not touch its tongue.",
+     "to": "all",
+     "go": "river",
+     "do": "feed_fire",
+     "give": {
+      "Kesh": 1
+     },
+     "bonds": {
+      "Dov": 2,
+      "Kesh": 1,
+      "Oru": 1
+     }
+    },
+    "Goro": {
+     "feel": {
+      "joy": 9,
+      "fear": 2,
+      "anger": 1,
+      "sadness": 0,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 1
+     },
+     "thought": "Cold bites, meat is heavy in my arms. Empty hands at the warm should chew too.",
+     "say": "Goro brings meat! Bru hunted it with me. Chew, small dancing one, chew, stone-scratcher, chew, knot-hands.",
+     "to": "all",
+     "go": "ridge",
+     "do": "feed_fire",
+     "give": {
+      "Tali": 1,
+      "Oru": 1,
+      "Kesh": 1
+     },
+     "bonds": {
+      "Bru": 1,
+      "Tali": 1
+     }
+    },
+    "Iri": {
+     "feel": {
+      "joy": 4,
+      "fear": 6,
+      "anger": 6,
+      "sadness": 6,
+      "love": 3,
+      "jealousy": 6,
+      "curiosity": 8,
+      "shame": 5
+     },
+     "thought": "It bit me and died in my hand, and I had called them fools. Good that nobody saw; bad that nobody saw.",
+     "say": "",
+     "to": "all",
+     "go": "ridge",
+     "do": "feed_fire",
+     "give": {},
+     "bonds": {}
+    }
+   },
+   "after": {
+    "Ama": {
+     "place": "river",
+     "food": 1,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 10,
+      "fear": 8,
+      "anger": 2,
+      "sadness": 4,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "bonds": {
+      "Oru": 1,
+      "Dov": 3,
+      "Sefa": 1,
+      "Kesh": 1,
+      "Bru": 1,
+      "Nim": -1
+     },
+     "tools": []
+    },
+    "Bru": {
+     "place": "ridge",
+     "food": 2,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 7,
+      "fear": 2,
+      "anger": 3,
+      "sadness": 1,
+      "love": 5,
+      "jealousy": 4,
+      "curiosity": 6,
+      "shame": 1
+     },
+     "bonds": {
+      "Goro": 2,
+      "Ama": -1,
+      "Nim": -1
+     },
+     "tools": []
+    },
+    "Kesh": {
+     "place": "river",
+     "food": 7,
+     "hunger": 4,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 10,
+      "fear": 4,
+      "anger": 0,
+      "sadness": 1,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "bonds": {
+      "Ama": 1,
+      "Nim": 2,
+      "Tali": 2,
+      "Dov": 1,
+      "Sefa": 1
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Oru": {
+     "place": "river",
+     "food": 0,
+     "hunger": 6,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 8,
+      "fear": 8,
+      "anger": 1,
+      "sadness": 5,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 4
+     },
+     "bonds": {
+      "Ama": 0,
+      "Kesh": 1,
+      "Bru": -2,
+      "Dov": 0,
+      "Nim": 0,
+      "Iri": 1,
+      "Goro": 1,
+      "Sefa": 1
+     },
+     "tools": []
+    },
+    "Tali": {
+     "place": "river",
+     "food": 1,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 10,
+      "fear": 4,
+      "anger": 2,
+      "sadness": 1,
+      "love": 10,
+      "jealousy": 5,
+      "curiosity": 9,
+      "shame": 0
+     },
+     "bonds": {
+      "Goro": -1,
+      "Kesh": 3,
+      "Bru": -2,
+      "Nim": -1
+     },
+     "tools": []
+    },
+    "Dov": {
+     "place": "river",
+     "food": 5,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 8,
+      "fear": 10,
+      "anger": 2,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 4,
+      "shame": 5
+     },
+     "bonds": {
+      "Kesh": 1,
+      "Ama": 2,
+      "Bru": -1,
+      "Sefa": 3,
+      "Oru": -1
+     },
+     "tools": []
+    },
+    "Nim": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 8,
+      "fear": 5,
+      "anger": 3,
+      "sadness": 2,
+      "love": 5,
+      "jealousy": 7,
+      "curiosity": 8,
+      "shame": 1
+     },
+     "bonds": {
+      "Ama": 1,
+      "Kesh": 1,
+      "Bru": -1,
+      "Iri": 0
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Sefa": {
+     "place": "river",
+     "food": 3,
+     "hunger": 0,
+     "health": 9,
+     "alive": true,
+     "feel": {
+      "joy": 9,
+      "fear": 9,
+      "anger": 4,
+      "sadness": 3,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 1
+     },
+     "bonds": {
+      "Tali": 1,
+      "Ama": 1,
+      "Kesh": 1,
+      "Oru": 1,
+      "Bru": -1,
+      "Dov": 2
+     },
+     "tools": [
+      "spear"
+     ]
+    },
+    "Goro": {
+     "place": "ridge",
+     "food": 5,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 9,
+      "fear": 2,
+      "anger": 1,
+      "sadness": 0,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 1
+     },
+     "bonds": {
+      "Bru": 1,
+      "Kesh": 1,
+      "Nim": 1,
+      "Tali": 1
+     },
+     "tools": []
+    },
+    "Iri": {
+     "place": "ridge",
+     "food": 1,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 4,
+      "fear": 6,
+      "anger": 6,
+      "sadness": 6,
+      "love": 3,
+      "jealousy": 6,
+      "curiosity": 8,
+      "shame": 5
+     },
+     "bonds": {},
+     "tools": [
+      "spear"
+     ]
+    }
+   },
+   "fires": {
+    "ridge": 3,
+    "river": 3
+   },
+   "child": {
+    "alive": true,
+    "health": 8,
+    "with": "Sefa",
+    "born": 7
+   }
+  },
+  {
+   "moon": 8,
+   "season": "cold",
+   "events": [
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Ama gave 1 food to Oru.",
+     "who": "Ama",
+     "to": "Oru",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Bru gave 1 food to Sefa.",
+     "who": "Bru",
+     "to": "Sefa",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Kesh gave 2 food to Sefa.",
+     "who": "Kesh",
+     "to": "Sefa",
+     "n": 2
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Kesh gave 2 food to Oru.",
+     "who": "Kesh",
+     "to": "Oru",
+     "n": 2
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Dov gave 1 food to Sefa.",
+     "who": "Dov",
+     "to": "Sefa",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Dov gave 1 food to Oru.",
+     "who": "Dov",
+     "to": "Oru",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Goro gave 2 food to Sefa.",
+     "who": "Goro",
+     "to": "Sefa",
+     "n": 2
+    },
+    {
+     "kind": "hunt_fail",
+     "place": "plain",
+     "text": "Iri hunted and got nothing.",
+     "who": [
+      "Iri"
+     ]
+    },
+    {
+     "kind": "make",
+     "place": "river",
+     "text": "Dov made: a tall tight screen of woven reeds and hides of leaves, set between the small one's soft bed and the wind and the sparks of Eater, with a hi (for Sefa)",
+     "who": "Dov",
+     "tool": "cloak"
+    },
+    {
+     "kind": "comfort",
+     "place": "river",
+     "text": "Tali held and comforted Sefa.",
+     "who": "Tali",
+     "to": "Sefa"
+    },
+    {
+     "kind": "tend",
+     "place": "river",
+     "text": "Kesh tended the body of Sefa.",
+     "who": "Kesh",
+     "to": "Sefa"
+    },
+    {
+     "kind": "comfort",
+     "place": "river",
+     "text": "Bru held and comforted Sefa.",
+     "who": "Bru",
+     "to": "Sefa"
+    },
+    {
+     "kind": "world",
+     "place": "",
+     "text": "Sickness took hold of Goro, Kesh, Dov.",
+     "who": [
+      "Goro",
+      "Kesh",
+      "Dov"
+     ]
+    }
+   ],
+   "decisions": {
+    "Ama": {
+     "feel": {
+      "joy": 10,
+      "fear": 8,
+      "anger": 1,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "thought": "A small one came out of Sefa and it cries like all of us together; I never knew I could hold this much. Oru fed Eater and forgot his own mouth.",
+     "say": "A small person! I call it Ilu. Oru, eat, you fed the warm one and not you; Sefa, hold Ilu to your skin, I gather.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {
+      "Oru": 1
+     },
+     "bonds": {
+      "Oru": 1,
+      "Sefa": 1,
+      "Kesh": 1
+     }
+    },
+    "Bru": {
+     "feel": {
+      "joy": 6,
+      "fear": 3,
+      "anger": 3,
+      "sadness": 1,
+      "love": 5,
+      "jealousy": 5,
+      "curiosity": 10,
+      "shame": 1
+     },
+     "thought": "A small person out of Sefa? How was it inside her - and is one hiding in me? All will be staring at it; I want to see, and be seen seeing.",
+     "say": "A little person came OUT of Sefa! Come, Goro, Iri, look with me. Sefa, here is meat from Bru.",
+     "to": "all",
+     "go": "river",
+     "do": "comfort",
+     "target": "Sefa",
+     "give": {
+      "Sefa": 1
+     },
+     "bonds": {
+      "Iri": 1
+     }
+    },
+    "Kesh": {
+     "feel": {
+      "joy": 10,
+      "fear": 6,
+      "anger": 0,
+      "sadness": 0,
+      "love": 10,
+      "jealousy": 0,
+      "curiosity": 10,
+      "shame": 1
+     },
+     "thought": "A whole small person came out of her! It has fingers, tiny ones, and I did not make it with any knot; I am afraid to break it and I must touch it.",
+     "say": "Sefa! It has hands, and it holds my finger! I call it Pip-small. You do not move, I bring you food and warm it.",
+     "to": "all",
+     "go": "river",
+     "do": "tend",
+     "target": "Sefa",
+     "give": {
+      "Sefa": 2,
+      "Oru": 2
+     },
+     "bonds": {
+      "Sefa": 3,
+      "Oru": 1,
+      "Ama": 1,
+      "Tali": 1,
+      "Nim": 1,
+      "Dov": 1
+     }
+    },
+    "Oru": {
+     "feel": {
+      "joy": 9,
+      "fear": 7,
+      "anger": 1,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 10,
+      "shame": 4
+     },
+     "thought": "All things went away, and now one comes who was not here. The water has an answer and it is crying; but my belly bites and I am ashamed to think of it now.",
+     "say": "Look! Things do not only go away. One has come. I call her coming the Back-Flow; keep it warm, and if any can share food, my belly bites.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Sefa": 2,
+      "Kesh": 0
+     }
+    },
+    "Tali": {
+     "feel": {
+      "joy": 10,
+      "fear": 5,
+      "anger": 1,
+      "sadness": 0,
+      "love": 10,
+      "jealousy": 3,
+      "curiosity": 10,
+      "shame": 0
+     },
+     "thought": "A whole person came out of Sefa, so small, with tiny fingers! I want one touching me, and I want to know how it got in there.",
+     "say": "Look, look, it has a nose! It cries, so I make my laugh soft for it, hff... hff. I call it Peep. Sefa, let my finger go in its little hand.",
+     "to": "all",
+     "go": "river",
+     "do": "comfort",
+     "target": "Sefa",
+     "give": {},
+     "bonds": {
+      "Sefa": 4
+     }
+    },
+    "Dov": {
+     "feel": {
+      "joy": 10,
+      "fear": 10,
+      "anger": 1,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 3,
+      "curiosity": 8,
+      "shame": 3
+     },
+     "thought": "A small one came out of her and it cries like me in the dark, afraid of everything, and nobody laughs at it. I will stand by it.",
+     "say": "It is so small. It is afraid... it is good to be afraid, small one. I keep the wind and the teeth off you.",
+     "to": "all",
+     "go": "river",
+     "do": "make",
+     "target": "Sefa",
+     "what": "a tall tight screen of woven reeds and hides of leaves, set between the small one's soft bed and the wind and the sparks of Eater, with a hidden hole in the ground under the bed's edge holding dry food for Sefa",
+     "give": {
+      "Sefa": 1,
+      "Oru": 1
+     },
+     "bonds": {
+      "Sefa": 1,
+      "Oru": 1
+     }
+    },
+    "Nim": {
+     "feel": {
+      "joy": 5,
+      "fear": 6,
+      "anger": 2,
+      "sadness": 2,
+      "love": 6,
+      "jealousy": 9,
+      "curiosity": 10,
+      "shame": 1
+     },
+     "thought": "A whole small person came out of Sefa, and every eye is on it. I want one; I do not know how she got it.",
+     "say": "Oh, such tiny hands! Sefa, you are the most wonderful of all. Tell me quiet after, how did you put it in there?",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Sefa": 1
+     }
+    },
+    "Sefa": {
+     "feel": {
+      "joy": 10,
+      "fear": 9,
+      "anger": 4,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 3,
+      "curiosity": 8,
+      "shame": 2
+     },
+     "thought": "It is out, it is a small one like us, and it is mine; if I grow weak it grows weak. Oru is empty and I hold my food tight, and it stings me.",
+     "say": "Look, it was not eaten, it was growing! I call it Pim. Come slow, look, do not grab; who has full hands, give to Oru, mine feed Pim now.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Ama": 1,
+      "Kesh": 1
+     }
+    },
+    "Goro": {
+     "feel": {
+      "joy": 9,
+      "fear": 3,
+      "anger": 1,
+      "sadness": 0,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 10,
+      "shame": 1
+     },
+     "thought": "A small person came OUT of Sefa? My head cannot hold it; I must see with my eyes.",
+     "say": "A tiny one, out of Sefa? Did she eat it and it walks back? I go see, I bring meat.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {
+      "Sefa": 2
+     },
+     "bonds": {}
+    },
+    "Iri": {
+     "feel": {
+      "joy": 5,
+      "fear": 6,
+      "anger": 3,
+      "sadness": 5,
+      "love": 5,
+      "jealousy": 5,
+      "curiosity": 6,
+      "shame": 6
+     },
+     "thought": "The loud horn-man said walk with us. I want to more than I want the meat, and that is a foolish thing.",
+     "say": "I have one mouthful left, there, I said it. You said walk with you, so I walk with my bite-stick.",
+     "to": "all",
+     "go": "plain",
+     "do": "hunt",
+     "give": {},
+     "bonds": {
+      "Bru": 2,
+      "Goro": 1
+     }
+    }
+   },
+   "after": {
+    "Ama": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 9,
+     "alive": true,
+     "feel": {
+      "joy": 10,
+      "fear": 8,
+      "anger": 1,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 10,
+      "shame": 2
+     },
+     "bonds": {
+      "Oru": 1,
+      "Dov": 3,
+      "Sefa": 1,
+      "Kesh": 1,
+      "Bru": 1,
+      "Nim": -1
+     },
+     "tools": []
+    },
+    "Bru": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 9,
+     "alive": true,
+     "feel": {
+      "joy": 6,
+      "fear": 3,
+      "anger": 3,
+      "sadness": 1,
+      "love": 6,
+      "jealousy": 5,
+      "curiosity": 10,
+      "shame": 1
+     },
+     "bonds": {
+      "Goro": 2,
+      "Ama": -1,
+      "Nim": -1,
+      "Iri": 1
+     },
+     "tools": []
+    },
+    "Kesh": {
+     "place": "river",
+     "food": 1,
+     "hunger": 2,
+     "health": 6,
+     "alive": true,
+     "feel": {
+      "joy": 10,
+      "fear": 8,
+      "anger": 0,
+      "sadness": 0,
+      "love": 10,
+      "jealousy": 0,
+      "curiosity": 10,
+      "shame": 1
+     },
+     "bonds": {
+      "Ama": 1,
+      "Nim": 1,
+      "Tali": 1,
+      "Dov": 1,
+      "Sefa": 3,
+      "Oru": 1
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Oru": {
+     "place": "river",
+     "food": 4,
+     "hunger": 4,
+     "health": 9,
+     "alive": true,
+     "feel": {
+      "joy": 10,
+      "fear": 7,
+      "anger": 1,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 10,
+      "shame": 4
+     },
+     "bonds": {
+      "Ama": 0,
+      "Kesh": 0,
+      "Bru": -2,
+      "Dov": 0,
+      "Nim": 0,
+      "Iri": 1,
+      "Goro": 1,
+      "Sefa": 2
+     },
+     "tools": []
+    },
+    "Tali": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 9,
+     "alive": true,
+     "feel": {
+      "joy": 10,
+      "fear": 5,
+      "anger": 1,
+      "sadness": 0,
+      "love": 10,
+      "jealousy": 3,
+      "curiosity": 10,
+      "shame": 0
+     },
+     "bonds": {
+      "Goro": -1,
+      "Kesh": 3,
+      "Bru": -2,
+      "Nim": -1,
+      "Sefa": 4
+     },
+     "tools": []
+    },
+    "Dov": {
+     "place": "river",
+     "food": 1,
+     "hunger": 0,
+     "health": 6,
+     "alive": true,
+     "feel": {
+      "joy": 10,
+      "fear": 10,
+      "anger": 1,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 3,
+      "curiosity": 8,
+      "shame": 3
+     },
+     "bonds": {
+      "Kesh": 1,
+      "Ama": 2,
+      "Bru": -1,
+      "Sefa": 1,
+      "Oru": 1
+     },
+     "tools": []
+    },
+    "Nim": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 9,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 6,
+      "anger": 2,
+      "sadness": 2,
+      "love": 6,
+      "jealousy": 9,
+      "curiosity": 10,
+      "shame": 1
+     },
+     "bonds": {
+      "Ama": 1,
+      "Kesh": 1,
+      "Bru": -1,
+      "Iri": 0,
+      "Sefa": 1
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Sefa": {
+     "place": "river",
+     "food": 8,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 10,
+      "fear": 5,
+      "anger": 0,
+      "sadness": 0,
+      "love": 10,
+      "jealousy": 3,
+      "curiosity": 8,
+      "shame": 0
+     },
+     "bonds": {
+      "Tali": 1,
+      "Ama": 1,
+      "Kesh": 1,
+      "Oru": 1,
+      "Bru": -1,
+      "Dov": 2
+     },
+     "tools": [
+      "spear",
+      "cloak"
+     ]
+    },
+    "Goro": {
+     "place": "river",
+     "food": 3,
+     "hunger": 0,
+     "health": 6,
+     "alive": true,
+     "feel": {
+      "joy": 9,
+      "fear": 5,
+      "anger": 1,
+      "sadness": 0,
+      "love": 8,
+      "jealousy": 2,
+      "curiosity": 10,
+      "shame": 1
+     },
+     "bonds": {
+      "Bru": 1,
+      "Kesh": 1,
+      "Nim": 1,
+      "Tali": 1
+     },
+     "tools": []
+    },
+    "Iri": {
+     "place": "plain",
+     "food": 0,
+     "hunger": 0,
+     "health": 8,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 6,
+      "anger": 3,
+      "sadness": 5,
+      "love": 5,
+      "jealousy": 5,
+      "curiosity": 6,
+      "shame": 6
+     },
+     "bonds": {
+      "Bru": 2,
+      "Goro": 1
+     },
+     "tools": [
+      "spear"
+     ]
+    }
+   },
+   "fires": {
+    "ridge": 2,
+    "river": 2
+   },
+   "child": {
+    "alive": true,
+    "health": 9,
+    "with": "Sefa",
+    "born": 7
+   }
+  },
+  {
+   "moon": 9,
+   "season": "cold",
+   "events": [
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Oru gave 1 food to Ama.",
+     "who": "Oru",
+     "to": "Ama",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Sefa gave 2 food to Ama.",
+     "who": "Sefa",
+     "to": "Ama",
+     "n": 2
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Sefa gave 1 food to Nim.",
+     "who": "Sefa",
+     "to": "Nim",
+     "n": 1
+    },
+    {
+     "kind": "hunt_fail",
+     "place": "plain",
+     "text": "Bru hunted and got nothing.",
+     "who": [
+      "Bru"
+     ]
+    },
+    {
+     "kind": "steal",
+     "place": "river",
+     "text": "Nim stole 3 food from Sefa.",
+     "who": "Nim",
+     "to": "Sefa",
+     "seen": [
+      "Ama",
+      "Oru",
+      "Tali",
+      "Sefa",
+      "Goro"
+     ]
+    },
+    {
+     "kind": "tend",
+     "place": "river",
+     "text": "Sefa tended the body of Kesh.",
+     "who": "Sefa",
+     "to": "Kesh"
+    },
+    {
+     "kind": "tend",
+     "place": "river",
+     "text": "Oru tended the body of Kesh.",
+     "who": "Oru",
+     "to": "Kesh"
+    },
+    {
+     "kind": "world",
+     "place": "forest",
+     "text": "A great cat came in the dark and tore Iri before it was driven off.",
+     "who": "Iri"
+    }
+   ],
+   "decisions": {
+    "Ama": {
+     "feel": {
+      "joy": 8,
+      "fear": 10,
+      "anger": 3,
+      "sadness": 3,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 1
+     },
+     "thought": "My hands are empty and I watch whose hands open for me; I gave to many mouths. Nim's holder was never opened for me.",
+     "say": "Now my hands are empty, I who gave. Who has, give to me; the sick ones, lie close to Eater with Pim's screen between.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Nim": -2
+     }
+    },
+    "Bru": {
+     "feel": {
+      "joy": 6,
+      "fear": 4,
+      "anger": 4,
+      "sadness": 2,
+      "love": 6,
+      "jealousy": 7,
+      "curiosity": 7,
+      "shame": 1
+     },
+     "thought": "I held Sefa and she was warm and the little one is soft, but every eye is on it, not on me. Goro shakes with something inside - I do not like it, I need him.",
+     "say": "Small one needs milk-mother fed, and my hands are empty. Ama, Nim, Oru, Tali - walk with Bru to the grass and hunt; my horns go first. Goro, lie by red-mouth.",
+     "to": "all",
+     "go": "plain",
+     "do": "hunt",
+     "give": {},
+     "bonds": {
+      "Sefa": 2,
+      "Goro": 1
+     }
+    },
+    "Kesh": {
+     "feel": {
+      "joy": 6,
+      "fear": 9,
+      "anger": 1,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 0,
+      "curiosity": 9,
+      "shame": 2
+     },
+     "thought": "I am hot inside like I swallowed Eater, and my legs do not listen. Did it get in when I touched it? I do not want to stop before I see what Pim does next.",
+     "say": "Something burns inside me and Goro and Dov. Do not put the small one near us. Who has food, my hands are slow.",
+     "to": "all",
+     "go": "river",
+     "do": "rest",
+     "bonds": {
+      "Tali": 1,
+      "Dov": 1
+     }
+    },
+    "Oru": {
+     "feel": {
+      "joy": 8,
+      "fear": 9,
+      "anger": 1,
+      "sadness": 5,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 3
+     },
+     "thought": "One came, and now three grow weak; does the river take some back for the one it gave? Kesh fed me when I was empty, I will not let him go away.",
+     "say": "Kesh, your skin is wrong. Lie near Eater, I put water on you; Ama, take this from my hand as you gave into it.",
+     "to": "all",
+     "go": "river",
+     "do": "tend",
+     "target": "Kesh",
+     "give": {
+      "Ama": 1
+     },
+     "bonds": {
+      "Kesh": 3,
+      "Dov": 2,
+      "Ama": 1,
+      "Goro": 1,
+      "Bru": 1
+     }
+    },
+    "Tali": {
+     "feel": {
+      "joy": 8,
+      "fear": 6,
+      "anger": 2,
+      "sadness": 2,
+      "love": 9,
+      "jealousy": 6,
+      "curiosity": 9,
+      "shame": 2
+     },
+     "thought": "Everyone looks at the tiny one and nobody looks at Tali, and Kesh only has eyes for Sefa. I feel thin and cold and I want food and arms.",
+     "say": "I am cold and my hand is empty, so I catch swimmers. Kesh, you shake and are hot, stay by the warm. When I come back, somebody hold ME too!",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Bru": 1
+     }
+    },
+    "Dov": {
+     "feel": {
+      "joy": 6,
+      "fear": 10,
+      "anger": 1,
+      "sadness": 5,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 5,
+      "shame": 5
+     },
+     "thought": "A small Eater is inside my skin and I think I will go away like a burnt stick. I want to lie where I can see Ama and the small one.",
+     "say": "Ama... I am hot inside and I am very afraid. I have little now, truly little, this time I hide nothing.",
+     "to": "all",
+     "go": "river",
+     "do": "rest",
+     "give": {},
+     "bonds": {
+      "Kesh": 1,
+      "Sefa": 1
+     }
+    },
+    "Nim": {
+     "feel": {
+      "joy": 4,
+      "fear": 7,
+      "anger": 3,
+      "sadness": 3,
+      "love": 5,
+      "jealousy": 10,
+      "curiosity": 8,
+      "shame": 2
+     },
+     "thought": "Everyone pours food into Sefa's lap because of the little one, and my holder is empty in the cold. She has so much, she will not feel a little go.",
+     "say": "Sefa, rest, I fix the soft bed for your tiny one. So sweet, so sweet!",
+     "to": "all",
+     "go": "river",
+     "do": "steal",
+     "target": "Sefa",
+     "bonds": {
+      "Sefa": -1
+     }
+    },
+    "Sefa": {
+     "feel": {
+      "joy": 10,
+      "fear": 7,
+      "anger": 0,
+      "sadness": 1,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 0
+     },
+     "thought": "They all brought me food when I could not move; I did not know others would hold me so. Kesh shakes and is worn, and I want no one with hands on my small one to fall.",
+     "say": "You fed me, so eat from me. All her names are hers: Ilu, Pim, Peep. Sick ones, lie by Eater, drink, and do not breathe on her till you are strong.",
+     "to": "all",
+     "go": "river",
+     "do": "tend",
+     "target": "Kesh",
+     "give": {
+      "Ama": 2,
+      "Nim": 1
+     },
+     "bonds": {
+      "Kesh": 3,
+      "Goro": 2,
+      "Bru": 2,
+      "Dov": 2,
+      "Tali": 1,
+      "Ama": 2
+     }
+    },
+    "Goro": {
+     "feel": {
+      "joy": 7,
+      "fear": 8,
+      "anger": 1,
+      "sadness": 2,
+      "love": 9,
+      "jealousy": 2,
+      "curiosity": 7,
+      "shame": 2
+     },
+     "thought": "Red-mouth went inside me and eats my middle. Goro cannot hit it; Goro is afraid, and wants to see the small one again.",
+     "say": "Goro burns inside! I lie down. Pim-small, I look from far, my hot not touch you.",
+     "to": "all",
+     "go": "river",
+     "do": "rest",
+     "bonds": {
+      "Sefa": 1,
+      "Kesh": 1
+     }
+    },
+    "Iri": {
+     "feel": {
+      "joy": 2,
+      "fear": 8,
+      "anger": 5,
+      "sadness": 7,
+      "love": 4,
+      "jealousy": 5,
+      "curiosity": 5,
+      "shame": 6
+     },
+     "thought": "I walked out to be walked with and there was only grass. No one chooses; the belly comes first.",
+     "say": "",
+     "to": "all",
+     "go": "forest",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Bru": 0
+     }
+    }
+   },
+   "after": {
+    "Ama": {
+     "place": "river",
+     "food": 3,
+     "hunger": 0,
+     "health": 8,
+     "alive": true,
+     "feel": {
+      "joy": 10,
+      "fear": 10,
+      "anger": 3,
+      "sadness": 3,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 1
+     },
+     "bonds": {
+      "Oru": 1,
+      "Dov": 3,
+      "Sefa": 1,
+      "Kesh": 1,
+      "Bru": 1,
+      "Nim": -2
+     },
+     "tools": []
+    },
+    "Bru": {
+     "place": "plain",
+     "food": 0,
+     "hunger": 3,
+     "health": 7,
+     "alive": true,
+     "feel": {
+      "joy": 6,
+      "fear": 4,
+      "anger": 4,
+      "sadness": 2,
+      "love": 6,
+      "jealousy": 7,
+      "curiosity": 7,
+      "shame": 1
+     },
+     "bonds": {
+      "Goro": 1,
+      "Ama": -1,
+      "Nim": -1,
+      "Iri": 1,
+      "Sefa": 2
+     },
+     "tools": []
+    },
+    "Kesh": {
+     "place": "river",
+     "food": 0,
+     "hunger": 2,
+     "health": 9,
+     "alive": true,
+     "feel": {
+      "joy": 6,
+      "fear": 9,
+      "anger": 1,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 0,
+      "curiosity": 9,
+      "shame": 2
+     },
+     "bonds": {
+      "Ama": 1,
+      "Nim": 1,
+      "Tali": 1,
+      "Dov": 1,
+      "Sefa": 3,
+      "Oru": 1
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Oru": {
+     "place": "river",
+     "food": 1,
+     "hunger": 2,
+     "health": 8,
+     "alive": true,
+     "feel": {
+      "joy": 8,
+      "fear": 9,
+      "anger": 1,
+      "sadness": 5,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 3
+     },
+     "bonds": {
+      "Ama": 1,
+      "Kesh": 3,
+      "Bru": 1,
+      "Dov": 2,
+      "Nim": 0,
+      "Iri": 1,
+      "Goro": 1,
+      "Sefa": 2
+     },
+     "tools": []
+    },
+    "Tali": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 8,
+     "alive": true,
+     "feel": {
+      "joy": 8,
+      "fear": 6,
+      "anger": 2,
+      "sadness": 2,
+      "love": 9,
+      "jealousy": 6,
+      "curiosity": 9,
+      "shame": 2
+     },
+     "bonds": {
+      "Goro": -1,
+      "Kesh": 3,
+      "Bru": 1,
+      "Nim": -1,
+      "Sefa": 4
+     },
+     "tools": []
+    },
+    "Dov": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 6,
+     "alive": true,
+     "feel": {
+      "joy": 6,
+      "fear": 10,
+      "anger": 1,
+      "sadness": 5,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 5,
+      "shame": 5
+     },
+     "bonds": {
+      "Kesh": 1,
+      "Ama": 2,
+      "Bru": -1,
+      "Sefa": 1,
+      "Oru": 1
+     },
+     "tools": []
+    },
+    "Nim": {
+     "place": "river",
+     "food": 2,
+     "hunger": 0,
+     "health": 8,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 7,
+      "anger": 3,
+      "sadness": 3,
+      "love": 6,
+      "jealousy": 10,
+      "curiosity": 8,
+      "shame": 2
+     },
+     "bonds": {
+      "Ama": 1,
+      "Kesh": 1,
+      "Bru": -1,
+      "Iri": 0,
+      "Sefa": -1
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Sefa": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 10,
+      "fear": 7,
+      "anger": 2,
+      "sadness": 1,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 0
+     },
+     "bonds": {
+      "Tali": 1,
+      "Ama": 2,
+      "Kesh": 3,
+      "Oru": 1,
+      "Bru": 2,
+      "Dov": 2,
+      "Goro": 2
+     },
+     "tools": [
+      "spear",
+      "cloak"
+     ]
+    },
+    "Goro": {
+     "place": "river",
+     "food": 1,
+     "hunger": 0,
+     "health": 6,
+     "alive": true,
+     "feel": {
+      "joy": 7,
+      "fear": 8,
+      "anger": 1,
+      "sadness": 2,
+      "love": 9,
+      "jealousy": 2,
+      "curiosity": 7,
+      "shame": 2
+     },
+     "bonds": {
+      "Bru": 1,
+      "Kesh": 1,
+      "Nim": 1,
+      "Tali": 1,
+      "Sefa": 1
+     },
+     "tools": []
+    },
+    "Iri": {
+     "place": "forest",
+     "food": 0,
+     "hunger": 0,
+     "health": 1,
+     "alive": true,
+     "feel": {
+      "joy": 2,
+      "fear": 10,
+      "anger": 5,
+      "sadness": 7,
+      "love": 4,
+      "jealousy": 5,
+      "curiosity": 5,
+      "shame": 6
+     },
+     "bonds": {
+      "Bru": 0,
+      "Goro": 1
+     },
+     "tools": [
+      "spear"
+     ]
+    }
+   },
+   "fires": {
+    "ridge": 1,
+    "river": 1
+   },
+   "child": {
+    "alive": true,
+    "health": 10,
+    "with": "Sefa",
+    "born": 7
+   }
+  },
+  {
+   "moon": 10,
+   "season": "cold",
+   "events": [
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Ama gave 1 food to Sefa.",
+     "who": "Ama",
+     "to": "Sefa",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Oru gave 1 food to Sefa.",
+     "who": "Oru",
+     "to": "Sefa",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Nim gave 1 food to Sefa.",
+     "who": "Nim",
+     "to": "Sefa",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Goro gave 1 food to Sefa.",
+     "who": "Goro",
+     "to": "Sefa",
+     "n": 1
+    },
+    {
+     "kind": "fire",
+     "place": "river",
+     "text": "Nim fed the fire.",
+     "who": "Nim"
+    },
+    {
+     "kind": "fire",
+     "place": "river",
+     "text": "Ama fed the fire.",
+     "who": "Ama"
+    },
+    {
+     "kind": "fire",
+     "place": "river",
+     "text": "Oru fed the fire.",
+     "who": "Oru"
+    },
+    {
+     "kind": "fire",
+     "place": "river",
+     "text": "Goro fed the fire.",
+     "who": "Goro"
+    },
+    {
+     "kind": "fire_out",
+     "place": "ridge",
+     "text": "The fire at the ridge went out."
+    }
+   ],
+   "decisions": {
+    "Ama": {
+     "feel": {
+      "joy": 7,
+      "fear": 8,
+      "anger": 7,
+      "sadness": 4,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 1
+     },
+     "thought": "I saw Nim's fingers go into Sefa's food while Sefa feeds the small one; my blood is hot. Oru gave back into my hand, he is mine in my keeping.",
+     "say": "Nim, I SAW you take three from Sefa, who has a small one at her skin. Give it back to her now, with all of us looking.",
+     "to": "all",
+     "go": "river",
+     "do": "feed_fire",
+     "give": {
+      "Sefa": 1
+     },
+     "bonds": {
+      "Nim": -2,
+      "Oru": 1,
+      "Sefa": 1
+     }
+    },
+    "Bru": {
+     "feel": {
+      "joy": 2,
+      "fear": 6,
+      "anger": 8,
+      "sadness": 4,
+      "love": 5,
+      "jealousy": 8,
+      "curiosity": 4,
+      "shame": 5
+     },
+     "thought": "I called and walked alone and came back with nothing, and my legs are weak. They eat from others and give to the tiny one; none looked. I pick food like the small ones pick, and no one must see my shame.",
+     "say": "I am Bru. I am not weak.",
+     "to": "all",
+     "go": "forest",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Ama": -2,
+      "Nim": -1,
+      "Tali": -1
+     }
+    },
+    "Kesh": {
+     "feel": {
+      "joy": 9,
+      "fear": 5,
+      "anger": 0,
+      "sadness": 1,
+      "love": 10,
+      "jealousy": 0,
+      "curiosity": 10,
+      "shame": 4
+     },
+     "thought": "Oru and Sefa put water and hands on me and the burning went smaller; how did hands do that? They have empty hands now and I ate theirs.",
+     "say": "The hot in me is going! Oru, your water did it, or Sefa's hands, I will find which. I drag my catcher now; someone give Eater sticks.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Sefa": 1,
+      "Oru": 2,
+      "Ama": 1
+     }
+    },
+    "Oru": {
+     "feel": {
+      "joy": 5,
+      "fear": 9,
+      "anger": 5,
+      "sadness": 6,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 3
+     },
+     "thought": "I saw Nim's hand go into Sefa's food while her mouth said sweet. A new thing has come among us, a word that says one way and a hand that goes the other.",
+     "say": "I saw it: Nim took from Sefa while Sefa held the small one. Nim, your mouth goes one way and your hand the other; give it back.",
+     "to": "all",
+     "go": "river",
+     "do": "feed_fire",
+     "give": {
+      "Sefa": 1
+     },
+     "bonds": {
+      "Nim": -4,
+      "Sefa": 1
+     }
+    },
+    "Tali": {
+     "feel": {
+      "joy": 6,
+      "fear": 6,
+      "anger": 6,
+      "sadness": 3,
+      "love": 8,
+      "jealousy": 6,
+      "curiosity": 8,
+      "shame": 1
+     },
+     "thought": "I saw Nim's sweet hand go in Sefa's food while Sefa had none for her own belly. I am thin and I want to see Nim's face go hot.",
+     "say": "I SAW you, Nim! Your mouth says sweet, sweet, and your hand takes three from Sefa, who feeds Pim from her own skin! Give it back to her.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Nim": -3,
+      "Sefa": 1
+     }
+    },
+    "Dov": {
+     "feel": {
+      "joy": 5,
+      "fear": 9,
+      "anger": 1,
+      "sadness": 4,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 6
+     },
+     "thought": "Nothing under me now. It is strange: the empty hole scares me, but Ama is here and I did not have to hide.",
+     "say": "My hands are empty. I can still pull swimmers with the knot-thing. I shake, but I go.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Oru": 1,
+      "Sefa": 1
+     }
+    },
+    "Nim": {
+     "feel": {
+      "joy": 4,
+      "fear": 7,
+      "anger": 2,
+      "sadness": 4,
+      "love": 7,
+      "jealousy": 7,
+      "curiosity": 7,
+      "shame": 6
+     },
+     "thought": "I emptied her lap and she put food in my hand. It burns in me worse than cold, and someone saw.",
+     "say": "Red-mouth is going small, I feed it. Sefa... your food was on the ground and I kept it safe. Here, one for you.",
+     "to": "all",
+     "go": "river",
+     "do": "feed_fire",
+     "give": {
+      "Sefa": 1
+     },
+     "bonds": {
+      "Sefa": 3
+     }
+    },
+    "Sefa": {
+     "feel": {
+      "joy": 7,
+      "fear": 8,
+      "anger": 6,
+      "sadness": 3,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 0
+     },
+     "thought": "I fed Nim from my hand, and while my hands were on Kesh Nim emptied me. That was food going into my small one, and I will not forget it.",
+     "say": "NIM. My eyes saw you take three from me, the food that feeds Pim; give it back, and all of you look at your own hands when Nim says sweet things.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Nim": -5,
+      "Oru": 2,
+      "Ama": 1
+     }
+    },
+    "Goro": {
+     "feel": {
+      "joy": 4,
+      "fear": 6,
+      "anger": 5,
+      "sadness": 2,
+      "love": 9,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 2
+     },
+     "thought": "I saw it. Sefa feeds everyone, holds the small one, and Nim's sweet mouth goes while Nim's fingers take. This is a bad thing and I have no word for it.",
+     "say": "NIM! My eyes saw. You took three from Sefa, who holds Pim. Give it back into her hand, now, or my hand talks.",
+     "to": "all",
+     "go": "river",
+     "do": "feed_fire",
+     "give": {
+      "Sefa": 1
+     },
+     "bonds": {
+      "Nim": -4,
+      "Sefa": 1
+     }
+    },
+    "Iri": {
+     "feel": {
+      "joy": 1,
+      "fear": 10,
+      "anger": 3,
+      "sadness": 9,
+      "love": 5,
+      "jealousy": 4,
+      "curiosity": 3,
+      "shame": 8
+     },
+     "thought": "I am red all over and small. If they look at me and turn away, I will know what I always said about them was true, and I do not want it to be true.",
+     "say": "Look. The big teeth opened me, I have no food, and I cannot keep myself alive alone. I ask: tend me.",
+     "to": "all",
+     "go": "ridge",
+     "do": "rest",
+     "give": {},
+     "bonds": {}
+    }
+   },
+   "after": {
+    "Ama": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 7,
+     "alive": true,
+     "feel": {
+      "joy": 7,
+      "fear": 8,
+      "anger": 7,
+      "sadness": 4,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 1
+     },
+     "bonds": {
+      "Oru": 1,
+      "Dov": 3,
+      "Sefa": 1,
+      "Kesh": 1,
+      "Bru": 1,
+      "Nim": -2
+     },
+     "tools": []
+    },
+    "Bru": {
+     "place": "forest",
+     "food": 1,
+     "hunger": 1,
+     "health": 5,
+     "alive": true,
+     "feel": {
+      "joy": 2,
+      "fear": 6,
+      "anger": 8,
+      "sadness": 4,
+      "love": 5,
+      "jealousy": 8,
+      "curiosity": 4,
+      "shame": 5
+     },
+     "bonds": {
+      "Goro": 1,
+      "Ama": -2,
+      "Nim": -1,
+      "Iri": 1,
+      "Sefa": 2,
+      "Tali": -1
+     },
+     "tools": []
+    },
+    "Kesh": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 8,
+     "alive": true,
+     "feel": {
+      "joy": 9,
+      "fear": 5,
+      "anger": 0,
+      "sadness": 1,
+      "love": 10,
+      "jealousy": 0,
+      "curiosity": 10,
+      "shame": 4
+     },
+     "bonds": {
+      "Ama": 1,
+      "Nim": 1,
+      "Tali": 1,
+      "Dov": 1,
+      "Sefa": 1,
+      "Oru": 2
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Oru": {
+     "place": "river",
+     "food": 0,
+     "hunger": 5,
+     "health": 7,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 9,
+      "anger": 5,
+      "sadness": 6,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 3
+     },
+     "bonds": {
+      "Ama": 1,
+      "Kesh": 3,
+      "Bru": 1,
+      "Dov": 2,
+      "Nim": -4,
+      "Iri": 1,
+      "Goro": 1,
+      "Sefa": 1
+     },
+     "tools": []
+    },
+    "Tali": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 7,
+     "alive": true,
+     "feel": {
+      "joy": 6,
+      "fear": 6,
+      "anger": 6,
+      "sadness": 3,
+      "love": 8,
+      "jealousy": 6,
+      "curiosity": 8,
+      "shame": 1
+     },
+     "bonds": {
+      "Goro": -1,
+      "Kesh": 3,
+      "Bru": 1,
+      "Nim": -3,
+      "Sefa": 1
+     },
+     "tools": []
+    },
+    "Dov": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 5,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 9,
+      "anger": 1,
+      "sadness": 4,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 6
+     },
+     "bonds": {
+      "Kesh": 1,
+      "Ama": 2,
+      "Bru": -1,
+      "Sefa": 1,
+      "Oru": 1
+     },
+     "tools": []
+    },
+    "Nim": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 7,
+     "alive": true,
+     "feel": {
+      "joy": 4,
+      "fear": 7,
+      "anger": 2,
+      "sadness": 4,
+      "love": 7,
+      "jealousy": 7,
+      "curiosity": 7,
+      "shame": 6
+     },
+     "bonds": {
+      "Ama": 1,
+      "Kesh": 1,
+      "Bru": -1,
+      "Iri": 0,
+      "Sefa": 3
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Sefa": {
+     "place": "river",
+     "food": 4,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 10,
+      "fear": 8,
+      "anger": 6,
+      "sadness": 3,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 0
+     },
+     "bonds": {
+      "Tali": 1,
+      "Ama": 1,
+      "Kesh": 3,
+      "Oru": 2,
+      "Bru": 2,
+      "Dov": 2,
+      "Goro": 2,
+      "Nim": -5
+     },
+     "tools": [
+      "spear",
+      "cloak"
+     ]
+    },
+    "Goro": {
+     "place": "river",
+     "food": 0,
+     "hunger": 3,
+     "health": 5,
+     "alive": true,
+     "feel": {
+      "joy": 4,
+      "fear": 6,
+      "anger": 5,
+      "sadness": 2,
+      "love": 9,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 2
+     },
+     "bonds": {
+      "Bru": 1,
+      "Kesh": 1,
+      "Nim": -4,
+      "Tali": 1,
+      "Sefa": 1
+     },
+     "tools": []
+    },
+    "Iri": {
+     "place": "ridge",
+     "food": 0,
+     "hunger": 3,
+     "health": 1,
+     "alive": true,
+     "feel": {
+      "joy": 1,
+      "fear": 10,
+      "anger": 3,
+      "sadness": 9,
+      "love": 5,
+      "jealousy": 4,
+      "curiosity": 3,
+      "shame": 8
+     },
+     "bonds": {
+      "Bru": 0,
+      "Goro": 1
+     },
+     "tools": [
+      "spear"
+     ]
+    }
+   },
+   "fires": {
+    "river": 3
+   },
+   "child": {
+    "alive": true,
+    "health": 10,
+    "with": "Sefa",
+    "born": 7
+   }
+  },
+  {
+   "moon": 11,
+   "season": "cold",
+   "events": [
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Sefa gave 1 food to Oru.",
+     "who": "Sefa",
+     "to": "Oru",
+     "n": 1
+    },
+    {
+     "kind": "world",
+     "place": "",
+     "text": "A thin line of smoke rose far beyond the plain."
+    },
+    {
+     "kind": "death",
+     "place": "river",
+     "text": "Iri died (cold). The body does not move or answer.",
+     "who": "Iri"
+    }
+   ],
+   "decisions": {
+    "Ama": {
+     "feel": {
+      "joy": 8,
+      "fear": 9,
+      "anger": 4,
+      "sadness": 4,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 6,
+      "shame": 1
+     },
+     "thought": "All of them looked and said it with me, so my blood cools; Nim looks small now and I feel a little sorry, but I still count two owed. My belly and Oru's are empty.",
+     "say": "Come, all who can stand, we drag the knot-thing together and share the swimmers at Eater, Oru first. Nim, you pull too; give back the rest and you eat with us.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Nim": 1,
+      "Tali": 1,
+      "Goro": 1
+     }
+    },
+    "Bru": {
+     "feel": {
+      "joy": 2,
+      "fear": 8,
+      "anger": 6,
+      "sadness": 5,
+      "love": 6,
+      "jealousy": 6,
+      "curiosity": 3,
+      "shame": 6
+     },
+     "thought": "Something is wrong inside my legs. If I fall alone in the dim place, none will look at all - I go where the warm and the faces are.",
+     "say": "Sefa... Goro... Bru gave you meat from his hand. Now Bru's body is weak - put food in my hand.",
+     "to": "all",
+     "go": "river",
+     "do": "rest",
+     "give": {},
+     "bonds": {}
+    },
+    "Kesh": {
+     "feel": {
+      "joy": 7,
+      "fear": 4,
+      "anger": 2,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 0,
+      "curiosity": 10,
+      "shame": 4
+     },
+     "thought": "Nim said the food was on the ground, but I did not see ground food; can a mouth make a thing that did not happen? That is a strange new trick, and it makes me cold to Nim.",
+     "say": "Nim, how does your mouth say a thing that was not? Show me... no, first give Sefa hers. Oru, I catch for you.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Nim": -2,
+      "Sefa": 1
+     }
+    },
+    "Oru": {
+     "feel": {
+      "joy": 6,
+      "fear": 8,
+      "anger": 3,
+      "sadness": 5,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 3
+     },
+     "thought": "All the eyes turned at once on Nim, and her face went small. One gave back; the hand can turn around, like the Back-Flow, but I will watch it.",
+     "say": "Kesh is coming back from the hot, so not all who weaken go away. Nim, one is given, two are still yours to give. I go to the water for food.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Nim": 1,
+      "Tali": 1,
+      "Goro": 1
+     }
+    },
+    "Tali": {
+     "feel": {
+      "joy": 7,
+      "fear": 7,
+      "anger": 3,
+      "sadness": 3,
+      "love": 9,
+      "jealousy": 4,
+      "curiosity": 8,
+      "shame": 1
+     },
+     "thought": "Nim's face went small and that was enough, I am bored of being angry. I get thinner each moon, and Kesh's eyes are soft again, so I want those arms.",
+     "say": "Kesh, the hot left you! Come close, we rub noses till the cold runs away, hff-ha. I am thin, I pull swimmers beside you.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Kesh": 2,
+      "Goro": 2,
+      "Nim": 1
+     }
+    },
+    "Dov": {
+     "feel": {
+      "joy": 3,
+      "fear": 10,
+      "anger": 4,
+      "sadness": 5,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 4,
+      "shame": 6
+     },
+     "thought": "Nim took from the small one's mother; I have hidden food, but I never took it from her hand. I am thin and weak and I may stop moving like the meat.",
+     "say": "Nim... I know the cold thing that makes a hand hide food. But not from Pim. Do not do it again, I will watch you.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Nim": -3
+     }
+    },
+    "Nim": {
+     "feel": {
+      "joy": 2,
+      "fear": 8,
+      "anger": 5,
+      "sadness": 6,
+      "love": 6,
+      "jealousy": 6,
+      "curiosity": 5,
+      "shame": 10
+     },
+     "thought": "All their eyes on me at once, like the Eater. I want to bite back, but if they turn their backs the cold takes me.",
+     "say": "I took. My hand is empty now, look in my holder! I fill it and Sefa gets from it first.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Tali": -1,
+      "Goro": -2,
+      "Ama": -1
+     }
+    },
+    "Sefa": {
+     "feel": {
+      "joy": 10,
+      "fear": 6,
+      "anger": 3,
+      "sadness": 2,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 6,
+      "shame": 0
+     },
+     "thought": "Every mouth rose for me and Pim; I am not alone. Nim gave one and not three, and I count the other two.",
+     "say": "You all saw and you all spoke; I hold that. Oru, your belly is empty, eat; Nim, two are still with you in my head, bring them when your hand fills.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {
+      "Oru": 1
+     },
+     "bonds": {
+      "Goro": 2,
+      "Tali": 2,
+      "Ama": 1,
+      "Oru": 1,
+      "Nim": 1
+     }
+    },
+    "Goro": {
+     "feel": {
+      "joy": 4,
+      "fear": 7,
+      "anger": 4,
+      "sadness": 3,
+      "love": 9,
+      "jealousy": 2,
+      "curiosity": 5,
+      "shame": 2
+     },
+     "thought": "Belly empty, arms weak, I have never been weak. All eyes saw Nim, that is good; first I must eat or I fall.",
+     "say": "Goro's belly is loud. Nim, two more into Sefa's hand. Kesh, give me an end of the catcher, we pull swimmers.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Tali": 1,
+      "Oru": 1
+     }
+    },
+    "Iri": {
+     "feel": {
+      "joy": 0,
+      "fear": 10,
+      "anger": 5,
+      "sadness": 10,
+      "love": 3,
+      "jealousy": 5,
+      "curiosity": 2,
+      "shame": 6
+     },
+     "thought": "I asked, and there was only black wood. I will crawl to the water and ask once more, and hate every mouth that says it.",
+     "say": "I am torn and empty. One of you, give me food or hold me, or watch me stop.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {}
+    }
+   },
+   "after": {
+    "Ama": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 6,
+     "alive": true,
+     "feel": {
+      "joy": 8,
+      "fear": 10,
+      "anger": 4,
+      "sadness": 6,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 6,
+      "shame": 1
+     },
+     "bonds": {
+      "Oru": 1,
+      "Dov": 3,
+      "Sefa": 1,
+      "Kesh": 1,
+      "Bru": 1,
+      "Nim": 1,
+      "Tali": 1,
+      "Goro": 1
+     },
+     "tools": []
+    },
+    "Bru": {
+     "place": "river",
+     "food": 0,
+     "hunger": 1,
+     "health": 5,
+     "alive": true,
+     "feel": {
+      "joy": 2,
+      "fear": 9,
+      "anger": 6,
+      "sadness": 7,
+      "love": 6,
+      "jealousy": 6,
+      "curiosity": 3,
+      "shame": 6
+     },
+     "bonds": {
+      "Goro": 1,
+      "Ama": -2,
+      "Nim": -1,
+      "Iri": 1,
+      "Sefa": 2,
+      "Tali": -1
+     },
+     "tools": []
+    },
+    "Kesh": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 7,
+     "alive": true,
+     "feel": {
+      "joy": 7,
+      "fear": 5,
+      "anger": 2,
+      "sadness": 4,
+      "love": 10,
+      "jealousy": 0,
+      "curiosity": 10,
+      "shame": 4
+     },
+     "bonds": {
+      "Ama": 1,
+      "Nim": -2,
+      "Tali": 1,
+      "Dov": 1,
+      "Sefa": 1,
+      "Oru": 2
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Oru": {
+     "place": "river",
+     "food": 0,
+     "hunger": 3,
+     "health": 6,
+     "alive": true,
+     "feel": {
+      "joy": 7,
+      "fear": 9,
+      "anger": 3,
+      "sadness": 7,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 3
+     },
+     "bonds": {
+      "Ama": 1,
+      "Kesh": 3,
+      "Bru": 1,
+      "Dov": 2,
+      "Nim": 1,
+      "Iri": 1,
+      "Goro": 1,
+      "Sefa": 1,
+      "Tali": 1
+     },
+     "tools": []
+    },
+    "Tali": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 6,
+     "alive": true,
+     "feel": {
+      "joy": 7,
+      "fear": 8,
+      "anger": 3,
+      "sadness": 5,
+      "love": 9,
+      "jealousy": 4,
+      "curiosity": 8,
+      "shame": 1
+     },
+     "bonds": {
+      "Goro": 2,
+      "Kesh": 2,
+      "Bru": 1,
+      "Nim": 1,
+      "Sefa": 1
+     },
+     "tools": []
+    },
+    "Dov": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 4,
+     "alive": true,
+     "feel": {
+      "joy": 3,
+      "fear": 10,
+      "anger": 4,
+      "sadness": 7,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 4,
+      "shame": 6
+     },
+     "bonds": {
+      "Kesh": 1,
+      "Ama": 2,
+      "Bru": -1,
+      "Sefa": 1,
+      "Oru": 1,
+      "Nim": -3
+     },
+     "tools": []
+    },
+    "Nim": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 6,
+     "alive": true,
+     "feel": {
+      "joy": 2,
+      "fear": 9,
+      "anger": 5,
+      "sadness": 8,
+      "love": 6,
+      "jealousy": 6,
+      "curiosity": 5,
+      "shame": 10
+     },
+     "bonds": {
+      "Ama": -1,
+      "Kesh": 1,
+      "Bru": -1,
+      "Iri": 0,
+      "Sefa": 3,
+      "Tali": -1,
+      "Goro": -2
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Sefa": {
+     "place": "river",
+     "food": 2,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 10,
+      "fear": 7,
+      "anger": 3,
+      "sadness": 4,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 6,
+      "shame": 0
+     },
+     "bonds": {
+      "Tali": 2,
+      "Ama": 1,
+      "Kesh": 3,
+      "Oru": 1,
+      "Bru": 2,
+      "Dov": 2,
+      "Goro": 2,
+      "Nim": 1
+     },
+     "tools": [
+      "spear",
+      "cloak"
+     ]
+    },
+    "Goro": {
+     "place": "river",
+     "food": 0,
+     "hunger": 3,
+     "health": 4,
+     "alive": true,
+     "feel": {
+      "joy": 4,
+      "fear": 8,
+      "anger": 4,
+      "sadness": 5,
+      "love": 9,
+      "jealousy": 2,
+      "curiosity": 5,
+      "shame": 2
+     },
+     "bonds": {
+      "Bru": 1,
+      "Kesh": 1,
+      "Nim": -4,
+      "Tali": 1,
+      "Sefa": 1,
+      "Oru": 1
+     },
+     "tools": []
+    },
+    "Iri": {
+     "place": "river",
+     "food": 0,
+     "hunger": 3,
+     "health": 0,
+     "alive": false,
+     "feel": {
+      "joy": 0,
+      "fear": 10,
+      "anger": 5,
+      "sadness": 10,
+      "love": 3,
+      "jealousy": 5,
+      "curiosity": 2,
+      "shame": 6
+     },
+     "bonds": {
+      "Bru": 0,
+      "Goro": 1
+     },
+     "tools": [
+      "spear"
+     ]
+    }
+   },
+   "fires": {
+    "river": 2
+   },
+   "child": {
+    "alive": true,
+    "health": 10,
+    "with": "Sefa",
+    "born": 7
+   }
+  },
+  {
+   "moon": 12,
+   "season": "thaw",
+   "events": [
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Sefa gave 1 food to Bru.",
+     "who": "Sefa",
+     "to": "Bru",
+     "n": 1
+    },
+    {
+     "kind": "hunt_fail",
+     "place": "plain",
+     "text": "Goro hunted and got nothing.",
+     "who": [
+      "Goro"
+     ]
+    }
+   ],
+   "decisions": {
+    "Ama": {
+     "feel": {
+      "joy": 4,
+      "fear": 10,
+      "anger": 2,
+      "sadness": 10,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 8,
+      "shame": 5
+     },
+     "thought": "Iri said give me or watch me stop, and Iri stopped; my hands were empty and I did not even go to hold. I do not know where Iri went and I do not want it to happen to Oru or Pim.",
+     "say": "Iri does not move. I call it gone-still. Come close, all, hold each other, nobody lies alone and empty again.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Bru": 1
+     }
+    },
+    "Bru": {
+     "feel": {
+      "joy": 1,
+      "fear": 10,
+      "anger": 5,
+      "sadness": 9,
+      "love": 6,
+      "jealousy": 3,
+      "curiosity": 6,
+      "shame": 8
+     },
+     "thought": "Iri does not look at me. Iri does not look at anything - and Iri asked, and I only asked for myself. Will I be still like that, with nobody looking?",
+     "say": "Iri! Get up. Iri... look at me. ...Goro, all, take the knot-thing with me, we pull swimmers - nobody else goes still.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Goro": 1,
+      "Kesh": 1,
+      "Nim": -1
+     }
+    },
+    "Kesh": {
+     "feel": {
+      "joy": 3,
+      "fear": 7,
+      "anger": 1,
+      "sadness": 8,
+      "love": 10,
+      "jealousy": 0,
+      "curiosity": 10,
+      "shame": 6
+     },
+     "thought": "Iri said watch me stop, and I did not watch, I did not even hear it as a real thing. Where did the moving go? I can't stop asking, and it makes my chest heavy.",
+     "say": "Iri stopped. I did not know a person can stop. All drag the catcher with me now, eat, so none of you stops.",
+     "to": "all",
+     "go": "river",
+     "do": "gather"
+    },
+    "Oru": {
+     "feel": {
+      "joy": 3,
+      "fear": 10,
+      "anger": 1,
+      "sadness": 10,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 6
+     },
+     "thought": "Iri does not move and does not answer; this is the water that does not come back. Iri asked for food and I had none, and the meaning of it sits on my chest.",
+     "say": "Iri has gone where the meat's running went. I call it the Far-Going. Hold close whoever is weak; no one should call for a hand and get none.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Sefa": 2,
+      "Kesh": 1
+     }
+    },
+    "Tali": {
+     "feel": {
+      "joy": 3,
+      "fear": 10,
+      "anger": 2,
+      "sadness": 8,
+      "love": 9,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 5
+     },
+     "thought": "Iri said hold me or watch me stop, and Iri stopped. I wanted arms so much for me, and I did not give mine, and can I stop too?",
+     "say": "Iri does not move. Iri does not wake if I tickle... I did not hold Iri. Hold on to me, all of you, and we pull the knot-thing together so no belly goes empty.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Kesh": 1,
+      "Nim": 1
+     }
+    },
+    "Dov": {
+     "feel": {
+      "joy": 1,
+      "fear": 10,
+      "anger": 2,
+      "sadness": 10,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 6,
+      "shame": 7
+     },
+     "thought": "Iri said hold me or watch me stop, and I only looked, and she stopped. I am thin too; I do not want to stop alone, and I do not want Ama to.",
+     "say": "Iri does not wake... I heard her and I was too afraid to go. I pull the catcher with you, Ama. If I fall, do not leave me alone.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Ama": 1,
+      "Kesh": 1
+     }
+    },
+    "Nim": {
+     "feel": {
+      "joy": 1,
+      "fear": 10,
+      "anger": 3,
+      "sadness": 8,
+      "love": 6,
+      "jealousy": 5,
+      "curiosity": 8,
+      "shame": 8
+     },
+     "thought": "Iri does not move, and I never even looked in her bag. If I am the one with no friend, I will be still like that.",
+     "say": "Iri does not wake... I call it the Stop. Kesh, give me an end of the catcher, I pull hard, and two swimmers go to Sefa.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Kesh": 1,
+      "Dov": 1
+     }
+    },
+    "Sefa": {
+     "feel": {
+      "joy": 6,
+      "fear": 10,
+      "anger": 2,
+      "sadness": 8,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 7,
+      "shame": 1
+     },
+     "thought": "Iri does not answer; a body can stop, and Iri asked to be held and I did not go. Pim is a small body and can stop too.",
+     "say": "Iri does not wake; I call it the long stop. Bru, you fed me, take this; no one asks alone and stays alone again, drag the catcher together.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {
+      "Bru": 1
+     },
+     "bonds": {
+      "Bru": 2,
+      "Ama": 1,
+      "Goro": 1
+     }
+    },
+    "Goro": {
+     "feel": {
+      "joy": 1,
+      "fear": 9,
+      "anger": 3,
+      "sadness": 8,
+      "love": 9,
+      "jealousy": 1,
+      "curiosity": 6,
+      "shame": 4
+     },
+     "thought": "Iri does not get up. She said watch me stop, and I did not put food in her hand. Big Goro will bring meat or stop too.",
+     "say": "Iri is still. I do not like it. No more still ones! Bru, Kesh, all who stand, to the wide ground, one big meat, every mouth eats.",
+     "to": "all",
+     "go": "plain",
+     "do": "hunt",
+     "bonds": {
+      "Bru": 1,
+      "Kesh": 1,
+      "Nim": 1
+     }
+    }
+   },
+   "after": {
+    "Ama": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 7,
+     "alive": true,
+     "feel": {
+      "joy": 4,
+      "fear": 10,
+      "anger": 2,
+      "sadness": 10,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 8,
+      "shame": 5
+     },
+     "bonds": {
+      "Oru": 1,
+      "Dov": 3,
+      "Sefa": 1,
+      "Kesh": 1,
+      "Bru": 1,
+      "Nim": 1,
+      "Tali": 1,
+      "Goro": 1
+     },
+     "tools": []
+    },
+    "Bru": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 6,
+     "alive": true,
+     "feel": {
+      "joy": 2,
+      "fear": 10,
+      "anger": 5,
+      "sadness": 9,
+      "love": 7,
+      "jealousy": 3,
+      "curiosity": 6,
+      "shame": 8
+     },
+     "bonds": {
+      "Goro": 1,
+      "Ama": -2,
+      "Nim": -1,
+      "Iri": 1,
+      "Sefa": 2,
+      "Tali": -1,
+      "Kesh": 1
+     },
+     "tools": []
+    },
+    "Kesh": {
+     "place": "river",
+     "food": 1,
+     "hunger": 0,
+     "health": 8,
+     "alive": true,
+     "feel": {
+      "joy": 3,
+      "fear": 7,
+      "anger": 1,
+      "sadness": 8,
+      "love": 10,
+      "jealousy": 0,
+      "curiosity": 10,
+      "shame": 6
+     },
+     "bonds": {
+      "Ama": 1,
+      "Nim": -2,
+      "Tali": 1,
+      "Dov": 1,
+      "Sefa": 1,
+      "Oru": 2
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Oru": {
+     "place": "river",
+     "food": 0,
+     "hunger": 1,
+     "health": 7,
+     "alive": true,
+     "feel": {
+      "joy": 3,
+      "fear": 10,
+      "anger": 1,
+      "sadness": 10,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 6
+     },
+     "bonds": {
+      "Ama": 1,
+      "Kesh": 1,
+      "Bru": 1,
+      "Dov": 2,
+      "Nim": 1,
+      "Iri": 1,
+      "Goro": 1,
+      "Sefa": 2,
+      "Tali": 1
+     },
+     "tools": []
+    },
+    "Tali": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 7,
+     "alive": true,
+     "feel": {
+      "joy": 3,
+      "fear": 10,
+      "anger": 2,
+      "sadness": 8,
+      "love": 9,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 5
+     },
+     "bonds": {
+      "Goro": 2,
+      "Kesh": 1,
+      "Bru": 1,
+      "Nim": 1,
+      "Sefa": 1
+     },
+     "tools": []
+    },
+    "Dov": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 5,
+     "alive": true,
+     "feel": {
+      "joy": 1,
+      "fear": 10,
+      "anger": 2,
+      "sadness": 10,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 6,
+      "shame": 7
+     },
+     "bonds": {
+      "Kesh": 1,
+      "Ama": 1,
+      "Bru": -1,
+      "Sefa": 1,
+      "Oru": 1,
+      "Nim": -3
+     },
+     "tools": []
+    },
+    "Nim": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 7,
+     "alive": true,
+     "feel": {
+      "joy": 1,
+      "fear": 10,
+      "anger": 3,
+      "sadness": 8,
+      "love": 6,
+      "jealousy": 5,
+      "curiosity": 8,
+      "shame": 8
+     },
+     "bonds": {
+      "Ama": -1,
+      "Kesh": 1,
+      "Bru": -1,
+      "Iri": 0,
+      "Sefa": 3,
+      "Tali": -1,
+      "Goro": -2,
+      "Dov": 1
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Sefa": {
+     "place": "river",
+     "food": 1,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 6,
+      "fear": 10,
+      "anger": 2,
+      "sadness": 8,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 7,
+      "shame": 1
+     },
+     "bonds": {
+      "Tali": 2,
+      "Ama": 1,
+      "Kesh": 3,
+      "Oru": 1,
+      "Bru": 2,
+      "Dov": 2,
+      "Goro": 1,
+      "Nim": 1
+     },
+     "tools": [
+      "spear",
+      "cloak"
+     ]
+    },
+    "Goro": {
+     "place": "plain",
+     "food": 0,
+     "hunger": 6,
+     "health": 2,
+     "alive": true,
+     "feel": {
+      "joy": 1,
+      "fear": 9,
+      "anger": 3,
+      "sadness": 8,
+      "love": 9,
+      "jealousy": 1,
+      "curiosity": 6,
+      "shame": 4
+     },
+     "bonds": {
+      "Bru": 1,
+      "Kesh": 1,
+      "Nim": 1,
+      "Tali": 1,
+      "Sefa": 1,
+      "Oru": 1
+     },
+     "tools": []
+    },
+    "Iri": {
+     "place": "river",
+     "food": 0,
+     "hunger": 3,
+     "health": 0,
+     "alive": false,
+     "feel": {
+      "joy": 0,
+      "fear": 10,
+      "anger": 5,
+      "sadness": 10,
+      "love": 3,
+      "jealousy": 5,
+      "curiosity": 2,
+      "shame": 6
+     },
+     "bonds": {
+      "Bru": 0,
+      "Goro": 1
+     },
+     "tools": [
+      "spear"
+     ]
+    }
+   },
+   "fires": {
+    "river": 1
+   },
+   "child": {
+    "alive": true,
+    "health": 10,
+    "with": "Sefa",
+    "born": 7
+   }
+  },
+  {
+   "moon": 13,
+   "season": "thaw",
+   "events": [
+    {
+     "kind": "hunt",
+     "place": "plain",
+     "text": "Bru brought down an animal; each hunter holds 10 food.",
+     "who": [
+      "Bru"
+     ]
+    },
+    {
+     "kind": "fire",
+     "place": "river",
+     "text": "Oru fed the fire.",
+     "who": "Oru"
+    },
+    {
+     "kind": "make",
+     "place": "river",
+     "text": "Nim made: a small hand-shaker of hollow reed with tiny pebbles inside, tied with soft grass, that sounds so the little one does not stop (for Sefa)",
+     "who": "Nim",
+     "tool": "object"
+    },
+    {
+     "kind": "comfort",
+     "place": "river",
+     "text": "Tali held and comforted Dov.",
+     "who": "Tali",
+     "to": "Dov"
+    },
+    {
+     "kind": "explore",
+     "place": "cave",
+     "text": "Kesh found old bones of an animal bigger than any living.",
+     "who": "Kesh"
+    }
+   ],
+   "decisions": {
+    "Ama": {
+     "feel": {
+      "joy": 6,
+      "fear": 8,
+      "anger": 1,
+      "sadness": 8,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 8,
+      "shame": 4
+     },
+     "thought": "We all drag together now and nobody sits far; it took Iri going still to do it. I want Oru's skin by mine.",
+     "say": "Oru, sit by me, your eyes are wide like mine. All, drag the knot-thing, and someone give Eater sticks, it is small.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Oru": 1,
+      "Sefa": 1,
+      "Kesh": 1
+     }
+    },
+    "Bru": {
+     "feel": {
+      "joy": 4,
+      "fear": 7,
+      "anger": 3,
+      "sadness": 8,
+      "love": 9,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 6
+     },
+     "thought": "Sefa put food in my hand when I asked - I did not do that for Iri. They are all afraid and looking for where to go; I want them behind me, and none left still.",
+     "say": "Sefa, your food is in me. All who can stand, walk behind the horns to the wide grass - many hands, big meat, and no one gets the long stop. Where is Goro? Come!",
+     "to": "all",
+     "go": "plain",
+     "do": "hunt",
+     "give": {},
+     "bonds": {
+      "Sefa": 3,
+      "Ama": 1,
+      "Tali": 1,
+      "Nim": 1
+     }
+    },
+    "Kesh": {
+     "feel": {
+      "joy": 3,
+      "fear": 6,
+      "anger": 0,
+      "sadness": 8,
+      "love": 9,
+      "jealousy": 0,
+      "curiosity": 10,
+      "shame": 6
+     },
+     "thought": "I must touch Iri. If I find where the moving went out, maybe I can put it back, like sticks into Eater.",
+     "say": "I go to the dark hole to touch Iri. Maybe the moving can be fed back in. Feed Eater while I am gone.",
+     "to": "all",
+     "go": "cave",
+     "do": "explore"
+    },
+    "Oru": {
+     "feel": {
+      "joy": 4,
+      "fear": 8,
+      "anger": 1,
+      "sadness": 9,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 5
+     },
+     "thought": "They all hold to one another now because one went still. It took the Stop to teach the hands to open.",
+     "say": "Eater is small; I feed it, so it does not go still too. The cold is breaking, the water runs louder; what goes may come round again.",
+     "to": "all",
+     "go": "river",
+     "do": "feed_fire",
+     "bonds": {
+      "Nim": 1,
+      "Bru": 1
+     }
+    },
+    "Tali": {
+     "feel": {
+      "joy": 5,
+      "fear": 8,
+      "anger": 1,
+      "sadness": 7,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 4
+     },
+     "thought": "Dov shakes and asked not to be left, and Iri asked too. I will not be the one who looks away again, even if my belly stays empty.",
+     "say": "Dov, shaking one, put your head here. I have no food, I have arms. I make small laugh in your ear, hff... so you do not go still.",
+     "to": "all",
+     "go": "river",
+     "do": "comfort",
+     "target": "Dov",
+     "give": {},
+     "bonds": {
+      "Dov": 3
+     }
+    },
+    "Dov": {
+     "feel": {
+      "joy": 2,
+      "fear": 10,
+      "anger": 1,
+      "sadness": 8,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 6,
+      "shame": 6
+     },
+     "thought": "All of them are afraid now; I see it on their faces. I was not the only small shaking one, only the first to know it.",
+     "say": "You are all afraid too. I see it... I will not mock you. Pull with me.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Bru": 1,
+      "Tali": 1
+     }
+    },
+    "Nim": {
+     "feel": {
+      "joy": 2,
+      "fear": 8,
+      "anger": 3,
+      "sadness": 6,
+      "love": 7,
+      "jealousy": 5,
+      "curiosity": 9,
+      "shame": 7
+     },
+     "thought": "They hold each other now, and there is a gap round me where I took. A thing I make for the little one may close it cheaper than fish.",
+     "say": "For Pim I make a thing that shakes and sings, so she stays moving. Somebody feed red-mouth.",
+     "to": "all",
+     "go": "river",
+     "do": "make",
+     "what": "a small hand-shaker of hollow reed with tiny pebbles inside, tied with soft grass, that sounds so the little one does not stop",
+     "target": "Sefa",
+     "bonds": {
+      "Sefa": 1
+     }
+    },
+    "Sefa": {
+     "feel": {
+      "joy": 6,
+      "fear": 9,
+      "anger": 2,
+      "sadness": 7,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 7,
+      "shame": 1
+     },
+     "thought": "My hands are nearly empty and fear is in every face; fear must be fed with fish. Pim first, then anyone I can.",
+     "say": "The warm comes back to the water. Pull the catcher together, and one gives Eater sticks so the dark does not bite.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Kesh": 1,
+      "Nim": 1
+     }
+    },
+    "Goro": {
+     "feel": {
+      "joy": 0,
+      "fear": 10,
+      "anger": 3,
+      "sadness": 8,
+      "love": 9,
+      "jealousy": 1,
+      "curiosity": 3,
+      "shame": 7
+     },
+     "thought": "The horn went in me and no one came. I am going still like Iri; I want the warm and the faces.",
+     "say": "Goro is torn. Goro gave from his hand when he had. Who has, put food in Goro's hand, or I go still.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {}
+    }
+   },
+   "after": {
+    "Ama": {
+     "place": "river",
+     "food": 1,
+     "hunger": 0,
+     "health": 8,
+     "alive": true,
+     "feel": {
+      "joy": 6,
+      "fear": 8,
+      "anger": 1,
+      "sadness": 8,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 8,
+      "shame": 4
+     },
+     "bonds": {
+      "Oru": 1,
+      "Dov": 3,
+      "Sefa": 1,
+      "Kesh": 1,
+      "Bru": 1,
+      "Nim": 1,
+      "Tali": 1,
+      "Goro": 1
+     },
+     "tools": []
+    },
+    "Bru": {
+     "place": "plain",
+     "food": 8,
+     "hunger": 0,
+     "health": 6,
+     "alive": true,
+     "feel": {
+      "joy": 4,
+      "fear": 7,
+      "anger": 3,
+      "sadness": 8,
+      "love": 9,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 6
+     },
+     "bonds": {
+      "Goro": 1,
+      "Ama": 1,
+      "Nim": 1,
+      "Iri": 1,
+      "Sefa": 3,
+      "Tali": 1,
+      "Kesh": 1
+     },
+     "tools": []
+    },
+    "Kesh": {
+     "place": "cave",
+     "food": 0,
+     "hunger": 0,
+     "health": 9,
+     "alive": true,
+     "feel": {
+      "joy": 3,
+      "fear": 6,
+      "anger": 0,
+      "sadness": 8,
+      "love": 9,
+      "jealousy": 0,
+      "curiosity": 10,
+      "shame": 6
+     },
+     "bonds": {
+      "Ama": 1,
+      "Nim": -2,
+      "Tali": 1,
+      "Dov": 1,
+      "Sefa": 1,
+      "Oru": 2
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Oru": {
+     "place": "river",
+     "food": 0,
+     "hunger": 4,
+     "health": 7,
+     "alive": true,
+     "feel": {
+      "joy": 4,
+      "fear": 8,
+      "anger": 1,
+      "sadness": 9,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 5
+     },
+     "bonds": {
+      "Ama": 1,
+      "Kesh": 1,
+      "Bru": 1,
+      "Dov": 2,
+      "Nim": 1,
+      "Iri": 1,
+      "Goro": 1,
+      "Sefa": 2,
+      "Tali": 1
+     },
+     "tools": []
+    },
+    "Tali": {
+     "place": "river",
+     "food": 0,
+     "hunger": 3,
+     "health": 8,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 8,
+      "anger": 1,
+      "sadness": 7,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 4
+     },
+     "bonds": {
+      "Goro": 2,
+      "Kesh": 1,
+      "Bru": 1,
+      "Nim": 1,
+      "Sefa": 1,
+      "Dov": 3
+     },
+     "tools": []
+    },
+    "Dov": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 6,
+     "alive": true,
+     "feel": {
+      "joy": 2,
+      "fear": 8,
+      "anger": 0,
+      "sadness": 6,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 6,
+      "shame": 4
+     },
+     "bonds": {
+      "Kesh": 1,
+      "Ama": 1,
+      "Bru": 1,
+      "Sefa": 1,
+      "Oru": 1,
+      "Nim": -3,
+      "Tali": 1
+     },
+     "tools": []
+    },
+    "Nim": {
+     "place": "river",
+     "food": 0,
+     "hunger": 3,
+     "health": 8,
+     "alive": true,
+     "feel": {
+      "joy": 3,
+      "fear": 8,
+      "anger": 3,
+      "sadness": 6,
+      "love": 7,
+      "jealousy": 5,
+      "curiosity": 9,
+      "shame": 7
+     },
+     "bonds": {
+      "Ama": -1,
+      "Kesh": 1,
+      "Bru": -1,
+      "Iri": 0,
+      "Sefa": 1,
+      "Tali": -1,
+      "Goro": -2,
+      "Dov": 1
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Sefa": {
+     "place": "river",
+     "food": 1,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 6,
+      "fear": 9,
+      "anger": 2,
+      "sadness": 7,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 7,
+      "shame": 1
+     },
+     "bonds": {
+      "Tali": 2,
+      "Ama": 1,
+      "Kesh": 1,
+      "Oru": 1,
+      "Bru": 2,
+      "Dov": 2,
+      "Goro": 1,
+      "Nim": 1
+     },
+     "tools": [
+      "spear",
+      "cloak"
+     ]
+    },
+    "Goro": {
+     "place": "river",
+     "food": 0,
+     "hunger": 4,
+     "health": 2,
+     "alive": true,
+     "feel": {
+      "joy": 0,
+      "fear": 10,
+      "anger": 3,
+      "sadness": 8,
+      "love": 9,
+      "jealousy": 1,
+      "curiosity": 3,
+      "shame": 7
+     },
+     "bonds": {
+      "Bru": 1,
+      "Kesh": 1,
+      "Nim": 1,
+      "Tali": 1,
+      "Sefa": 1,
+      "Oru": 1
+     },
+     "tools": []
+    },
+    "Iri": {
+     "place": "river",
+     "food": 0,
+     "hunger": 3,
+     "health": 0,
+     "alive": false,
+     "feel": {
+      "joy": 0,
+      "fear": 10,
+      "anger": 5,
+      "sadness": 10,
+      "love": 3,
+      "jealousy": 5,
+      "curiosity": 2,
+      "shame": 6
+     },
+     "bonds": {
+      "Bru": 0,
+      "Goro": 1
+     },
+     "tools": [
+      "spear"
+     ]
+    }
+   },
+   "fires": {
+    "river": 2
+   },
+   "child": {
+    "alive": true,
+    "health": 10,
+    "with": "Sefa",
+    "born": 7
+   }
+  },
+  {
+   "moon": 14,
+   "season": "thaw",
+   "events": [
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Ama gave 1 food to Goro.",
+     "who": "Ama",
+     "to": "Goro",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Bru gave 2 food to Sefa.",
+     "who": "Bru",
+     "to": "Sefa",
+     "n": 2
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Bru gave 1 food to Oru.",
+     "who": "Bru",
+     "to": "Oru",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Bru gave 1 food to Dov.",
+     "who": "Bru",
+     "to": "Dov",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Bru gave 1 food to Ama.",
+     "who": "Bru",
+     "to": "Ama",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Bru gave 1 food to Tali.",
+     "who": "Bru",
+     "to": "Tali",
+     "n": 1
+    },
+    {
+     "kind": "give",
+     "place": "river",
+     "text": "Sefa gave 1 food to Goro.",
+     "who": "Sefa",
+     "to": "Goro",
+     "n": 1
+    },
+    {
+     "kind": "make",
+     "place": "cave",
+     "text": "Kesh made: a hollow bone from the great dead animal, with holes pecked in it, that cries loud when I breathe into it, to call anyone far away so nobody",
+     "who": "Kesh",
+     "tool": "object"
+    },
+    {
+     "kind": "tend",
+     "place": "river",
+     "text": "Dov tended the body of Goro.",
+     "who": "Dov",
+     "to": "Goro"
+    },
+    {
+     "kind": "tend",
+     "place": "river",
+     "text": "Ama tended the body of Goro.",
+     "who": "Ama",
+     "to": "Goro"
+    },
+    {
+     "kind": "fire",
+     "place": "river",
+     "text": "Bru fed the fire.",
+     "who": "Bru"
+    },
+    {
+     "kind": "tend",
+     "place": "river",
+     "text": "Oru tended the body of Goro.",
+     "who": "Oru",
+     "to": "Goro"
+    }
+   ],
+   "decisions": {
+    "Ama": {
+     "feel": {
+      "joy": 6,
+      "fear": 9,
+      "anger": 1,
+      "sadness": 8,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 8,
+      "shame": 1
+     },
+     "thought": "I did not hold Iri; I will hold Goro. Goro put meat by the small one when Goro had it, so my hand goes to Goro.",
+     "say": "Goro, my hand is in yours, eat this. You will not be alone; who has two, bring one to us.",
+     "to": "all",
+     "go": "river",
+     "do": "tend",
+     "target": "Goro",
+     "give": {
+      "Goro": 1
+     },
+     "bonds": {
+      "Goro": 2,
+      "Tali": 1
+     }
+    },
+    "Bru": {
+     "feel": {
+      "joy": 8,
+      "fear": 4,
+      "anger": 2,
+      "sadness": 6,
+      "love": 9,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 4
+     },
+     "thought": "I pulled down the great meat with only my own arms. Now none will call with an empty hand - and all will see whose hand filled theirs.",
+     "say": "LOOK! Bru alone brought down the running meat! Take, eat, nobody goes to the long stop while Bru stands - and next moon, walk with me.",
+     "to": "all",
+     "go": "river",
+     "do": "feed_fire",
+     "give": {
+      "Sefa": 2,
+      "Oru": 1,
+      "Dov": 1,
+      "Ama": 1,
+      "Tali": 1
+     },
+     "bonds": {}
+    },
+    "Kesh": {
+     "feel": {
+      "joy": 4,
+      "fear": 5,
+      "anger": 0,
+      "sadness": 8,
+      "love": 9,
+      "jealousy": 0,
+      "curiosity": 10,
+      "shame": 5
+     },
+     "thought": "Iri is not here, only huge dry bones with no moving in them; is this what Iri becomes? One bone is hollow and my breath makes it cry.",
+     "say": "Iri?",
+     "to": "all",
+     "go": "cave",
+     "do": "make",
+     "what": "a hollow bone from the great dead animal, with holes pecked in it, that cries loud when I breathe into it, to call anyone far away so nobody is alone"
+    },
+    "Oru": {
+     "feel": {
+      "joy": 3,
+      "fear": 9,
+      "anger": 1,
+      "sadness": 8,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 6
+     },
+     "thought": "Iri called for a hand and no hand came. Goro calls now; my belly can wait one moon, his torn place may not.",
+     "say": "Goro, I have no food, but I have water and hands; lie still but not gone-still. Who has food, put it in his hand.",
+     "to": "all",
+     "go": "river",
+     "do": "tend",
+     "target": "Goro",
+     "bonds": {
+      "Goro": 2,
+      "Dov": 1
+     }
+    },
+    "Tali": {
+     "feel": {
+      "joy": 6,
+      "fear": 7,
+      "anger": 1,
+      "sadness": 6,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 3
+     },
+     "thought": "Goro was the first warm face I wanted and I got bored and forgot. Now he is grey and asks, and my own belly pinches, so I fill it and bring him some.",
+     "say": "Goro, do not stop! Ama, Sefa, you have food, put some in his hand now, and I bring him more from the water. Goro, after you are warm we do the laugh.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {},
+     "bonds": {
+      "Goro": 1
+     }
+    },
+    "Dov": {
+     "feel": {
+      "joy": 5,
+      "fear": 7,
+      "anger": 0,
+      "sadness": 4,
+      "love": 10,
+      "jealousy": 0,
+      "curiosity": 7,
+      "shame": 3
+     },
+     "thought": "Tali held my head and made the hff in my ear, and the shaking went small. I did not go to Iri; this time I go, even with teeth of fear in me.",
+     "say": "Goro, I have no food. I have hands, they shake, but I put them on you. I do not only look this time.",
+     "to": "all",
+     "go": "river",
+     "do": "tend",
+     "target": "Goro",
+     "give": {},
+     "bonds": {
+      "Tali": 3,
+      "Goro": 1
+     }
+    },
+    "Nim": {
+     "feel": {
+      "joy": 5,
+      "fear": 6,
+      "anger": 3,
+      "sadness": 5,
+      "love": 8,
+      "jealousy": 5,
+      "curiosity": 8,
+      "shame": 5
+     },
+     "thought": "They looked at my shaker the way they looked at Kesh's knots. My belly pinches, and two still sit in Sefa's head.",
+     "say": "Hear it, Pim? shh-ka, shh-ka. Nim made that. Now my holder goes into the water, and Sefa's two come out of it.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Sefa": 1,
+      "Ama": 1
+     }
+    },
+    "Sefa": {
+     "feel": {
+      "joy": 7,
+      "fear": 9,
+      "anger": 2,
+      "sadness": 6,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 7,
+      "shame": 1
+     },
+     "thought": "Goro stood over me with his loud voice when I was robbed; I will not let him go still with my food in my holder. Nim made a singing thing for Pim, and I cannot stay only angry.",
+     "say": "Goro, here is from my hand, as you gave to me. Lie close to Eater; Nim, the singing reed is good, she turns her head to it.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "give": {
+      "Goro": 1
+     },
+     "bonds": {
+      "Nim": 2,
+      "Goro": 1
+     }
+    },
+    "Goro": {
+     "feel": {
+      "joy": 3,
+      "fear": 8,
+      "anger": 2,
+      "sadness": 6,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 4,
+      "shame": 5
+     },
+     "thought": "The water gave me swimmers and I still move. Sefa and Ama have soft faces; maybe they keep me.",
+     "say": "Goro still moves. Ama, Sefa, I am weak; one mouthful, and when big again I bring you whole legs of meat.",
+     "to": "all",
+     "go": "river",
+     "do": "gather",
+     "bonds": {
+      "Sefa": 1,
+      "Ama": 1
+     }
+    }
+   },
+   "after": {
+    "Ama": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 9,
+     "alive": true,
+     "feel": {
+      "joy": 7,
+      "fear": 9,
+      "anger": 1,
+      "sadness": 8,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 8,
+      "shame": 1
+     },
+     "bonds": {
+      "Oru": 1,
+      "Dov": 3,
+      "Sefa": 1,
+      "Kesh": 1,
+      "Bru": 1,
+      "Nim": 1,
+      "Tali": 1,
+      "Goro": 2
+     },
+     "tools": []
+    },
+    "Bru": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 7,
+     "alive": true,
+     "feel": {
+      "joy": 8,
+      "fear": 4,
+      "anger": 2,
+      "sadness": 6,
+      "love": 9,
+      "jealousy": 2,
+      "curiosity": 6,
+      "shame": 4
+     },
+     "bonds": {
+      "Goro": 1,
+      "Ama": 1,
+      "Nim": 1,
+      "Iri": 1,
+      "Sefa": 3,
+      "Tali": 1,
+      "Kesh": 1
+     },
+     "tools": []
+    },
+    "Kesh": {
+     "place": "cave",
+     "food": 0,
+     "hunger": 3,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 5,
+      "anger": 0,
+      "sadness": 8,
+      "love": 9,
+      "jealousy": 0,
+      "curiosity": 10,
+      "shame": 5
+     },
+     "bonds": {
+      "Ama": 1,
+      "Nim": -2,
+      "Tali": 1,
+      "Dov": 1,
+      "Sefa": 1,
+      "Oru": 2
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Oru": {
+     "place": "river",
+     "food": 0,
+     "hunger": 4,
+     "health": 7,
+     "alive": true,
+     "feel": {
+      "joy": 4,
+      "fear": 9,
+      "anger": 1,
+      "sadness": 8,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 9,
+      "shame": 6
+     },
+     "bonds": {
+      "Ama": 1,
+      "Kesh": 1,
+      "Bru": 1,
+      "Dov": 1,
+      "Nim": 1,
+      "Iri": 1,
+      "Goro": 2,
+      "Sefa": 2,
+      "Tali": 1
+     },
+     "tools": []
+    },
+    "Tali": {
+     "place": "river",
+     "food": 2,
+     "hunger": 1,
+     "health": 9,
+     "alive": true,
+     "feel": {
+      "joy": 7,
+      "fear": 7,
+      "anger": 1,
+      "sadness": 6,
+      "love": 10,
+      "jealousy": 2,
+      "curiosity": 8,
+      "shame": 3
+     },
+     "bonds": {
+      "Goro": 1,
+      "Kesh": 1,
+      "Bru": 1,
+      "Nim": 1,
+      "Sefa": 1,
+      "Dov": 3
+     },
+     "tools": []
+    },
+    "Dov": {
+     "place": "river",
+     "food": 0,
+     "hunger": 0,
+     "health": 7,
+     "alive": true,
+     "feel": {
+      "joy": 6,
+      "fear": 7,
+      "anger": 0,
+      "sadness": 4,
+      "love": 10,
+      "jealousy": 0,
+      "curiosity": 7,
+      "shame": 3
+     },
+     "bonds": {
+      "Kesh": 1,
+      "Ama": 1,
+      "Bru": 1,
+      "Sefa": 1,
+      "Oru": 1,
+      "Nim": -3,
+      "Tali": 3,
+      "Goro": 1
+     },
+     "tools": []
+    },
+    "Nim": {
+     "place": "river",
+     "food": 2,
+     "hunger": 1,
+     "health": 9,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 6,
+      "anger": 3,
+      "sadness": 5,
+      "love": 8,
+      "jealousy": 5,
+      "curiosity": 8,
+      "shame": 5
+     },
+     "bonds": {
+      "Ama": 1,
+      "Kesh": 1,
+      "Bru": -1,
+      "Iri": 0,
+      "Sefa": 1,
+      "Tali": -1,
+      "Goro": -2,
+      "Dov": 1
+     },
+     "tools": [
+      "basket"
+     ]
+    },
+    "Sefa": {
+     "place": "river",
+     "food": 3,
+     "hunger": 0,
+     "health": 10,
+     "alive": true,
+     "feel": {
+      "joy": 8,
+      "fear": 9,
+      "anger": 2,
+      "sadness": 6,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 7,
+      "shame": 1
+     },
+     "bonds": {
+      "Tali": 2,
+      "Ama": 1,
+      "Kesh": 1,
+      "Oru": 1,
+      "Bru": 2,
+      "Dov": 2,
+      "Goro": 1,
+      "Nim": 2
+     },
+     "tools": [
+      "spear",
+      "cloak"
+     ]
+    },
+    "Goro": {
+     "place": "river",
+     "food": 2,
+     "hunger": 2,
+     "health": 9,
+     "alive": true,
+     "feel": {
+      "joy": 5,
+      "fear": 8,
+      "anger": 2,
+      "sadness": 6,
+      "love": 10,
+      "jealousy": 1,
+      "curiosity": 4,
+      "shame": 5
+     },
+     "bonds": {
+      "Bru": 1,
+      "Kesh": 1,
+      "Nim": 1,
+      "Tali": 1,
+      "Sefa": 1,
+      "Oru": 1,
+      "Ama": 1
+     },
+     "tools": []
+    },
+    "Iri": {
+     "place": "river",
+     "food": 0,
+     "hunger": 3,
+     "health": 0,
+     "alive": false,
+     "feel": {
+      "joy": 0,
+      "fear": 10,
+      "anger": 5,
+      "sadness": 10,
+      "love": 3,
+      "jealousy": 5,
+      "curiosity": 2,
+      "shame": 6
+     },
+     "bonds": {
+      "Bru": 0,
+      "Goro": 1
+     },
+     "tools": [
+      "spear"
+     ]
+    }
+   },
+   "fires": {
+    "river": 3
+   },
+   "child": {
+    "alive": true,
+    "health": 10,
+    "with": "Sefa",
+    "born": 7
+   }
+  }
+ ],
+ "people": {
+  "Ama": {
+   "place": "river",
+   "food": 0,
+   "hunger": 0,
+   "health": 9,
+   "alive": true,
+   "tools": [],
+   "feel": {
+    "joy": 7,
+    "fear": 9,
+    "anger": 1,
+    "sadness": 8,
+    "love": 10,
+    "jealousy": 1,
+    "curiosity": 8,
+    "shame": 1
+   },
+   "bonds": {
+    "Oru": 1,
+    "Dov": 3,
+    "Sefa": 1,
+    "Kesh": 1,
+    "Bru": 1,
+    "Nim": 1,
+    "Tali": 1,
+    "Goro": 2
+   },
+   "news": [
+    "Ama gave 1 food to Goro.",
+    "Bru gave 2 food to Sefa.",
+    "Bru gave 1 food to Oru.",
+    "Bru gave 1 food to Dov.",
+    "Bru gave 1 food to Ama.",
+    "Bru gave 1 food to Tali.",
+    "Sefa gave 1 food to Goro.",
+    "Bru said: \"LOOK! Bru alone brought down the running meat! Take, eat, nobody goes to the long stop while Bru stands - and next moon, walk with me.\"",
+    "Oru said: \"Goro, I have no food, but I have water and hands; lie still but not gone-still. Who has food, put it in his hand.\"",
+    "Tali said: \"Goro, do not stop! Ama, Sefa, you have food, put some in his hand now, and I bring him more from the water. Goro, after you are warm we do the laugh.\"",
+    "Dov said: \"Goro, I have no food. I have hands, they shake, but I put them on you. I do not only look this time.\"",
+    "Nim said: \"Hear it, Pim? shh-ka, shh-ka. Nim made that. Now my holder goes into the water, and Sefa's two come out of it.\"",
+    "Sefa said: \"Goro, here is from my hand, as you gave to me. Lie close to Eater; Nim, the singing reed is good, she turns her head to it.\"",
+    "Goro said: \"Goro still moves. Ama, Sefa, I am weak; one mouthful, and when big again I bring you whole legs of meat.\"",
+    "Dov tended the body of Goro.",
+    "Ama tended the body of Goro.",
+    "Bru fed the fire.",
+    "Oru tended the body of Goro."
+   ]
+  },
+  "Bru": {
+   "place": "river",
+   "food": 0,
+   "hunger": 0,
+   "health": 7,
+   "alive": true,
+   "tools": [],
+   "feel": {
+    "joy": 8,
+    "fear": 4,
+    "anger": 2,
+    "sadness": 6,
+    "love": 9,
+    "jealousy": 2,
+    "curiosity": 6,
+    "shame": 4
+   },
+   "bonds": {
+    "Goro": 1,
+    "Ama": 1,
+    "Nim": 1,
+    "Iri": 1,
+    "Sefa": 3,
+    "Tali": 1,
+    "Kesh": 1
+   },
+   "news": [
+    "Ama gave 1 food to Goro.",
+    "Bru gave 2 food to Sefa.",
+    "Bru gave 1 food to Oru.",
+    "Bru gave 1 food to Dov.",
+    "Bru gave 1 food to Ama.",
+    "Bru gave 1 food to Tali.",
+    "Sefa gave 1 food to Goro.",
+    "Ama said: \"Goro, my hand is in yours, eat this. You will not be alone; who has two, bring one to us.\"",
+    "Oru said: \"Goro, I have no food, but I have water and hands; lie still but not gone-still. Who has food, put it in his hand.\"",
+    "Tali said: \"Goro, do not stop! Ama, Sefa, you have food, put some in his hand now, and I bring him more from the water. Goro, after you are warm we do the laugh.\"",
+    "Dov said: \"Goro, I have no food. I have hands, they shake, but I put them on you. I do not only look this time.\"",
+    "Nim said: \"Hear it, Pim? shh-ka, shh-ka. Nim made that. Now my holder goes into the water, and Sefa's two come out of it.\"",
+    "Sefa said: \"Goro, here is from my hand, as you gave to me. Lie close to Eater; Nim, the singing reed is good, she turns her head to it.\"",
+    "Goro said: \"Goro still moves. Ama, Sefa, I am weak; one mouthful, and when big again I bring you whole legs of meat.\"",
+    "Dov tended the body of Goro.",
+    "Ama tended the body of Goro.",
+    "Bru fed the fire.",
+    "Oru tended the body of Goro."
+   ]
+  },
+  "Kesh": {
+   "place": "cave",
+   "food": 0,
+   "hunger": 3,
+   "health": 10,
+   "alive": true,
+   "tools": [
+    "basket"
+   ],
+   "feel": {
+    "joy": 5,
+    "fear": 5,
+    "anger": 0,
+    "sadness": 8,
+    "love": 9,
+    "jealousy": 0,
+    "curiosity": 10,
+    "shame": 5
+   },
+   "bonds": {
+    "Ama": 1,
+    "Nim": -2,
+    "Tali": 1,
+    "Dov": 1,
+    "Sefa": 1,
+    "Oru": 2
+   },
+   "news": [
+    "Kesh made: a hollow bone from the great dead animal, with holes pecked in it, that cries loud when I breathe into it, to call anyone far away so nobody"
+   ]
+  },
+  "Oru": {
+   "place": "river",
+   "food": 0,
+   "hunger": 4,
+   "health": 7,
+   "alive": true,
+   "tools": [],
+   "feel": {
+    "joy": 4,
+    "fear": 9,
+    "anger": 1,
+    "sadness": 8,
+    "love": 10,
+    "jealousy": 2,
+    "curiosity": 9,
+    "shame": 6
+   },
+   "bonds": {
+    "Ama": 1,
+    "Kesh": 1,
+    "Bru": 1,
+    "Dov": 1,
+    "Nim": 1,
+    "Iri": 1,
+    "Goro": 2,
+    "Sefa": 2,
+    "Tali": 1
+   },
+   "news": [
+    "Ama gave 1 food to Goro.",
+    "Bru gave 2 food to Sefa.",
+    "Bru gave 1 food to Oru.",
+    "Bru gave 1 food to Dov.",
+    "Bru gave 1 food to Ama.",
+    "Bru gave 1 food to Tali.",
+    "Sefa gave 1 food to Goro.",
+    "Ama said: \"Goro, my hand is in yours, eat this. You will not be alone; who has two, bring one to us.\"",
+    "Bru said: \"LOOK! Bru alone brought down the running meat! Take, eat, nobody goes to the long stop while Bru stands - and next moon, walk with me.\"",
+    "Tali said: \"Goro, do not stop! Ama, Sefa, you have food, put some in his hand now, and I bring him more from the water. Goro, after you are warm we do the laugh.\"",
+    "Dov said: \"Goro, I have no food. I have hands, they shake, but I put them on you. I do not only look this time.\"",
+    "Nim said: \"Hear it, Pim? shh-ka, shh-ka. Nim made that. Now my holder goes into the water, and Sefa's two come out of it.\"",
+    "Sefa said: \"Goro, here is from my hand, as you gave to me. Lie close to Eater; Nim, the singing reed is good, she turns her head to it.\"",
+    "Goro said: \"Goro still moves. Ama, Sefa, I am weak; one mouthful, and when big again I bring you whole legs of meat.\"",
+    "Dov tended the body of Goro.",
+    "Ama tended the body of Goro.",
+    "Bru fed the fire.",
+    "Oru tended the body of Goro."
+   ]
+  },
+  "Tali": {
+   "place": "river",
+   "food": 2,
+   "hunger": 1,
+   "health": 9,
+   "alive": true,
+   "tools": [],
+   "feel": {
+    "joy": 7,
+    "fear": 7,
+    "anger": 1,
+    "sadness": 6,
+    "love": 10,
+    "jealousy": 2,
+    "curiosity": 8,
+    "shame": 3
+   },
+   "bonds": {
+    "Goro": 1,
+    "Kesh": 1,
+    "Bru": 1,
+    "Nim": 1,
+    "Sefa": 1,
+    "Dov": 3
+   },
+   "news": [
+    "Ama gave 1 food to Goro.",
+    "Bru gave 2 food to Sefa.",
+    "Bru gave 1 food to Oru.",
+    "Bru gave 1 food to Dov.",
+    "Bru gave 1 food to Ama.",
+    "Bru gave 1 food to Tali.",
+    "Sefa gave 1 food to Goro.",
+    "Ama said: \"Goro, my hand is in yours, eat this. You will not be alone; who has two, bring one to us.\"",
+    "Bru said: \"LOOK! Bru alone brought down the running meat! Take, eat, nobody goes to the long stop while Bru stands - and next moon, walk with me.\"",
+    "Oru said: \"Goro, I have no food, but I have water and hands; lie still but not gone-still. Who has food, put it in his hand.\"",
+    "Dov said: \"Goro, I have no food. I have hands, they shake, but I put them on you. I do not only look this time.\"",
+    "Nim said: \"Hear it, Pim? shh-ka, shh-ka. Nim made that. Now my holder goes into the water, and Sefa's two come out of it.\"",
+    "Sefa said: \"Goro, here is from my hand, as you gave to me. Lie close to Eater; Nim, the singing reed is good, she turns her head to it.\"",
+    "Goro said: \"Goro still moves. Ama, Sefa, I am weak; one mouthful, and when big again I bring you whole legs of meat.\"",
+    "Dov tended the body of Goro.",
+    "Ama tended the body of Goro.",
+    "Bru fed the fire.",
+    "Oru tended the body of Goro.",
+    "You gathered 3 food."
+   ]
+  },
+  "Dov": {
+   "place": "river",
+   "food": 0,
+   "hunger": 0,
+   "health": 7,
+   "alive": true,
+   "tools": [],
+   "feel": {
+    "joy": 6,
+    "fear": 7,
+    "anger": 0,
+    "sadness": 4,
+    "love": 10,
+    "jealousy": 0,
+    "curiosity": 7,
+    "shame": 3
+   },
+   "bonds": {
+    "Kesh": 1,
+    "Ama": 1,
+    "Bru": 1,
+    "Sefa": 1,
+    "Oru": 1,
+    "Nim": -3,
+    "Tali": 3,
+    "Goro": 1
+   },
+   "news": [
+    "Ama gave 1 food to Goro.",
+    "Bru gave 2 food to Sefa.",
+    "Bru gave 1 food to Oru.",
+    "Bru gave 1 food to Dov.",
+    "Bru gave 1 food to Ama.",
+    "Bru gave 1 food to Tali.",
+    "Sefa gave 1 food to Goro.",
+    "Ama said: \"Goro, my hand is in yours, eat this. You will not be alone; who has two, bring one to us.\"",
+    "Bru said: \"LOOK! Bru alone brought down the running meat! Take, eat, nobody goes to the long stop while Bru stands - and next moon, walk with me.\"",
+    "Oru said: \"Goro, I have no food, but I have water and hands; lie still but not gone-still. Who has food, put it in his hand.\"",
+    "Tali said: \"Goro, do not stop! Ama, Sefa, you have food, put some in his hand now, and I bring him more from the water. Goro, after you are warm we do the laugh.\"",
+    "Nim said: \"Hear it, Pim? shh-ka, shh-ka. Nim made that. Now my holder goes into the water, and Sefa's two come out of it.\"",
+    "Sefa said: \"Goro, here is from my hand, as you gave to me. Lie close to Eater; Nim, the singing reed is good, she turns her head to it.\"",
+    "Goro said: \"Goro still moves. Ama, Sefa, I am weak; one mouthful, and when big again I bring you whole legs of meat.\"",
+    "Dov tended the body of Goro.",
+    "Ama tended the body of Goro.",
+    "Bru fed the fire.",
+    "Oru tended the body of Goro."
+   ]
+  },
+  "Nim": {
+   "place": "river",
+   "food": 2,
+   "hunger": 1,
+   "health": 9,
+   "alive": true,
+   "tools": [
+    "basket"
+   ],
+   "feel": {
+    "joy": 5,
+    "fear": 6,
+    "anger": 3,
+    "sadness": 5,
+    "love": 8,
+    "jealousy": 5,
+    "curiosity": 8,
+    "shame": 5
+   },
+   "bonds": {
+    "Ama": 1,
+    "Kesh": 1,
+    "Bru": -1,
+    "Iri": 0,
+    "Sefa": 1,
+    "Tali": -1,
+    "Goro": -2,
+    "Dov": 1
+   },
+   "news": [
+    "Ama gave 1 food to Goro.",
+    "Bru gave 2 food to Sefa.",
+    "Bru gave 1 food to Oru.",
+    "Bru gave 1 food to Dov.",
+    "Bru gave 1 food to Ama.",
+    "Bru gave 1 food to Tali.",
+    "Sefa gave 1 food to Goro.",
+    "Ama said: \"Goro, my hand is in yours, eat this. You will not be alone; who has two, bring one to us.\"",
+    "Bru said: \"LOOK! Bru alone brought down the running meat! Take, eat, nobody goes to the long stop while Bru stands - and next moon, walk with me.\"",
+    "Oru said: \"Goro, I have no food, but I have water and hands; lie still but not gone-still. Who has food, put it in his hand.\"",
+    "Tali said: \"Goro, do not stop! Ama, Sefa, you have food, put some in his hand now, and I bring him more from the water. Goro, after you are warm we do the laugh.\"",
+    "Dov said: \"Goro, I have no food. I have hands, they shake, but I put them on you. I do not only look this time.\"",
+    "Sefa said: \"Goro, here is from my hand, as you gave to me. Lie close to Eater; Nim, the singing reed is good, she turns her head to it.\"",
+    "Goro said: \"Goro still moves. Ama, Sefa, I am weak; one mouthful, and when big again I bring you whole legs of meat.\"",
+    "Dov tended the body of Goro.",
+    "Ama tended the body of Goro.",
+    "Bru fed the fire.",
+    "Oru tended the body of Goro.",
+    "You gathered 4 food."
+   ]
+  },
+  "Sefa": {
+   "place": "river",
+   "food": 3,
+   "hunger": 0,
+   "health": 10,
+   "alive": true,
+   "tools": [
+    "spear",
+    "cloak"
+   ],
+   "feel": {
+    "joy": 8,
+    "fear": 9,
+    "anger": 2,
+    "sadness": 6,
+    "love": 10,
+    "jealousy": 1,
+    "curiosity": 7,
+    "shame": 1
+   },
+   "bonds": {
+    "Tali": 2,
+    "Ama": 1,
+    "Kesh": 1,
+    "Oru": 1,
+    "Bru": 2,
+    "Dov": 2,
+    "Goro": 1,
+    "Nim": 2
+   },
+   "news": [
+    "Ama gave 1 food to Goro.",
+    "Bru gave 2 food to Sefa.",
+    "Bru gave 1 food to Oru.",
+    "Bru gave 1 food to Dov.",
+    "Bru gave 1 food to Ama.",
+    "Bru gave 1 food to Tali.",
+    "Sefa gave 1 food to Goro.",
+    "Ama said: \"Goro, my hand is in yours, eat this. You will not be alone; who has two, bring one to us.\"",
+    "Bru said: \"LOOK! Bru alone brought down the running meat! Take, eat, nobody goes to the long stop while Bru stands - and next moon, walk with me.\"",
+    "Oru said: \"Goro, I have no food, but I have water and hands; lie still but not gone-still. Who has food, put it in his hand.\"",
+    "Tali said: \"Goro, do not stop! Ama, Sefa, you have food, put some in his hand now, and I bring him more from the water. Goro, after you are warm we do the laugh.\"",
+    "Dov said: \"Goro, I have no food. I have hands, they shake, but I put them on you. I do not only look this time.\"",
+    "Nim said: \"Hear it, Pim? shh-ka, shh-ka. Nim made that. Now my holder goes into the water, and Sefa's two come out of it.\"",
+    "Goro said: \"Goro still moves. Ama, Sefa, I am weak; one mouthful, and when big again I bring you whole legs of meat.\"",
+    "You gathered 3 food.",
+    "Dov tended the body of Goro.",
+    "Ama tended the body of Goro.",
+    "Bru fed the fire.",
+    "Oru tended the body of Goro."
+   ]
+  },
+  "Goro": {
+   "place": "river",
+   "food": 2,
+   "hunger": 2,
+   "health": 9,
+   "alive": true,
+   "tools": [],
+   "feel": {
+    "joy": 5,
+    "fear": 8,
+    "anger": 2,
+    "sadness": 6,
+    "love": 10,
+    "jealousy": 1,
+    "curiosity": 4,
+    "shame": 5
+   },
+   "bonds": {
+    "Bru": 1,
+    "Kesh": 1,
+    "Nim": 1,
+    "Tali": 1,
+    "Sefa": 1,
+    "Oru": 1,
+    "Ama": 1
+   },
+   "news": [
+    "Ama gave 1 food to Goro.",
+    "Bru gave 2 food to Sefa.",
+    "Bru gave 1 food to Oru.",
+    "Bru gave 1 food to Dov.",
+    "Bru gave 1 food to Ama.",
+    "Bru gave 1 food to Tali.",
+    "Sefa gave 1 food to Goro.",
+    "Ama said: \"Goro, my hand is in yours, eat this. You will not be alone; who has two, bring one to us.\"",
+    "Bru said: \"LOOK! Bru alone brought down the running meat! Take, eat, nobody goes to the long stop while Bru stands - and next moon, walk with me.\"",
+    "Oru said: \"Goro, I have no food, but I have water and hands; lie still but not gone-still. Who has food, put it in his hand.\"",
+    "Tali said: \"Goro, do not stop! Ama, Sefa, you have food, put some in his hand now, and I bring him more from the water. Goro, after you are warm we do the laugh.\"",
+    "Dov said: \"Goro, I have no food. I have hands, they shake, but I put them on you. I do not only look this time.\"",
+    "Nim said: \"Hear it, Pim? shh-ka, shh-ka. Nim made that. Now my holder goes into the water, and Sefa's two come out of it.\"",
+    "Sefa said: \"Goro, here is from my hand, as you gave to me. Lie close to Eater; Nim, the singing reed is good, she turns her head to it.\"",
+    "Dov tended the body of Goro.",
+    "Ama tended the body of Goro.",
+    "Bru fed the fire.",
+    "Oru tended the body of Goro.",
+    "You gathered 2 food."
+   ]
+  },
+  "Iri": {
+   "place": "river",
+   "food": 0,
+   "hunger": 3,
+   "health": 0,
+   "alive": false,
+   "tools": [
+    "spear"
+   ],
+   "feel": {
+    "joy": 0,
+    "fear": 10,
+    "anger": 5,
+    "sadness": 10,
+    "love": 3,
+    "jealousy": 5,
+    "curiosity": 2,
+    "shame": 6
+   },
+   "bonds": {
+    "Bru": 0,
+    "Goro": 1
+   },
+   "news": [
+    "Sefa gave 1 food to Oru.",
+    "Ama said: \"Come, all who can stand, we drag the knot-thing together and share the swimmers at Eater, Oru first. Nim, you pull too; give back the rest and you eat with us.\"",
+    "Bru said: \"Sefa... Goro... Bru gave you meat from his hand. Now Bru's body is weak - put food in my hand.\"",
+    "Kesh said: \"Nim, how does your mouth say a thing that was not? Show me... no, first give Sefa hers. Oru, I catch for you.\"",
+    "Oru said: \"Kesh is coming back from the hot, so not all who weaken go away. Nim, one is given, two are still yours to give. I go to the water for food.\"",
+    "Tali said: \"Kesh, the hot left you! Come close, we rub noses till the cold runs away, hff-ha. I am thin, I pull swimmers beside you.\"",
+    "Dov said: \"Nim... I know the cold thing that makes a hand hide food. But not from Pim. Do not do it again, I will watch you.\"",
+    "Nim said: \"I took. My hand is empty now, look in my holder! I fill it and Sefa gets from it first.\"",
+    "Sefa said: \"You all saw and you all spoke; I hold that. Oru, your belly is empty, eat; Nim, two are still with you in my head, bring them when your hand fills.\"",
+    "Goro said: \"Goro's belly is loud. Nim, two more into Sefa's hand. Kesh, give me an end of the catcher, we pull swimmers.\"",
+    "You gathered 1 food.",
+    "Far beyond the plain a thin line of smoke rises. None of you is there.",
+    "The cold bites deep.",
+    "Iri died (cold). The body does not move or answer."
+   ]
+  }
+ }
+}
